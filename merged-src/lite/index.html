@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Islamic Finance Practice Lab</title>
   <meta name="description" content="Animated transaction diagrams, learning games, numericals and calculators for Islamic finance. Works offline from a single file.">
-  <meta name="theme-color" content="#1f5f5b">
+  <meta name="theme-color" content="#f4f6fb">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJc2xhbWljIEZpbmFuY2UgTGVhcm5pbmciPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMWY1ZjViIi8+CiAgPHBhdGggZD0iTTMyIDEybDE3IDh2NUgxNXYtNXoiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSIxOCIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjI5LjUiIHk9IjI3IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNyIgcng9IjEiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSI0MSIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjE0IiB5PSI0NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNmM2UzYmYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE5LjUiIHI9IjIuMyIgZmlsbD0iIzFmNWY1YiIvPgo8L3N2Zz4K" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTRiOGE2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkzMzNlYSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiByeD0iMTEiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTEgMTMuNSBDMTcgOC41IDIzIDguNSAyOSAxMy41IE0yOSAyNi41IEMyMyAzMS41IDE3IDMxLjUgMTEgMjYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjc1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHJlY3QgeD0iNiIgeT0iMTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyNCIgeT0iMTUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMCIgY3k9IjEwIiByPSI0LjIiIGZpbGw9InVybCgjYykiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48L3N2Zz4=" type="image/svg+xml">
   <script>
     /* Apply the saved theme before first paint (reads the unified record, or an earlier application's record). */
     (function () {
@@ -32,8 +32,19 @@
   <div class="app lab" id="app">
     <header class="topbar" role="banner">
       <a class="brand" href="#/" aria-label="Islamic Finance Practice Lab — home">
-        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJc2xhbWljIEZpbmFuY2UgTGVhcm5pbmciPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMWY1ZjViIi8+CiAgPHBhdGggZD0iTTMyIDEybDE3IDh2NUgxNXYtNXoiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSIxOCIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjI5LjUiIHk9IjI3IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNyIgcng9IjEiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSI0MSIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjE0IiB5PSI0NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNmM2UzYmYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE5LjUiIHI9IjIuMyIgZmlsbD0iIzFmNWY1YiIvPgo8L3N2Zz4K" alt="" width="28" height="28">
-        <span class="brand-text"><strong>Practice Lab</strong><small>Islamic Finance · Ayub</small></span>
+        <svg class="lab-logo" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <defs>
+            <linearGradient id="lab-logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".5" stop-color="#4f46e5"/><stop offset="1" stop-color="#9333ea"/></linearGradient>
+            <linearGradient id="lab-logo-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+          </defs>
+          <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lab-logo-g)"/>
+          <path d="M11 13.5 C17 8.5 23 8.5 29 13.5 M29 26.5 C23 31.5 17 31.5 11 26.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+          <rect x="6" y="15" width="10" height="10" rx="3" fill="#fff"/>
+          <rect x="24" y="15" width="10" height="10" rx="3" fill="#fff"/>
+          <circle cx="20" cy="10" r="4.2" fill="url(#lab-logo-c)" stroke="#fff" stroke-width="1.2"/>
+          <path d="M20 8.2v3.6" stroke="#92400e" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Practice Lab</strong><small>Islamic Finance</small></span>
       </a>
       <nav class="lab-nav" id="nav" aria-label="Sections"></nav>
       <div class="topbar-actions">
@@ -80,12 +91,15 @@
 <script src="modules/progress.js"></script>
 <script src="modules/srs.js"></script>
 <script src="modules/router.js"></script>
+<script src="lite/lab-pre.js"></script>
 <script src="modules/components.js"></script>
 <script src="modules/calculators.js"></script>
 <script src="modules/viz.js"></script>
+<script src="lite/lab-art.js"></script>
 <script src="modules/views/diagrams.js"></script>
 <script src="modules/views/numericals.js"></script>
 <script src="modules/views/play.js"></script>
+<script src="lite/lab-views.js"></script>
 <script src="lite/lite-app.js"></script>
 </body>
 </html>

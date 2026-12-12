@@ -201,7 +201,23 @@ These are additions on top of the merged feature set. They read and write the sa
 
 ## Companion build: Practice Lab
 
-\`Islamic-Finance-Practice-Lab.html\` (about 0.6 MB) is a second single-file app containing only the transaction diagrams, the three games, the numericals trainer and the calculators. It is built from the same modules (\`node tools/build-standalone.js --lab\`, shell in \`merged-src/lite/\`), so both files stay in step. It ships only the diagram, glossary, mode, concept and course-index data; links to lessons and other pages of the full system are shown as plain text. It stores its scores under its own key (\`ifl.lab.v3\`) and never reads, converts or writes the full system’s record.
+\`Islamic-Finance-Practice-Lab.html\` (about 0.7 MB) is a second single-file app containing only the transaction diagrams, the three games, the numericals trainer and the calculators. It is built from the same modules (\`node tools/build-standalone.js --lab\`, shell in \`merged-src/lite/\`), so both files stay in step. It ships only the diagram, glossary, mode, concept and course-index data; links to lessons and other pages of the full system are shown as plain text. It stores its scores under its own key (\`ifl.lab.v3\`) and never reads, converts or writes the full system’s record.
+
+### Practice Lab design
+
+The Lab has its own visual layer (\`lite/lite.css\`, \`lite/lab-pre.js\`, \`lite/lab-art.js\`, \`lite/lab-views.js\`); the full system looks exactly as before.
+
+| Area | What the student sees |
+|---|---|
+| Header | “Practice Lab · Islamic Finance” with its own logo (the author’s name is not in the header; the book is cited at the foot of the home page and on each diagram). Five colour-coded sections; on phones and tablets they become a bottom tab bar. Light, dark and system themes. |
+| Section colours | Home indigo, Diagrams teal, Games violet, Numericals orange, Calculators blue — used for the banner, buttons, focus rings and progress. Colour always sits next to a label, icon or shape. |
+| Banners | Every page opens with a banner: title, short lede, live counts (structures, problem types, tools, what the student has done) and a small animated illustration. |
+| Home | Hero, four progress rings, the four-step learning path (watch → build → work it out → experiment), “Up next for you” picked from unfinished work, and a legend for reading diagrams. |
+| Diagrams | Gallery grouped into six families (Sales, Forward sales, Leasing, Partnerships, Capital markets & funds, Services & support) with miniature flow thumbnails, family filter and search. In the viewer, arrows and travelling tokens are coloured by what moves (money, goods, contract, ownership, risk), each party carries a role icon, step labels are moved clear of party boxes, and the page adds the mode’s profile “at a glance”, links to the matching game, calculators and numericals, and previous/next paging. |
+| Games | Illustrated game cards with progress; the deal picker shows thumbnails, solved state and a family filter; score rings. |
+| Numericals | Given figures as tiles, answer rows, numbered working, category filter with per-category progress, and a link to the structure behind each problem. |
+| Calculators | Grouped and colour-coded tool cards (tried / chart badges), a highlighted result, numbered working, and sliders whose track fills as they move; “See the structure” links to the matching diagram. |
+| Motion | Gentle page and card entrances, flowing arrows in illustrations; everything is switched off by the system “reduce motion” setting. |
 
 The games add one optional field to the state record, \`games\` (game → key → {best, n, ts}). It defaults to an empty object, so older saved records and exports load unchanged and APP_STATE_VERSION stays 3. No course content was added or altered: every game is generated from existing diagram, glossary and mode records.
 `;
@@ -404,7 +420,7 @@ Generated ${date}. All suites live in \`merged-src/tools/qa/\` and run against t
 | Interactive flows 2 (\`flows2.js\`) | learning journey, extended notes and level switch, Teach me, diagram stepping, modes catalogue/compare, both concept-map views, glossary/acronyms, settings, export/import UI, skip link, modal focus trap, Escape/focus return, single flashcard flip | **${flows2Ok}/${flows2N} pass** |
 | Interactive flows 3 (\`flows3.js\`) | daily session (each step completes from real activity; yesterday’s work does not count), mastery map, stat strip, command palette (open, filter, content search, arrow keys, Enter, Escape, focus return, actions), lesson shortcuts N / P / M, reading-progress bar, 390 px overflow | **${flows3Ok}/${flows3N} pass** |
 | Interactive flows 4 (\`flows4.js\`) | animated diagrams (token motion, Play/Pause, reduced motion, all 34 render), calculator sliders and charts (two-way sync, textbook figures intact, no NaN on edge inputs), the three games (wrong and right paths, scoring, storage, export/import), 390 px overflow in dark theme | **${flows4Ok}/${flows4N} pass** |
-| Practice Lab (\`lab.js\`) | the companion file \`Islamic-Finance-Practice-Lab.html\`: all 168 pages render, no link leaves the lab, diagrams play, the three games, numericals and calculators work, own storage key, reload persistence, 390 px overflow, no network requests | **${labOk}/${labN} pass** |
+| Practice Lab (\`lab.js\`) | the companion file \`Islamic-Finance-Practice-Lab.html\`: all 168 pages render, no link leaves the lab, diagrams play, the three games, numericals and calculators work, own storage key, reload persistence, no overflow at 390 / 768 px, bottom tab bar on phones, header without the author’s name, section banners and accents, diagram role icons and paging, gallery / picker / numerical filters, slider fill, text contrast ≥ 4.5:1 on every Lab page in light and dark, reduced motion, no network requests | **${labOk}/${labN} pass** |
 | Migration (\`migrate.js\`) | File 2 state, File 1 state, both, imports of raw/own exports, unknown-file rejection, corrupt record, blocked storage | **32/32 pass** |
 | Calculations (\`calc.js\`) | ${Q.calc ? Q.calc.checks : 27} independently computed expected values (formulas re-derived in the test, not read from the app) + edge inputs (0, −1, 1e12, 0.005; non-numeric input is coerced to 0 by the input handler) on every calculator | **${Q.calc ? Q.calc.checks - Q.calc.failed : 27}/${Q.calc ? Q.calc.checks : 27} values correct; edge inputs: 0 problems** |
 | Responsive / accessibility (\`responsive.js\`) | horizontal overflow at 375 / 768 / 1280 px (light + dark) on 39 routes, unlabeled controls, tap targets, drawer, contrast of 13 token pairs in both themes | **overflow 0 · unlabeled 0 · small targets 0 · contrast all ≥ 4.5:1** |

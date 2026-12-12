@@ -9,7 +9,7 @@ step "2 reference integrity";        $NODE tools/check-integrity.js | tail -3
 step "3 build standalone file";      $NODE tools/build-standalone.js
 step "3b build Practice Lab";         $NODE tools/build-standalone.js --lab
 step "4 static QA";                  $NODE tools/qa/static.js | tail -16
-step "5 lint (no-undef etc.)";       $NODE "$(npm root -g)/eslint/bin/eslint.js" -c tools/qa/eslint.config.js app.js modules lite/lite-app.js lite/stub-data.js -f json | $NODE -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);const o={files:r.length,errors:r.reduce((a,f)=>a+f.errorCount,0),warnings:r.reduce((a,f)=>a+f.warningCount,0)};console.log(JSON.stringify(o));require('fs').writeFileSync('tools/qa/lint-result.json',JSON.stringify(o))})"
+step "5 lint (no-undef etc.)";       $NODE "$(npm root -g)/eslint/bin/eslint.js" -c tools/qa/eslint.config.js app.js modules lite/lite-app.js lite/stub-data.js lite/lab-pre.js lite/lab-art.js lite/lab-views.js -f json | $NODE -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const r=JSON.parse(s);const o={files:r.length,errors:r.reduce((a,f)=>a+f.errorCount,0),warnings:r.reduce((a,f)=>a+f.warningCount,0)};console.log(JSON.stringify(o));require('fs').writeFileSync('tools/qa/lint-result.json',JSON.stringify(o))})"
 step "6 zero-loss audit";            $NODE tools/qa/zero-loss.js | tail -3
 step "7 calculations";               $NODE tools/qa/calc.js | tail -3
 step "8 migration";                  $NODE tools/qa/migrate.js | tail -2

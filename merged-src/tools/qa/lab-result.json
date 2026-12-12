@@ -60,12 +60,83 @@
   "extra": []
  },
  {
+  "name": "phone: sections form a bottom tab bar with large tap targets",
+  "ok": true
+ },
+ {
+  "name": "no horizontal overflow at 768px",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "header shows the Lab brand without the author’s name",
+  "ok": true
+ },
+ {
+  "name": "each section has its own banner, highlighted tab and accent colour",
+  "ok": true,
+  "extra": {
+   "secFail": [],
+   "accents": [
+    "#818cf8",
+    "#2dd4bf",
+    "#a78bfa",
+    "#fb923c",
+    "#60a5fa"
+   ]
+  }
+ },
+ {
+  "name": "diagram parties carry role icons; viewer adds at-a-glance, practice links and paging",
+  "ok": true
+ },
+ {
+  "name": "diagram gallery: family filter and search",
+  "ok": true,
+  "extra": {
+   "allCards": 34,
+   "lease": 2,
+   "suk": 5,
+   "none": 0,
+   "emptyShown": 1
+  }
+ },
+ {
+  "name": "deal picker: family filter",
+  "ok": true
+ },
+ {
+  "name": "numericals: given figures as tiles and a category filter",
+  "ok": true,
+  "extra": {
+   "tiles": 3,
+   "dts": 3
+  }
+ },
+ {
+  "name": "calculator sliders show their filled track and drive the inputs",
+  "ok": true,
+  "extra": {
+   "f": "100.0%",
+   "v": true
+  }
+ },
+ {
+  "name": "text contrast at least 4.5:1 (3:1 for large text) on every Lab page, light and dark",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "reduced motion: no running animations and content fully visible",
+  "ok": true
+ },
+ {
   "name": "single offline file: no external resources or network requests",
   "ok": true,
   "extra": []
  },
  {
-  "name": "file size under 1 MB (0.62 MB)",
+  "name": "file size under 1 MB (0.72 MB)",
   "ok": true
  },
  {
