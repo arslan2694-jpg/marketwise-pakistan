@@ -413,7 +413,7 @@ Edges implied by record fields and therefore not stored: question/flashcard/exam
 
 ## Application state (APP_STATE_VERSION 3)
 
-Stored under `localStorage["ifl.v3"]`. Fields: `version, created, settings{theme, level, fontScale, reduceMotion, dailyGoal, name, examDate}, topics{id → visited, completed, time, views}, chapters, answers{questionId → n, correct, last, lastCorrect, topic}, attempts[], cards{flashcardId → reps, ease, interval, due, lapses, last, grade}, reviews[], notes[], bookmarks[], activity[], days{}, timerSessions[], guided{}, exam{}, cases{}, calcs{}, numericals{}, achievements{}, legacy{reviewsBefore, imported}, last{}`.
+Stored under `localStorage["ifl.v3"]`. Fields: `version, created, settings{theme, level, fontScale, reduceMotion, dailyGoal, name, examDate}, topics{id → visited, completed, time, views}, chapters, answers{questionId → n, correct, last, lastCorrect, topic}, attempts[], cards{flashcardId → reps, ease, interval, due, lapses, last, grade}, reviews[], notes[], bookmarks[], activity[], days{}, timerSessions[], guided{}, exam{}, cases{}, calcs{}, numericals{}, achievements{}, games{}, seen{kind → id → t, done}, legacy{reviewsBefore, imported}, last{}`; `settings` also holds `themeSet` (1 once a record follows the light default, so an explicit System choice is kept).
 
 ### Migrations (`modules/migrate.js`)
 | Function | From | To | Notes |

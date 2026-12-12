@@ -1462,13 +1462,13 @@ a.ref-pg:hover { border-color: var(--rk); transform: translateY(-2px); color: va
 .ref-show button[aria-pressed="true"] { background: var(--bg-elev); color: var(--text); box-shadow: var(--shadow); }
 .ref-count { margin-left: auto; font-variant-numeric: tabular-nums; }
 .ref-facets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.ref-facet { --tone: var(--text-3); display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 8px 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); font: 650 var(--fs-sm)/1.2 var(--font-sans); cursor: pointer; }
+.ref-facet { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 4px 8px 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-2); font: 650 var(--fs-sm)/1.2 var(--font-sans); cursor: pointer; }
 .ref-facet:first-child { padding-right: 12px; }
-.ref-facet:hover { border-color: color-mix(in srgb, var(--tone) 50%, var(--border)); color: var(--text); }
+.ref-facet:hover { border-color: color-mix(in srgb, var(--tone, var(--text-3)) 50%, var(--border)); color: var(--text); }
 .ref-facet[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg-elev); }
 .ref-facet-n { min-width: 22px; padding: 1px 6px; border-radius: 999px; background: var(--bg-sunk); color: var(--text-2); font-size: 11.5px; text-align: center; font-variant-numeric: tabular-nums; }
 .ref-facet[aria-pressed="true"] .ref-facet-n { background: color-mix(in srgb, var(--bg-elev) 22%, transparent); color: var(--bg-elev); }
-.ref-group-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone); flex: none; }
+.ref-group-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--tone, var(--text-3)); flex: none; }
 .ref-group { margin-top: 16px; }
 .ref-group-h { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 750 var(--fs-sm)/1.3 var(--font-sans); color: color-mix(in srgb, var(--tone) 74%, var(--text)); }
 .ref-group-n { margin-left: auto; font-weight: 650; color: var(--text-3); font-variant-numeric: tabular-nums; white-space: nowrap; }

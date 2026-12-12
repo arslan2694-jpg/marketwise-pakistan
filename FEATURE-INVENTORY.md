@@ -139,4 +139,37 @@ The full system loads the Lab's design layer and adds `ui.css`, `modules/ui-pre.
 | Motion | Gentle page, card and tile entrances and floating illustrations; all of it stops under the system “reduce motion” setting or the app’s own Motion: Reduced setting. |
 | Print | Banners and launchers lose their art and colour fills; the footer notice is kept. |
 
+### Reference numbers, indexes and navigation
+
+Every learning resource has one reference number, assigned by `modules/refs.js` from the fixed order of the course data (grouped the way each section lists it). Numbers never change with filters, progress or device, and the Practice Lab uses exactly the same D, G, N and T numbers, so teachers and study groups can say “open D07” or “answer Q9.12” in either file.
+
+| Resource | Code | Count | Numbered by | Index lives on |
+|---|---|---|---|---|
+| Chapters | Ch 1–Ch 18 | 18 | book order | Contents and index; Learn |
+| Transaction diagrams | D01–D34 | 34 | contract family (Sales, Forward sales, Leasing, Partnerships, Capital markets, Services) | /diagrams (both files) |
+| Learning games | G01–G03 | 3 | Build the deal, Term match, Sort the instruments | /play (both files) |
+| Numericals | N01–N33 | 33 | category | /numericals (both files) |
+| Calculators and checkers | T01–T25 | 25 | tool group | /tools (both files) |
+| Case studies | CS01–CS61 | 61 | chapter, then textbook → practice → scenario | /cases |
+| Financing modes | M01–M19 | 19 | data order | /modes |
+| Products | P01–P58 | 58 | catalogue category (Box 8.2 order) | /products |
+| Comparisons | CP01–CP29 | 29 | data order | /compare |
+| Concepts | CN01–CN85 | 85 | concept list order | /concepts |
+| Exam questions | E1.1 … | 136 | within each chapter | /exam/trainer |
+| Questions | Q1.1 … | 1338 | within each chapter | quiz hub ranges, chapter pages |
+| Flashcards | F1.1 … | 1053 | within each chapter | flashcard hub ranges, chapter pages |
+
+| Feature | What the student sees |
+|---|---|
+| Codes everywhere | A coloured code badge (one colour per kind) on every card, list row, table row, comparison, revision card, quiz question header, flashcard face and search result. |
+| Section index | On each section page a collapsible “Index of …” panel: progress ring, done / to go counts, search by number or title (a bare number such as 7 opens item 7), group chips, All / To do / Done filter, every entry a link with its status mark. It opens from `?view=index` and remembers whether it was open. |
+| Item pages | A reference bar under the heading (code, “Diagram 07 of 34”, previous / next, Index, and a jump list of every item), and at the end Previous / Back to index / Next cards with titles. Chapters page Ch 1 → Ch 18 the same way and list their own Q, F, E and CS ranges with progress. |
+| Contents and index | A new page (sidebar → Reference, the Lab’s nav, the dashboard and Lab home, the command palette): a find box that understands codes (D07, d7, “diagram 7”, CS12, Q9.12, E9.3), one tile per kind with its range and progress, the textbook contents with each chapter’s ranges, every section index, and a legend of the codes. |
+| Search | Typing a code in search or in the command palette opens that item directly; content results carry their codes; list search boxes (cases, modes, products, diagrams, deals) accept codes. |
+| Progress | Done means: diagram watched to its last step (or deal rebuilt), game played, numerical solved, tool tried, case worked through, exam question attempted, question answered correctly, flashcard reviewed; modes, products, comparisons and concepts count once opened. |
+
+The default theme is now **Light** for new visitors: dark text on a soft off-white (#f4f6fb) reads best for long textbook passages, projects well in classrooms and prints cleanly. Dark and System remain one click away (theme button or Settings). Records saved before this change held “System” only because it was the old default, so they move to Light once; a theme chosen from now on, including System, is kept (`settings.themeSet`).
+
+The numbering adds one optional state field, `seen` (kind → id → {t, done}): when a numbered item was first opened and, for diagrams, watched to the end. It defaults to an empty object and is merged on import, so older records and exports load unchanged and APP_STATE_VERSION stays 3.
+
 The games add one optional field to the state record, `games` (game → key → {best, n, ts}). It defaults to an empty object, so older saved records and exports load unchanged and APP_STATE_VERSION stays 3. No course content was added or altered: every game is generated from existing diagram, glossary and mode records.
