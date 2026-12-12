@@ -1,6 +1,6 @@
 /* Responsive + accessibility audit: horizontal overflow, tap targets, unlabeled controls, landmarks, focus, contrast. */
 const { launch, FILE } = require('./pw');
-const routes = ['/', '/learn', '/chapter/9?tab=topics', '/topic/t9.8.3', '/glossary', '/glossary?tab=acronyms', '/concepts', '/concepts?view=flow', '/flashcards', '/flashcards/review?chapter=9&n=3', '/quiz', '/quiz/run?n=3', '/modes', '/mode/salam', '/products', '/product/import-murabaha', '/diagrams', '/diagram/murabaha', '/cases', '/case/cs-murabaha-1', '/compare', '/finder', '/numericals?p=pool-profit', '/tools?tool=musharakah-pl', '/exam', '/exam/trainer?id=et-1', '/mock', '/planner', '/guided/crash45', '/timer', '/sources', '/search?q=murabaha', '/progress', '/settings', '/bookmarks', '/notes', '/practice', '/mistakes'];
+const routes = ['/', '/index', '/index?ch=12', '/diagrams?view=index', '/products?view=index', '/learn', '/chapter/9?tab=topics', '/topic/t9.8.3', '/glossary', '/glossary?tab=acronyms', '/concepts', '/concepts?view=flow', '/flashcards', '/flashcards/review?chapter=9&n=3', '/quiz', '/quiz/run?n=3', '/modes', '/mode/salam', '/products', '/product/import-murabaha', '/diagrams', '/diagram/murabaha', '/cases', '/case/cs-murabaha-1', '/compare', '/finder', '/numericals?p=pool-profit', '/tools?tool=musharakah-pl', '/exam', '/exam/trainer?id=et-1', '/mock', '/planner', '/guided/crash45', '/timer', '/sources', '/search?q=murabaha', '/progress', '/settings', '/bookmarks', '/notes', '/practice', '/mistakes'];
 function lum(c) { const a = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
 (async () => {
   const b = await launch();
@@ -8,7 +8,7 @@ function lum(c) { const a = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.
   for (const [w, scheme] of [[375, 'light'], [768, 'light'], [1280, 'dark'], [375, 'dark']]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, colorScheme: scheme, hasTouch: w < 800 });
     const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
-    await page.goto(FILE); await page.waitForTimeout(300);
+    await page.goto(FILE); await page.waitForTimeout(300); await page.evaluate(() => { IFL.store.update(s => { s.settings.theme = 'system'; }); IFL.applyTheme(); }); /* light is the default; follow the emulated scheme */
     for (const r of routes) {
       await page.evaluate(h => { location.hash = '#' + h; }, r); await page.waitForTimeout(150);
       const res = await page.evaluate(() => {

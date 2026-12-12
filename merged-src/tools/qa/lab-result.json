@@ -1,10 +1,10 @@
 [
  {
-  "name": "home renders with four section tiles and five nav entries",
+  "name": "home renders with four section tiles and six nav entries (with the index)",
   "ok": true
  },
  {
-  "name": "all 168 lab pages render",
+  "name": "all 169 lab pages render",
   "ok": true,
   "extra": []
  },
@@ -14,7 +14,7 @@
   "extra": []
  },
  {
-  "name": "all 134 distinct internal links resolve",
+  "name": "all 135 distinct internal links resolve",
   "ok": true,
   "extra": []
  },
@@ -78,11 +78,11 @@
   "extra": {
    "secFail": [],
    "accents": [
-    "#818cf8",
-    "#2dd4bf",
-    "#a78bfa",
-    "#fb923c",
-    "#60a5fa"
+    "#4f46e5",
+    "#0f766e",
+    "#7c3aed",
+    "#c2410c",
+    "#1d4ed8"
    ]
   }
  },
@@ -136,7 +136,7 @@
   "extra": []
  },
  {
-  "name": "file size under 1 MB (0.73 MB)",
+  "name": "file size under 1 MB (0.79 MB)",
   "ok": true
  },
  {

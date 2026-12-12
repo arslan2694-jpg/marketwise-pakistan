@@ -23,7 +23,7 @@
    "extra": []
   },
   {
-   "name": "all 80 inline scripts parse without syntax errors",
+   "name": "all 82 inline scripts parse without syntax errors",
    "ok": true,
    "extra": []
   },
@@ -45,7 +45,7 @@
    "ok": true
   },
   {
-   "name": "no route pattern is registered twice (53 routes)",
+   "name": "no route pattern is registered twice (54 routes)",
    "ok": true,
    "extra": []
   },
@@ -67,7 +67,7 @@
    "ok": true
   }
  ],
- "bytes": 6225490,
- "scripts": 80,
- "routes": 53
+ "bytes": 6291305,
+ "scripts": 82,
+ "routes": 54
 }

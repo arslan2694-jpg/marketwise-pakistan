@@ -18,6 +18,7 @@ const { launch, FILE } = require('./pw');
   });
   const routes = ['/', '/learn', '/learn/part-i', '/learn/part-ii', '/learn/part-iii', '/concepts', '/concepts?view=flow', '/glossary', '/glossary?tab=acronyms', '/quiz', '/practice', '/practice/run', '/flashcards', '/flashcards/review?scope=all', '/flashcards/review?scope=due', '/mistakes',
     '/modes', '/products', '/products/map', '/products/compare', '/products/finder', '/products/quiz', '/diagrams', '/cases', '/compare', '/finder', '/finder?path=purpose', '/numericals', '/tools', '/exam', '/exam/trainer', '/revision-cards', '/mock', '/planner', '/guided', '/timer',
+    '/index', '/index?ch=9', '/index?kind=case', '/diagrams?view=index', '/cases?view=index', '/modes?view=index', '/products?view=index', '/compare?view=index', '/concepts?view=index', '/exam/trainer?view=index', '/exam/trainer?chapter=9', '/play/match', '/play/sort', '/search?q=D07', '/search?q=Q9.12',
     '/sources', '/search?q=murabaha', '/search?q=takaful', '/search?q=riba', '/bookmarks', '/notes', '/progress', '/settings', '/quiz/run?n=8', '/mock/run?n=10&min=10', '/no-such-route'];
   ids.topics.forEach(t => { routes.push('/topic/' + t); });
   [1, 5, 9, 12, 15].forEach(t => routes.push('/teach/t' + (t === 9 ? '9.3' : t === 12 ? '12.3.4' : t === 15 ? '15.3.5' : t === 1 ? '1.5' : '5.6')));

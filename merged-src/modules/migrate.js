@@ -13,7 +13,7 @@
     return {
       version: VERSION,
       created: Date.now(),
-      settings: { theme: 'system', level: 'mba', fontScale: 1, reduceMotion: false, dailyGoal: 30, name: '', examDate: '' },
+      settings: { theme: 'light', themeSet: 1, level: 'mba', fontScale: 1, reduceMotion: false, dailyGoal: 30, name: '', examDate: '' },
       topics: {},          // topicId -> {visited, completed, time, views}
       chapters: {},        // n -> {visited}
       answers: {},         // questionId -> {n, correct, last, lastCorrect, topic}
@@ -32,6 +32,7 @@
       numericals: {},      // numerical id -> {n, correct, last}
       achievements: {},    // id -> ts
       games: {},           // game -> key -> {best, n, ts}  (learning games; optional, absent in older records)
+      seen: {},            // numbered resource kind -> id -> {t, done}  (opened / watched to the end; optional, absent in older records)
       legacy: { reviewsBefore: 0, imported: {} },
       last: {}
     };
@@ -104,7 +105,7 @@
     D = D || IFL.data;
     var s = defaults(), p = (old && old.progress) || {}, now = Date.now();
     if (old && old.settings) {
-      s.settings.theme = old.settings.theme || 'system';
+      s.settings.theme = old.settings.theme || 'light';
       s.settings.level = ['beginner', 'mba', 'exam'].indexOf(old.settings.explanationLevel) > -1 ? old.settings.explanationLevel : 'mba';
       s.settings.reduceMotion = !!old.settings.reducedMotion;
     }
@@ -180,6 +181,10 @@
     Object.keys(b.days || {}).forEach(function (k) { s.days[k] = Math.max(s.days[k] || 0, b.days[k]); });
     Object.keys(b.guided || {}).forEach(function (k) { var x = s.guided[k], y = b.guided[k]; if (!x || (y.finished && !x.finished)) s.guided[k] = y; });
     Object.keys(b.cases || {}).forEach(function (k) { s.cases[k] = s.cases[k] || b.cases[k]; });
+    Object.keys(b.seen || {}).forEach(function (kind) {
+      var into = s.seen[kind] = s.seen[kind] || {}, from = b.seen[kind] || {};
+      Object.keys(from).forEach(function (id) { var x = into[id], y = from[id]; if (!x) into[id] = y; else { x.t = Math.min(x.t || Infinity, y.t || Infinity); if (y.done && !x.done) x.done = y.done; } });
+    });
     Object.keys(b.achievements || {}).forEach(function (k) { s.achievements[k] = Math.min(s.achievements[k] || Infinity, b.achievements[k]); });
     s.legacy.reviewsBefore = (s.legacy.reviewsBefore || 0) + ((b.legacy && b.legacy.reviewsBefore) || 0);
     Object.keys((b.legacy && b.legacy.imported) || {}).forEach(function (k) { s.legacy.imported[k] = b.legacy.imported[k]; });
@@ -188,9 +193,13 @@
 
   /* ---------- version ladder for v3+ records ---------- */
   function migrateStateV3ToLatest(s) {
+    var themeSet = !!(s && s.settings && s.settings.themeSet);
     s = deepMerge(defaults(), s || {});
     ['attempts', 'reviews', 'notes', 'bookmarks', 'activity', 'timerSessions'].forEach(function (k) { if (!Array.isArray(s[k])) s[k] = []; });
     Object.keys(s.cards).forEach(function (k) { var c = cleanCard(s.cards[k]); if (c) s.cards[k] = c; else delete s.cards[k]; });
+    /* Light became the default theme. Records saved before then hold "system" only because it was the old default,
+       so they move to light once; a theme chosen from now on (including System) is kept (themeSet). */
+    if (!themeSet && s.settings.theme === 'system') s.settings.theme = 'light';
     s.version = VERSION;
     return s;
   }

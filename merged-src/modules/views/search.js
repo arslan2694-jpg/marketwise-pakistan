@@ -22,7 +22,7 @@
         (t.supplements || []).forEach(function (s) { (s.definitions || []).forEach(function (d) { add('definition', d.term, d.definition, '/topic/' + t.id, t.id, { ext: true }); }); });
       });
     });
-    D.flashcards.forEach(function (f) { add('flashcard', f.front, f.back, '/flashcards/review?topics=' + f.topicId, f.topicId); });
+    D.flashcards.forEach(function (f) { add('flashcard', f.front, f.back, '/flashcards/review?topics=' + f.topicId, f.topicId, { ref: f.id }); });
     D.questions.forEach(function (q) { add('question', q.prompt, (q.explanation || '') + ' ' + (q.options || []).join(' ') + ' ' + (typeof q.correctAnswer === 'string' ? q.correctAnswer : ''), '/quiz/run?retry=' + q.id, q.topicId); });
     D.exam.forEach(function (e) { add('exam', e.prompt, [(e.expectedStructure || []).join(' '), (e.keyConcepts || []).join(' '), (e.essentialPoints || []).join(' ')].join(' '), '/exam/trainer?id=' + e.id, e.topicId); });
     D.glossary.forEach(function (g) { add('glossary', g.term, [g.definition, g.extendedDefinition, (g.aliases || []).join(' '), (g.relatedTerms || []).join(' ')].join(' '), '/glossary?term=' + encodeURIComponent(g.id), g.topicId, { page: g.glossaryPage }); });
@@ -89,17 +89,26 @@
       var shown = res.filter(function (r) { return !type || r.d.type === type; }).slice(0, 100);
       var head = C.pageHead({ eyebrow: 'Search', title: q ? 'Results for “' + q + '”' : 'Search', desc: q ? res.length + ' results in ' + ms + ' ms across ' + Object.keys(counts).length + ' content types.' : 'Type in the search box above (shortcut: /). One search covers chapters, topics, definitions, glossary, acronyms, concepts, financing modes, products, diagrams, cases, numericals, calculators, comparisons, questions, flashcards and exam material.' });
       if (!q) return h('div', head);
+      /* a reference number such as D07, N12, CS08, Q9.12 or "diagram 7" opens that item directly */
+      var refHit = IFL.refs.find(q)[0], refCard = null;
+      if (refHit) {
+        refCard = h('section.card.ref-hit.rk-' + refHit.kind, h('span.ref-badge.lg.rk-' + refHit.kind, refHit.code),
+          h('div.ref-hit-t', h('div.eyebrow', refHit.label + ' · reference match'), h('h2', IFL.trunc(refHit.title, 160))),
+          h('a.btn.primary', { href: '#' + refHit.route }, 'Open ' + refHit.code, u.svg('right')));
+      }
       var hit = hubFor(q), hub = null;
       if (hit) {
         var p = C.relatedPanel(hit.type, hit.id, { limit: 12 });
         hub = h('section.card', h('div.row.between', h('div', h('div.eyebrow', hit.type === 'mode' ? 'Financing mode' : 'Concept'), h('h2', { style: { margin: 0 } }, hit.name)), h('a.btn.primary', { href: '#' + IFL.data.route(hit.type, hit.id) }, 'Open ' + hit.name)), p ? p : null);
       }
-      return h('div', head, hub,
+      if (refCard && !res.length) return h('div', C.pageHead({ eyebrow: 'Search', title: 'Results for “' + q + '”', desc: 'A reference number: it opens one numbered item.' }), refCard);
+      return h('div', head, refCard, hub,
         h('div.row', { style: { margin: '12px 0' } }, h('a.chip', { href: '#/search?q=' + encodeURIComponent(q), 'aria-pressed': String(!type) }, 'All (' + res.length + ')'),
           ORDER.filter(function (k) { return counts[k]; }).map(function (k) { return h('a.chip', { href: '#/search?q=' + encodeURIComponent(q) + '&type=' + k, 'aria-pressed': String(type === k) }, IFL.data.typeLabel(k) + ' (' + counts[k] + ')'); })),
         shown.length ? h('div.card', shown.map(function (r) {
           var d = r.d, m = d.topic ? IFL.course.topic(d.topic) : null;
-          return h('div.result', h('div.row', h('span.badge', IFL.data.typeLabel(d.type)), d.extra && d.extra.ext ? h('span.badge', 'extended notes') : null, h('a.t', { href: '#' + d.route, html: u.highlight(d.title, q) })),
+          var rf = d.extra && d.extra.ref ? IFL.refs.of('flashcard', d.extra.ref) : IFL.refs.fromHref(d.route);
+          return h('div.result', h('div.row', rf ? IFL.refs.badge(rf.kind, rf) : null, h('span.badge', IFL.data.typeLabel(d.type)), d.extra && d.extra.ext ? h('span.badge', 'extended notes') : null, h('a.t', { href: '#' + d.route, html: u.highlight(d.title, q) })),
             h('div.ctx', { html: u.highlight(snippet(d.text, q), q) }),
             h('div.src', m ? 'Chapter ' + m.chapter + ' · ' + (m.section === 'Appendix' ? 'Appendix' : 'Section ' + m.section) + ' · ' + m.title + (m.pages ? ' · ' + C.pagesLabel(m.pages) : '') : '', d.extra && d.extra.page && d.type === 'glossary' ? ' · Book glossary p. ' + d.extra.page : d.extra && d.extra.page ? ' · printed p. ' + d.extra.page : ''));
         })) : h('div.card', C.empty('No results', 'Try a different spelling — e.g. “Ijara”, “Musharaka”, “Istisna” all work without diacritics.')));

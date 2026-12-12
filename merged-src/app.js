@@ -5,7 +5,7 @@
   /* ---------- Theme ---------- */
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   IFL.applyTheme = function () {
-    var s = IFL.store.state.settings, t = s.theme || 'system';
+    var s = IFL.store.state.settings, t = s.theme || 'light';
     if (t === 'system') t = mq && mq.matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.style.setProperty('--font-scale', s.fontScale || 1);
@@ -13,15 +13,15 @@
     var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#0d1321' : '#f4f6fb');
     var tb = document.getElementById('theme-btn');
     if (tb) {
-      tb.setAttribute('aria-label', 'Theme: ' + (s.theme || 'system') + ' (click to change)');
+      tb.setAttribute('aria-label', 'Theme: ' + (s.theme || 'light') + ' (click to change)');
       /* the button shows the current choice: sun, moon or screen (system) */
-      var ic = { light: 'sun', dark: 'moon', system: 'monitor' }[s.theme || 'system'], old = tb.querySelector('svg');
+      var ic = { light: 'sun', dark: 'moon', system: 'monitor' }[s.theme || 'light'], old = tb.querySelector('svg');
       if (ic && IFL.ICONS[ic] && old) tb.replaceChild(u.svg(ic), old);
     }
   };
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (IFL.store.state.settings.theme === 'system') IFL.applyTheme(); });
   document.getElementById('theme-btn').addEventListener('click', function () {
-    var order = ['light', 'dark', 'system'], cur = IFL.store.state.settings.theme || 'system';
+    var order = ['light', 'dark', 'system'], cur = IFL.store.state.settings.theme || 'light';
     var next = order[(order.indexOf(cur) + 1) % 3];
     IFL.store.update(function (s) { s.settings.theme = next; });
     IFL.applyTheme(); u.toast('Theme: ' + next.charAt(0).toUpperCase() + next.slice(1));
@@ -36,7 +36,7 @@
     { label: 'Calculate', sec: 'calculate', items: [{ r: '/numericals', t: 'Numericals trainer', i: 'sum' }, { r: '/tools', t: 'Calculators and checkers', i: 'calc' }] },
     { label: 'Exam', sec: 'exam', items: [{ r: '/exam', t: 'Exam preparation', i: 'exam' }, { r: '/exam/trainer', t: 'Answer trainer', i: 'edit' }, { r: '/revision-cards', t: 'Rapid revision cards', i: 'bolt' }, { r: '/mock', t: 'Timed mock exams', i: 'flame' }, { r: '/planner', t: 'Exam planner', i: 'calendar' }] },
     { label: 'Study', sec: 'study', items: [{ r: '/guided/crash45', t: '45-minute study', i: 'bolt' }, { r: '/guided/revision90', t: '90-minute revision', i: 'clock' }, { r: '/guided/deep180', t: '3-hour deep study', i: 'teach' }, { r: '/timer', t: 'Study timer', i: 'clock' }] },
-    { label: 'Reference', sec: 'reference', items: [{ r: '/search', t: 'Search everything', i: 'search' }, { r: '/sources', t: 'Sources and page map', i: 'source' }] },
+    { label: 'Reference', sec: 'reference', items: [{ r: '/index', t: 'Contents and index', i: 'grid' }, { r: '/search', t: 'Search everything', i: 'search' }, { r: '/sources', t: 'Sources and page map', i: 'source' }] },
     { label: 'Personal', sec: 'personal', items: [{ r: '/progress', t: 'Progress and history', i: 'chart' }, { r: '/bookmarks', t: 'Bookmarks', i: 'bookmark' }, { r: '/notes', t: 'My notes', i: 'note' }, { r: '/settings', t: 'Settings', i: 'settings' }] }
   ];
   IFL.navItems = []; NAV.forEach(function (g) { g.items.forEach(function (it) { IFL.navItems.push({ r: it.r, t: it.t, i: it.i, group: g.label || '' }); }); });

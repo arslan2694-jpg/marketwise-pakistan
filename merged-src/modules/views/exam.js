@@ -80,10 +80,13 @@
       var items = A.exam.filter(function (e) { return (!ctx.query.chapter || e.chapter === Number(ctx.query.chapter)) && (!ctx.query.kind || e.kind === ctx.query.kind); });
       var e = ctx.query.id ? A.exam.filter(function (x) { return x.id === ctx.query.id; })[0] : null;
       if (!e) {
-        return h('div', C.pageHead({ eyebrow: 'Exam preparation', title: 'Exam answer trainer', desc: 'Choose a question, write your answer, then reveal the expected structure, key concepts, essential points and common mistakes.' }),
+        var RF = IFL.refs;
+        items = items.slice().sort(function (a, b) { var x = RF.of('exam', a.id), y = RF.of('exam', b.id); return (x ? x.n : 1e4) - (y ? y.n : 1e4); });
+        return h('div', C.pageHead({ eyebrow: 'Exam preparation', title: 'Exam answer trainer', desc: 'Choose a question, write your answer, then reveal the expected structure, key concepts, essential points and common mistakes. Questions are numbered by chapter: E9.3 is the third exam question of Chapter 9.' }),
+          RF.listIndex('exam', ctx, { note: 'numbered within each chapter' }),
           h('div.card', h('ul.list', items.map(function (x) {
             var done = IFL.store.state.exam[x.id];
-            return h('li', h('div.row', h('span.badge', KIND[x.kind] || x.kind), h('span.badge.info', 'Ch ' + x.chapter), done ? h('span.badge.ok', 'attempted') : null), h('a', { href: '#/exam/trainer?id=' + x.id, style: { display: 'block', marginTop: '4px' } }, x.prompt));
+            return h('li', h('div.row', RF.badge('exam', x.id), h('span.badge', KIND[x.kind] || x.kind), h('span.badge.info', 'Ch ' + x.chapter), done ? h('span.badge.ok', 'attempted') : null), h('a', { href: '#/exam/trainer?id=' + x.id, style: { display: 'block', marginTop: '4px' } }, x.prompt));
           }))));
       }
       var saved = IFL.store.state.exam[e.id] || {};
@@ -109,13 +112,11 @@
             })))]);
         IFL.progress.log('exam', 'Exam answer: ' + IFL.trunc(e.prompt, 50), '/exam/trainer?id=' + e.id);
       }
-      var idx = items.indexOf(e), nx = items[idx + 1];
-      return h('div',
+      return IFL.refs.decorate(h('div',
         C.pageHead({ crumbs: [{ label: 'Exam preparation', route: '/exam' }, { label: 'Answer trainer', route: '/exam/trainer' }], eyebrow: (KIND[e.kind] || e.kind) + ' · Chapter ' + e.chapter, title: e.prompt,
           actions: [C.bookmarkBtn({ type: 'exam', id: e.id, label: IFL.trunc(e.prompt, 70), route: '/exam/trainer?id=' + e.id }), C.noteBtn({ type: 'exam', id: e.id, label: IFL.trunc(e.prompt, 60), route: '/exam/trainer?id=' + e.id })] }),
         h('div.card', h('div.row.between', h('label', { for: 'exam-ta' }, h('strong', 'Your answer')), wc), ta, h('div.row', { style: { marginTop: '10px' } }, h('button.btn.primary', { type: 'button', onclick: show }, 'Reveal expected answer'), h('span.small.muted', 'Your draft is saved automatically.'))),
-        h('div', { style: { marginTop: '16px' } }, reveal),
-        nx ? h('div.row', { style: { marginTop: '16px' } }, h('a.btn', { href: '#/exam/trainer?id=' + nx.id }, 'Next question', u.svg('right'))) : null);
+        h('div', { style: { marginTop: '16px' } }, reveal)), 'exam', e.id);
     });
   });
 
@@ -130,7 +131,8 @@
       var counter = h('span.small.muted.tabular');
       function draw() {
         stage.innerHTML = ''; stage.appendChild(C.conceptCard(cards[i]));
-        counter.textContent = (i + 1) + ' / ' + cards.length;
+        counter.textContent = (IFL.refs.code('concept', cards[i].id) ? IFL.refs.code('concept', cards[i].id) + ' · ' : '') + (i + 1) + ' / ' + cards.length;
+        IFL.refs.markSeen('concept', cards[i].id);
         prevB.disabled = i === 0; nextB.disabled = i === cards.length - 1;
         history.replaceState(null, '', '#/revision-cards?i=' + i + (g ? '&group=' + encodeURIComponent(g) : ''));
       }
@@ -139,7 +141,7 @@
       IFL.keys = function (k) { if (k === 'ArrowRight') { nextB.click(); return true; } if (k === 'ArrowLeft') { prevB.click(); return true; } };
       var groupSel = h('select.input', { 'aria-label': 'Filter by group', style: { maxWidth: '240px' } }, h('option', { value: '' }, 'All concepts (' + list.length + ')'), Object.keys(groups).map(function (x) { return h('option', { value: x, selected: x === g }, x); }));
       groupSel.addEventListener('change', function () { IFL.go('/revision-cards' + (groupSel.value ? '?group=' + encodeURIComponent(groupSel.value) : '')); });
-      var jump = h('div.row', { style: { marginTop: '16px', justifyContent: 'center' } }, cards.map(function (c, k) { return h('button.chip', { type: 'button', onclick: function () { i = k; draw(); } }, c.name); }));
+      var jump = h('div.row', { style: { marginTop: '16px', justifyContent: 'center' } }, cards.map(function (c, k) { return h('button.chip', { type: 'button', onclick: function () { i = k; draw(); } }, IFL.refs.badge('concept', c.id), c.name); }));
       draw();
       return h('div', C.pageHead({ eyebrow: 'Exam preparation', title: 'Rapid revision cards', desc: 'Concept · one-line definition · three key points · one distinction · exam trigger · source. Use ← → keys to move.', actions: [groupSel] }),
         h('div.row', { style: { justifyContent: 'center', marginBottom: '12px' } }, prevB, counter, nextB), stage, jump);

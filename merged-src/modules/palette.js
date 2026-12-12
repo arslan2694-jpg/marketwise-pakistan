@@ -13,6 +13,7 @@
     add('Suggested', 'Today’s session', '/today', 'calendar', 'daily plan');
     (IFL.navItems || []).forEach(function (it) { if (it.r !== '/today') add('Go to', it.t, it.r, it.i, it.group); });
     add('Go to', 'Achievements and history', '/progress', 'trophy');
+    add('Go to', 'Contents and index — every numbered diagram, game, numerical, tool, case and more', '/index', 'grid', 'D01, N05, CS12, Q9.4 …');
     IFL.course.chapters.forEach(function (c) { add('Chapters', 'Chapter ' + c.n + ': ' + c.title, '/chapter/' + c.n, 'book'); });
     add('Actions', 'Quick quiz — 10 mixed questions', '/quiz/run?n=10', 'quiz');
     add('Actions', 'Personalised practice — 10 questions', '/practice/run?n=10', 'target');
@@ -47,12 +48,14 @@
     function draw() {
       var q = input.value.trim(), nq = u.norm(q), terms = nq.split(/\s+/).filter(Boolean);
       items = [];
+      /* a reference number (D07, N12, CS08, Q9.12, "diagram 7") goes straight to that item */
+      IFL.refs.find(q).filter(function (r) { return r.kind !== 'chapter'; }).forEach(function (r) { items.push({ group: 'Reference', title: r.code + ' · ' + IFL.trunc(r.title, 90), route: r.route, ref: r }); });
       var matched = !terms.length ? cmds.filter(function (c) { return c.group === 'Suggested' || c.group === 'Go to'; })
         : cmds.filter(function (c) { return terms.every(function (t) { return c.n.indexOf(t) > -1; }); })
           .sort(function (a, b) { return (a.n.indexOf(terms[0]) === 0 ? 0 : 1) - (b.n.indexOf(terms[0]) === 0 ? 0 : 1); }).slice(0, 8);
       matched.forEach(function (c) { items.push(c); });
       if (q.length >= 2) {
-        IFL.searchQuery(q, 8).forEach(function (r) { items.push({ group: 'Content', title: r.d.title, route: r.d.route, badge: IFL.data.typeLabel(r.d.type) }); });
+        IFL.searchQuery(q, 8).forEach(function (r) { var rf = IFL.refs.fromHref(r.d.route); items.push({ group: 'Content', title: (rf ? rf.code + ' · ' : '') + r.d.title, route: r.d.route, badge: IFL.data.typeLabel(r.d.type) }); });
         items.push({ group: 'Content', title: 'See all results for “' + q + '”', route: '/search?q=' + encodeURIComponent(q), icon: 'search' });
       }
       list.innerHTML = '';
@@ -60,7 +63,7 @@
       items.forEach(function (it, i) {
         if (it.group !== group) { group = it.group; list.appendChild(h('div.palette-group', { role: 'presentation' }, group)); }
         list.appendChild(h('div.palette-item', { role: 'option', id: 'pal-' + i, 'aria-selected': 'false', onclick: function () { go(it); }, onmousemove: function () { if (active !== i) setActive(i, false); } },
-          it.badge ? h('span.badge', it.badge) : u.svg(it.icon || 'dot'), h('span.palette-title', it.title), it.hint ? h('span.small.muted', it.hint) : null));
+          it.ref ? IFL.refs.badge(it.ref.kind, it.ref) : it.badge ? h('span.badge', it.badge) : u.svg(it.icon || 'dot'), h('span.palette-title', it.title), it.hint ? h('span.small.muted', it.hint) : null));
       });
       if (!items.length) list.appendChild(h('div.palette-empty.muted', 'Nothing matches. Try a term such as “Murabaha”, “Riba” or “Sukuk”.'));
       setActive(0, false); list.scrollTop = 0;

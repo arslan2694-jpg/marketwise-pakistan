@@ -22,23 +22,26 @@
       var other = Object.keys(T).filter(function (k) { return !listed[k]; });
       var groups = GROUPS.concat(other.length ? [{ t: 'Other tools', d: '', k: other }] : []);
       var open = ctx.query.tool || ctx.query.calc || ''; if (open === 'sleeping-partner') open = 'musharakah-pl';
-      var panel = h('div');
+      var panel = h('div'), RF = IFL.refs;
       function show(k) {
         panel.innerHTML = '';
         if (!T[k]) return;
         var tid = home[k];
+        RF.markSeen('tool', k);
+        panel.appendChild(RF.bar('tool', k));
         panel.appendChild(h('section.card', { id: 'tool-panel' },
           h('div.row.between', h('div.eyebrow', 'Interactive tool'), tid ? h('a.btn.sm', { href: '#/topic/' + tid }, 'Open the lesson: ' + IFL.course.sourceLabel(tid)) : null),
           IFL.calc(k), (function () { var m = T[k].modeId && IFL.data.mode(T[k].modeId); return m ? h('p.small', { style: { marginTop: '8px' } }, 'Financing mode: ', h('a', { href: '#/mode/' + m.id }, m.name)) : null; })()));
-        setTimeout(function () { var el = document.getElementById('tool-panel'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+        panel.appendChild(RF.pager('tool', k));
+        setTimeout(function () { var el = panel.firstChild; if (el && el.isConnected) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
       }
       var total = Object.keys(T).length;
       var body = h('div.stack', groups.map(function (g) {
         return h('section.card', h('h2', { style: H2 }, g.t), g.d ? h('p.small.muted', g.d) : null,
           h('div.grid.grid-3', g.k.filter(function (k) { return T[k]; }).map(function (k) {
             var c = T[k], kind = c.kind === 'checker' ? 'Rule checker' : c.textbook ? 'Textbook figures' : 'Practice calculator';
-            return h('button.card.card-link.tool-card', { type: 'button', onclick: function () { show(k); } },
-              h('span.badge.' + (c.kind === 'checker' ? 'info' : c.textbook ? 'accent' : 'gold'), kind),
+            return h('a.card.card-link.tool-card' + (k === open ? '.sel' : ''), { href: '#/tools?tool=' + k, 'aria-current': k === open ? 'true' : null },
+              h('div.row', RF.badge('tool', k), h('span.badge.' + (c.kind === 'checker' ? 'info' : c.textbook ? 'accent' : 'gold'), kind), (IFL.store.state.calcs || {})[k] ? h('span.badge.ok', u.svg('check'), 'Tried') : null),
               h('h3', { style: { fontSize: 'var(--fs-md)', margin: '8px 0 4px' } }, c.title),
               h('p.small.text-2', { style: { margin: 0 } }, c.source));
           })));
@@ -56,7 +59,7 @@
           ['#/mock', 'flame', 'Timed mock exam', 'Exam conditions with a full review.']
         ].map(function (x) { return h('a.card.card-link', { href: x[0] }, h('h3', { style: { fontSize: 'var(--fs-md)', margin: 0 } }, u.svg(x[1]), ' ', x[2]), h('p.small.text-2', { style: { margin: '6px 0 0' } }, x[3])); })));
       var node = h('div', C.pageHead({ eyebrow: 'Practise', title: 'Interactive tools', desc: total + ' calculators and rule checkers. Textbook calculators reproduce the book’s own figures until you change an input; practice calculators and checkers apply the book’s rules to your own figures and are labelled as such. None of them is a Fatwa.' }),
-        panel, body, more);
+        panel, RF.listIndex('tool', ctx, { note: 'numbered by group' }), body, more);
       if (open) setTimeout(function () { show(open); });
       return node;
     });

@@ -20,7 +20,7 @@
     { id: 'calculate', name: 'Calculate', re: /^\/(numericals|tools)(\/|$)/ },
     { id: 'exam', name: 'Exam', re: /^\/(exam|revision-cards|mock|planner)(\/|$)/ },
     { id: 'study', name: 'Study', re: /^\/(guided|timer)(\/|$)/ },
-    { id: 'reference', name: 'Reference', re: /^\/(search|sources)(\/|$)/ },
+    { id: 'reference', name: 'Reference', re: /^\/(search|sources|index)(\/|$)/ },
     { id: 'personal', name: 'Personal', re: /^\/(progress|bookmarks|notes|settings)(\/|$)/ }
   ];
   IFL.uiSections = SECTIONS;

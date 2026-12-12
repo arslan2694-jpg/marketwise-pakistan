@@ -7,9 +7,9 @@
   function kindBadge(c) { var k = KIND[c.kind] || KIND.scenario; return h('span.badge.' + k[0], k[1]); }
 
   IFL.route('/cases', function (ctx) {
-    var cases = IFL.data.cases, q = ctx.query.q || '', kind = ctx.query.kind || '', ch = ctx.query.chapter || '', mode = ctx.query.mode || '';
+    var RF = IFL.refs, cases = RF.list('case').map(function (r) { return IFL.data.caseStudy(r.id); }), q = ctx.query.q || '', kind = ctx.query.kind || '', ch = ctx.query.chapter || '', mode = ctx.query.mode || '';
     var done = IFL.store.state.cases || {};
-    var input = h('input.input', { type: 'search', value: q, placeholder: 'Search cases…', 'aria-label': 'Search cases', style: { maxWidth: '280px' } });
+    var input = h('input.input', { type: 'search', value: q, placeholder: 'Search cases or CS12…', 'aria-label': 'Search cases by title, text or reference number', style: { maxWidth: '280px' } });
     var kindSel = h('select.input', { 'aria-label': 'Kind of case', style: { maxWidth: '220px' } }, h('option', { value: '' }, 'All kinds'), Object.keys(KIND).map(function (k) { return h('option', { value: k, selected: k === kind }, KIND[k][1]); }));
     var chSel = h('select.input', { 'aria-label': 'Chapter', style: { maxWidth: '220px' } }, h('option', { value: '' }, 'All chapters'), IFL.course.chapters.map(function (c) { return h('option', { value: c.n, selected: String(c.n) === ch }, 'Chapter ' + c.n); }));
     var modeSel = h('select.input', { 'aria-label': 'Financing mode', style: { maxWidth: '220px' } }, h('option', { value: '' }, 'All modes'), IFL.data.modes.map(function (m) { return h('option', { value: m.id, selected: m.id === mode }, m.name); }));
@@ -20,14 +20,16 @@
         if (kind && c.kind !== kind) return false;
         if (ch && String(c.chapter) !== ch) return false;
         if (mode && c.modeIds.indexOf(mode) < 0) return false;
-        return !nq || u.norm(c.title + ' ' + c.scenario + ' ' + (c.conceptLabel || '')).indexOf(nq) > -1;
+        var ref = RF.of('case', c.id), num = /^(?:cs|case)?\s*0*(\d{1,3})$/.exec(q.toLowerCase());
+        if (num) return ref && ref.n === Number(num[1]);
+        return !nq || u.norm((ref ? ref.code + ' ' : '') + c.title + ' ' + c.scenario + ' ' + (c.conceptLabel || '')).indexOf(nq) > -1;
       });
       count.textContent = list.length + ' of ' + cases.length + ' cases';
       grid.innerHTML = '';
       if (!list.length) grid.appendChild(C.empty('No cases match', 'Change the filters.'));
       list.forEach(function (c) {
         grid.appendChild(h('a.card.card-link', { href: '#/case/' + c.id },
-          h('div.row', kindBadge(c), h('span.badge', IFL.course.sourceLabel(c.topicId)), done[c.id] ? h('span.badge.ok', '✓ worked') : null),
+          h('div.row', RF.badge('case', c.id), kindBadge(c), h('span.badge', IFL.course.sourceLabel(c.topicId)), done[c.id] ? h('span.badge.ok', '✓ worked') : null),
           h('h3', { style: { fontSize: 'var(--fs-md)', margin: '8px 0 4px' } }, c.title), c.conceptLabel ? h('div.small.muted', c.conceptLabel) : null,
           h('p.small.text-2', { style: { margin: '4px 0 0' } }, IFL.trunc(c.scenario, 150)),
           c.modeIds.length ? h('div.row', { style: { marginTop: '6px' } }, c.modeIds.map(function (m) { return h('span.chip.static', IFL.data.mode(m).name); })) : null));
@@ -38,6 +40,7 @@
     draw();
     return h('div',
       C.pageHead({ eyebrow: 'Application', title: 'Case Study Lab', desc: 'Apply the book\'s rules to business situations. Textbook cases use the book\'s own figures; practice cases and educational scenarios are generated for learning to apply the textbook\'s framework, and are labelled. None of these are Shari’ah rulings.' }),
+      RF.listIndex('case', ctx, { note: 'numbered by chapter' }),
       h('section.card', h('div.row', input, kindSel, chSel, modeSel, h('span.spacer'), count)), grid);
   });
 
@@ -97,12 +100,12 @@
     }
     steps.appendChild(s1);
     var rel = C.relatedPanel('case', c.id, { skip: ['topic'], limit: 6 });
-    return h('div',
+    return IFL.refs.decorate(h('div',
       C.pageHead({ crumbs: [{ label: 'Case Study Lab', route: '/cases' }, { label: IFL.trunc(c.title, 40) }], eyebrow: (KIND[c.kind] || KIND.scenario)[1], title: c.title,
         actions: [C.bookmarkBtn({ type: 'case', id: c.id, label: c.title, route: '/case/' + c.id }), C.noteBtn({ type: 'case', id: c.id, label: c.title, route: '/case/' + c.id })] }),
       h('section.card', h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Scenario'), h('p', c.scenario), c.facts && c.facts.length ? h('ul.small', c.facts.map(function (f) { return h('li', f); })) : null,
         c.conceptLabel ? h('p.small.muted', 'Concept: ' + c.conceptLabel) : null,
         h('p.small.muted', c.disclaimer || 'Educational case based on the textbook; not a Shari’ah ruling or professional advice.')),
-      steps, rel);
+      steps, rel), 'case', c.id);
   });
 })();

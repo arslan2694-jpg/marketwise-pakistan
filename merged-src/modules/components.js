@@ -149,7 +149,7 @@
     var wrap = h('div.q-card' + (opts.defer ? '.defer' : ''));
     var answered = false;
     if (opts.showMeta !== false) wrap.appendChild(h('div.q-meta',
-      h('span.badge.accent', TYPE_LABEL[q.type] || q.type), q.format ? h('span.badge', q.format === 'ordering' ? 'Sequence' : 'Matching') : null, q.difficulty ? h('span.badge', DIFF[q.difficulty] || q.difficulty) : null, q.cognitiveLevel ? h('span.badge', q.cognitiveLevel.charAt(0).toUpperCase() + q.cognitiveLevel.slice(1)) : null,
+      IFL.refs ? IFL.refs.badge('question', q.id) : null, h('span.badge.accent', TYPE_LABEL[q.type] || q.type), q.format ? h('span.badge', q.format === 'ordering' ? 'Sequence' : 'Matching') : null, q.difficulty ? h('span.badge', DIFF[q.difficulty] || q.difficulty) : null, q.cognitiveLevel ? h('span.badge', q.cognitiveLevel.charAt(0).toUpperCase() + q.cognitiveLevel.slice(1)) : null,
       h('span.badge.info', IFL.course.sourceLabel(q.topicId))));
     wrap.appendChild(h('div.q-text', { id: 'qt-' + q.id }, q.prompt));
     var area = h('div', { role: 'group', 'aria-labelledby': 'qt-' + q.id }); wrap.appendChild(area);
@@ -473,6 +473,7 @@
       u.append(detail, [h('div.row', h('span.badge.accent', 'Step ' + (cur + 1) + ' of ' + d.steps.length), h('span.badge', KIND[s.kind] || s.kind)), h('h4', { style: { margin: '8px 0 4px' } }, s.label), h('p', { style: { margin: 0 } }, s.detail)]);
       prev.disabled = cur === 0; next.disabled = cur === d.steps.length - 1;
       if (!playing) playBtn.lastChild.textContent = cur >= d.steps.length - 1 ? 'Replay' : 'Play';
+      if (cur > 0 && cur === d.steps.length - 1 && IFL.onDiagramEnd) IFL.onDiagramEnd(d.id);
     }
     var prev = h('button.btn', { type: 'button', onclick: function () { setStep(cur - 1); } }, u.svg('left'), 'Previous');
     var next = h('button.btn.primary', { type: 'button', onclick: function () { setStep(cur + 1); } }, 'Next step', u.svg('right'));

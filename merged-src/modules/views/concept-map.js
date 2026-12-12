@@ -258,7 +258,7 @@
       var listAlt = h('details.acc', h('summary', 'Text list of all concepts (accessible alternative)'), h('div.acc-body', h('ul', lanes.map(function (l) { return h('li', h('a', { href: '#/topic/' + l.s.topic }, l.s.label), l.items.length ? h('ul', l.items.map(function (c) { return h('li', h('a', { href: '#/concept/' + c.id }, c.name)); })) : null); }))));
       return h('div',
         C.pageHead({ eyebrow: 'Navigate', title: 'Concept map', desc: 'From the Islamic economic system to Takaful: pillars on the left follow the course sequence; concepts sit beside the pillar they belong to, and lines show the relationships identified in the textbook.' }),
-        viewTabs('spine'), toolbar, h('div', { style: { overflowX: 'auto' } }, h('div', { style: { minWidth: '720px' } }, svgEl)), h('div', { style: { marginTop: '14px' } }, panel),
+        viewTabs('spine'), IFL.refs.listIndex('concept', ctx, { note: 'in the order of the concept list' }), toolbar, h('div', { style: { overflowX: 'auto' } }, h('div', { style: { minWidth: '720px' } }, svgEl)), h('div', { style: { marginTop: '14px' } }, panel),
         h('div', { style: { marginTop: '14px' } }, listAlt));
     });
   }, { wide: true });
@@ -281,7 +281,7 @@
     } : { flashcards: [], questions: [] };
     var nav = topicIds.length ? [h('a.btn', { href: '#/quiz/run?topics=' + topicIds.join(',') + '&n=10' }, u.svg('quiz'), 'Quiz this concept'), h('a.btn', { href: '#/flashcards/review?topics=' + topicIds.join(',') }, u.svg('cards'), 'Flashcards')] : [];
     var rel = C.relatedPanel('concept', c.id, { skip: ['topic'], limit: 10 });
-    return h('div',
+    return IFL.refs.decorate(h('div',
       C.pageHead({ crumbs: [{ label: 'Concept map', route: '/concepts?focus=' + c.id }, { label: c.name }], eyebrow: 'Major concept', title: c.name,
         actions: [C.bookmarkBtn({ type: 'concept', id: c.id, label: c.name, route: '/concept/' + c.id }), C.noteBtn({ type: 'concept', id: c.id, label: c.name, route: '/concept/' + c.id })].concat(nav) }),
       h('section.card', { style: { marginBottom: '16px' } }, h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Relationship graph'), IFL.egoGraph(c, all)),
@@ -295,6 +295,6 @@
           rel,
           (mentions.flashcards.length || mentions.questions.length) ? h('section.card', h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Also mentioning “' + core + '”'),
             mentions.flashcards.length ? h('div', h('div.small.muted', 'Flashcards'), h('ul.small', mentions.flashcards.map(function (f) { return h('li', h('a', { href: '#' + IFL.data.route('flashcard', f.id) }, IFL.trunc(f.front, 90))); }))) : null,
-            mentions.questions.length ? h('div', h('div.small.muted', 'Questions'), h('ul.small', mentions.questions.map(function (q) { return h('li', h('a', { href: '#/quiz/run?retry=' + q.id }, IFL.trunc(q.prompt, 90))); }))) : null) : null)));
+            mentions.questions.length ? h('div', h('div.small.muted', 'Questions'), h('ul.small', mentions.questions.map(function (q) { return h('li', h('a', { href: '#/quiz/run?retry=' + q.id }, IFL.trunc(q.prompt, 90))); }))) : null) : null))), 'concept', c.id, { indexHref: '/concepts?view=index' });
   }, { wide: true });
 })();

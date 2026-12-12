@@ -75,7 +75,8 @@
         h('section.card', h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Chapter quizzes'),
           h('div.grid.grid-auto', IFL.course.chapters.map(function (c) {
             var best = IFL.store.state.attempts.filter(function (a) { return a.chapter === c.n; }).map(function (a) { return Math.round(100 * a.score / a.total); });
-            return h('a.btn', { href: '#/quiz/run?chapter=' + c.n, style: { justifyContent: 'space-between' } }, 'Ch ' + c.n + ' · ' + IFL.trunc(c.title, 22), best.length ? h('span.badge.' + (Math.max.apply(null, best) >= 70 ? 'ok' : 'warn'), 'best ' + Math.max.apply(null, best) + '%') : null);
+            var rg = IFL.refs.chapterRange('question', c.n);
+            return h('a.btn.ref-chbtn', { href: '#/quiz/run?chapter=' + c.n, style: { justifyContent: 'space-between' } }, h('span.ref-chbtn-t', h('span', 'Ch ' + c.n + ' · ' + IFL.trunc(c.title, 22)), rg ? h('span.ref-chbtn-r', rg) : null), best.length ? h('span.badge.' + (Math.max.apply(null, best) >= 70 ? 'ok' : 'warn'), 'best ' + Math.max.apply(null, best) + '%') : null);
           }))),
         h('section.card', h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Recent attempts'),
           hist.length ? h('div.table-wrap', h('table', h('thead', h('tr', h('th', 'Quiz'), h('th', 'Score'), h('th', 'When'))),

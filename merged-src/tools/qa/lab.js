@@ -10,10 +10,10 @@ const results = []; const ok = (n, c, x) => { results.push({ name: n, ok: !!c, e
   const reqs = []; page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWith('data:')) reqs.push(r.url()); });
   const go = async (h, w = 120) => { await page.evaluate(x => { location.hash = '#' + x; }, h); await page.waitForTimeout(w); };
   await page.goto(FILE); await page.waitForTimeout(400);
-  ok('home renders with four section tiles and five nav entries', await page.locator('#view .play-card').count() === 4 && await page.locator('#nav a').count() === 5);
-  const routes = await page.evaluate(() => ['/', '/diagrams', '/play', '/play/build', '/play/match', '/play/sort', '/play/sort?by=family', '/numericals', '/tools']
+  ok('home renders with four section tiles and six nav entries (with the index)', await page.locator('#view .play-card').count() === 4 && await page.locator('#nav a').count() === 6);
+  const routes = await page.evaluate(() => ['/', '/index', '/diagrams', '/play', '/play/build', '/play/match', '/play/sort', '/play/sort?by=family', '/numericals', '/tools']
     .concat(IFL.data.diagrams.map(d => '/diagram/' + d.id), IFL.data.diagrams.map(d => '/play/build?id=' + d.id), IFL.numericals.map(g => '/numericals?p=' + g.id + (g.book ? '&s=book' : '')), IFL.numericals.map(g => '/numericals?p=' + g.id + '&s=3'), Object.keys(IFL.calcTypes).map(k => '/tools?tool=' + k)));
-  const bad = [], dead = new Set(); const LOCAL = /^#\/($|\?|diagrams|diagram\/|play|numericals|tools)/;
+  const bad = [], dead = new Set(); const LOCAL = /^#\/($|\?|diagrams|diagram\/|play|numericals|tools|index)/;
   for (const r of routes) {
     await go(r, 60);
     const st = await page.evaluate(() => ({ t: document.getElementById('view').textContent, links: [...document.querySelectorAll('#view a[href^="#/"]')].map(a => a.getAttribute('href')), h1: !!document.querySelector('#view h1') }));
@@ -68,7 +68,7 @@ const results = []; const ok = (n, c, x) => { results.push({ name: n, ok: !!c, e
   }
   ok('each section has its own banner, highlighted tab and accent colour', secFail.length === 0 && accents.size === 5, { secFail, accents: [...accents] });
   await go('/diagram/tawarruq', 300);
-  ok('diagram parties carry role icons; viewer adds at-a-glance, practice links and paging', await page.evaluate(() => document.querySelectorAll('#view .party-badge').length === IFL.data.diagram('tawarruq').parties.length && document.querySelectorAll('#view .lab-glance-tile').length >= 4 && !!document.querySelector('#view .lab-action[href="#/play/build?id=tawarruq"]') && document.querySelectorAll('#view .lab-pager .lab-page').length === 2));
+  ok('diagram parties carry role icons; viewer adds at-a-glance, practice links and paging', await page.evaluate(() => document.querySelectorAll('#view .party-badge').length === IFL.data.diagram('tawarruq').parties.length && document.querySelectorAll('#view .lab-glance-tile').length >= 4 && !!document.querySelector('#view .lab-action[href="#/play/build?id=tawarruq"]') && !!document.querySelector('#view .ref-bar a.ref-bar-index') && document.querySelectorAll('#view .ref-pager .ref-pg').length === 3));
   await go('/diagrams', 250);
   const vis = sel => page.evaluate(s => [...document.querySelectorAll(s)].filter(e => e.offsetParent !== null).length, sel);
   const allCards = await vis('#view .lab-dcard');

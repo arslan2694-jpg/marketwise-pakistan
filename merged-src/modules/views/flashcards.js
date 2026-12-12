@@ -25,7 +25,7 @@
           deckLink('New cards', 'scope=new', counts.new, 'Cards you have not seen yet, in book order.'),
           deckLink('Mixed session', 'scope=all', cards.length, 'Due first, then new, then the rest.')),
         h('h2', { style: { marginTop: '24px' } }, 'By chapter'),
-        h('div.grid.grid-auto', IFL.course.chapters.map(function (c) { return deckLink('Ch ' + c.n + ' · ' + IFL.trunc(c.title, 40), 'chapter=' + c.n, c.counts.flashcards); })),
+        h('div.grid.grid-auto', IFL.course.chapters.map(function (c) { var rg = IFL.refs.chapterRange('flashcard', c.n); return deckLink('Ch ' + c.n + ' · ' + IFL.trunc(c.title, 40), 'chapter=' + c.n, c.counts.flashcards, rg ? 'Cards ' + rg : null); })),
         h('h2', { style: { marginTop: '24px' } }, 'By category'),
         h('div.grid.grid-auto', CATS.filter(function (k) { return byCat[k]; }).map(function (k) { return deckLink(k, 'cat=' + encodeURIComponent(k), byCat[k]); })));
     });
@@ -67,8 +67,8 @@
       var c = card(), meta = IFL.course.topic(c.topicId);
       flipped = false;
       var flash = h('div.flash', { role: 'button', tabindex: 0, 'aria-label': 'Flashcard. Press space or enter to flip.' },
-        h('div.flash-face.front', h('span.badge.accent.cat', c.category), h('div.front-text', c.front), h('div.hint', 'Click or press Space to reveal')),
-        h('div.flash-face.back', h('div.row.between', h('span.badge', c.category), h('span.small.muted', meta ? IFL.course.sourceLabel(c.topicId) : '')),
+        h('div.flash-face.front', h('div.flash-refs', IFL.refs ? IFL.refs.badge('flashcard', c.id) : null, h('span.badge.accent.cat', c.category)), h('div.front-text', c.front), h('div.hint', 'Click or press Space to reveal')),
+        h('div.flash-face.back', h('div.row.between', h('span.row', IFL.refs ? IFL.refs.badge('flashcard', c.id) : null, h('span.badge', c.category)), h('span.small.muted', meta ? IFL.course.sourceLabel(c.topicId) : '')),
           h('p', { style: { fontSize: 'var(--fs-lg)', marginTop: '12px' } }, c.back),
           c.backAlt ? h('p.small.text-2', h('strong', 'Also noted: '), c.backAlt) : null,
           meta ? h('div.small', h('a', { href: '#/topic/' + c.topicId, onclick: function (e) { e.stopPropagation(); } }, 'Source: Chapter ' + meta.chapter + ', §' + meta.section + ' ' + meta.title + (meta.pages ? ' (' + C.pagesLabel(meta.pages) + ')' : ''))) : null));

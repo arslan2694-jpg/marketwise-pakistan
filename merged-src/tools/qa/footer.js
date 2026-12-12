@@ -43,7 +43,7 @@ function inspect(lines) {
       /<meta name="author" content="Arslan Ahmad">/.test(html) && /<meta name="copyright" content="&copy; 2026 Arslan Ahmad/.test(html) && /<meta charset/i.test(head));
     const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); const page = await ctx.newPage();
     const errs = []; page.on('pageerror', e => errs.push(e.message));
-    await page.goto('file://' + app.file); await page.waitForTimeout(500);
+    await page.goto('file://' + app.file); await page.waitForTimeout(500); await page.evaluate(() => { IFL.store.update(s => { s.settings.theme = 'system'; }); IFL.applyTheme(); }); /* light is the default; follow the emulated scheme */
     const routes = app.name === 'main' ? MAIN_ROUTES : await page.evaluate(() => ['/', '/diagrams', '/play', '/play/build', '/play/match', '/play/sort', '/numericals', '/tools', '/no-such-page']
       .concat(IFL.data.diagrams.map(d => '/diagram/' + d.id), IFL.numericals.map(g => '/numericals?p=' + g.id), Object.keys(IFL.calcTypes).map(k => '/tools?tool=' + k)));
     const bad = [];

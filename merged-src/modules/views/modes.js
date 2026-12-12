@@ -11,7 +11,7 @@
     var modes = IFL.data.modes, cat = ctx.query.cat || '', ret = ctx.query.ret || '', q = ctx.query.q || '';
     var cats = []; modes.forEach(function (m) { if (cats.indexOf(m.category) < 0) cats.push(m.category); });
     var rets = []; modes.forEach(function (m) { if (rets.indexOf(m.returnType) < 0) rets.push(m.returnType); });
-    var search = h('input.input', { type: 'search', value: q, placeholder: 'Search modes…', 'aria-label': 'Search financing modes', style: { maxWidth: '260px' } });
+    var search = h('input.input', { type: 'search', value: q, placeholder: 'Search modes or M05…', 'aria-label': 'Search financing modes by name or reference number', style: { maxWidth: '260px' } });
     var body = h('div'), count = h('span.small.muted');
     var picked = [];
     var cmpBtn = h('button.btn.primary.sm', { type: 'button', disabled: true, onclick: function () { IFL.go('/compare?modes=' + picked.join(',')); } }, u.svg('compare'), 'Compare selected');
@@ -21,7 +21,8 @@
     }
     function draw() {
       var nq = u.norm(q);
-      var list = modes.filter(function (m) { return (!cat || m.category === cat) && (!ret || m.returnType === ret) && (!nq || u.norm([m.name, m.category, m.shariahBasis, m.commonUse, m.distinguishingFeature].join(' ')).indexOf(nq) > -1); });
+      var num = /^(?:m|mode)?\s*0*(\d{1,2})$/i.exec(q.trim());
+      var list = modes.filter(function (m) { return (!cat || m.category === cat) && (!ret || m.returnType === ret) && (num ? IFL.refs.of('mode', m.id).n === Number(num[1]) : !nq || u.norm([IFL.refs.code('mode', m.id), m.name, m.category, m.shariahBasis, m.commonUse, m.distinguishingFeature].join(' ')).indexOf(nq) > -1); });
       count.textContent = list.length + ' of ' + modes.length + ' modes';
       body.innerHTML = '';
       if (!list.length) { body.appendChild(C.empty('No modes match', 'Change the filters.')); return; }
@@ -34,7 +35,7 @@
           var cb = h('input', { type: 'checkbox', 'aria-label': 'Select ' + m.name + ' for comparison', onchange: function () { var i = picked.indexOf(m.id); if (cb.checked) { if (picked.length >= 4) { cb.checked = false; u.toast('Compare up to four modes'); return; } picked.push(m.id); } else if (i > -1) picked.splice(i, 1); cmpBtn.disabled = picked.length < 2; } });
           cb.checked = picked.indexOf(m.id) > -1;
           var tog = h('button.btn.sm', { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'md-' + m.id, onclick: function () { var open = detail.hidden; detail.hidden = !open; tog.setAttribute('aria-expanded', String(open)); tog.textContent = open ? 'Hide' : 'Show'; } }, 'Show');
-          return [h('tr', h('td', cb), h('th', { scope: 'row' }, h('a', { href: '#/mode/' + m.id }, m.name)), h('td', m.category), h('td', h('span.badge.' + (m.returnType === 'Fixed' ? 'info' : 'gold'), m.returnType)), h('td.small', IFL.trunc(m.typicalTenor, 90)), h('td', h('a', { href: '#/chapter/' + m.chapter }, 'Ch ' + m.chapter)), h('td', tog)), detail];
+          return [h('tr', h('td', cb), h('th', { scope: 'row' }, h('span.ref-cell', IFL.refs.badge('mode', m.id), h('a', { href: '#/mode/' + m.id }, m.name))), h('td', m.category), h('td', h('span.badge.' + (m.returnType === 'Fixed' ? 'info' : 'gold'), m.returnType)), h('td.small', IFL.trunc(m.typicalTenor, 90)), h('td', h('a', { href: '#/chapter/' + m.chapter }, 'Ch ' + m.chapter)), h('td', tog)), detail];
         })))));
     }
     search.addEventListener('input', u.debounce(function () { q = search.value.trim(); draw(); }, 150));
@@ -43,6 +44,7 @@
     return h('div',
       C.pageHead({ eyebrow: 'Apply', title: 'Financing modes', desc: modes.length + ' contracts and structures the book describes — from Murabaha and Salam to Sukuk, Takaful and Kafalah — with their Shari’ah basis, ownership and risk, return, tenor, conditions and risks. A mode is a contract; the products built on the modes are in the product catalogue.',
         actions: [h('a.btn', { href: '#/products' }, u.svg('bank'), 'Product catalogue (' + IFL.data.products.length + ')'), h('a.btn', { href: '#/finder' }, u.svg('compass'), 'Which mode applies?'), h('a.btn', { href: '#/compare' }, u.svg('compare'), 'Comparison lab')] }),
+      IFL.refs.listIndex('mode', ctx),
       h('section.card', h('div.row', search, cmpBtn, h('span.spacer'), count), chips(cats, function () { return cat; }, function (v) { cat = v; }, 'Category'), chips(rets, function () { return ret; }, function (v) { ret = v; }, 'Return type')),
       h('section.card', body),
       h('p.small.muted', 'Descriptions summarise the textbook’s discussion and are not Shari’ah rulings.'));

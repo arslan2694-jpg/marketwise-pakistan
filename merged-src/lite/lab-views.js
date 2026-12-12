@@ -74,16 +74,17 @@
   function famTag(f) { return h('span.lab-fam-tag.fam-' + f.id, h('span.lab-dot'), f.name); }
 
   /* ---------- diagram gallery ---------- */
-  R['/diagrams'] = function () {
-    var D = IFL.data, all = D.diagrams, fam = 'all', q = '';
+  R['/diagrams'] = function (ctx) {
+    var D = IFL.data, all = D.diagrams, fam = 'all', q = '', RF = IFL.refs;
     var node = h('div', C.pageHead({ eyebrow: 'Watch', title: 'Transaction diagrams', desc: 'Every financing structure as an animated flow. Press Play and watch money, goods, documents, ownership and risk move between the parties — one numbered step at a time.' }));
     bannerStats(node, [[all.length, 'structures'], [A.FAMILIES.length, 'families'], [solvedCount(), 'rebuilt by you']]);
     var counts = {}, groups = [];
     function card(d) {
       var f = A.family(d.id), best = buildBest(d.id);
-      return h('article.lab-dcard.fam-' + f.id, { 'data-text': (d.title + ' ' + d.summary).toLowerCase() },
+      var ref = RF.of('diagram', d.id);
+      return h('article.lab-dcard.fam-' + f.id, { 'data-text': ((ref ? ref.code + ' ' + ref.label + ' diagram ' + ref.n + ' ' : '') + d.title + ' ' + d.summary).toLowerCase() },
         h('div.lab-dcard-thumb', A.thumb(d)),
-        h('div.lab-dcard-body', famTag(f),
+        h('div.lab-dcard-body', h('div.lab-dcard-tags', RF.badge('diagram', d.id), famTag(f)),
           h('h3', h('a.lab-stretch', { href: '#/diagram/' + d.id }, d.title)),
           h('p.small.text-2', IFL.trunc(d.summary, 120)),
           h('div.lab-dcard-foot', h('span.badge', u.svg('flow'), d.steps.length + ' steps'),
@@ -107,13 +108,15 @@
       var any = false;
       groups.forEach(function (g) {
         var vis = 0;
-        g.cards.forEach(function (c) { var ok = !q || c.getAttribute('data-text').indexOf(q) > -1; c.hidden = !ok; if (ok) vis++; });
+        var num = /^(?:d|diagram)?\s*0*(\d{1,2})$/.exec(q), code = num ? 'd' + (num[1].length < 2 ? '0' : '') + num[1] + ' ' : null;
+        g.cards.forEach(function (c) { var t = c.getAttribute('data-text'), ok = !q || (code ? t.indexOf(code) === 0 : t.indexOf(q) > -1); c.hidden = !ok; if (ok) vis++; });
         g.el.hidden = !(fam === 'all' || fam === g.id) || !vis; if (!g.el.hidden) any = true;
       });
       empty.hidden = any;
     }
-    var search = h('input.input.lab-search', { type: 'search', placeholder: 'Search structures…', 'aria-label': 'Search transaction diagrams', oninput: function () { q = search.value.trim().toLowerCase(); apply(); } });
+    var search = h('input.input.lab-search', { type: 'search', placeholder: 'Search by title or number (e.g. D07)…', 'aria-label': 'Search transaction diagrams by title or reference number', oninput: function () { q = search.value.trim().toLowerCase(); apply(); } });
     u.append(node, [
+      RF.listIndex('diagram', ctx, { note: 'numbered by family' }),
       h('section.card.lab-legend-card', h('div.lab-legend-head', h('h2.lab-h2', 'How to read a diagram'), h('p.small.text-2', 'Parties are boxes; each numbered arrow is one step. The token travelling along an arrow shows what changes hands.')), A.flowLegend(false)),
       h('div.lab-toolbar', familyFilter(counts, function (id) { fam = id; apply(); }), h('label.lab-search-wrap', u.svg('search'), search)),
       groups.map(function (g) { return g.el; }), empty]);
@@ -165,13 +168,9 @@
       IFL.labNumsFor(d.id).forEach(function (g) { acts.push(actionTile('#/numericals?p=' + g.id + (g.book ? '&s=book' : ''), 'hash', 'act-num', g.title, g.book ? 'Numerical with the book’s figures' : 'Numerical with practice figures')); });
       extra.push(h('section.card.lab-practise', h('div.lab-card-head', h('span.lab-card-ico', u.svg('target')), h('div', h('h2.lab-h2', 'Practise this structure'), h('p.small.text-2', 'Rebuild the sequence, then work the numbers it produces.'))),
         h('div.lab-grid.lab-actions', acts)));
-      var seq = order(), i = seq.indexOf(d.id), prev = D.diagram(seq[(i - 1 + seq.length) % seq.length]), next = D.diagram(seq[(i + 1) % seq.length]);
-      extra.push(h('nav.lab-pager', { 'aria-label': 'More diagrams' },
-        h('a.lab-page.prev', { href: '#/diagram/' + prev.id }, u.svg('left'), h('span', h('span.small', 'Previous'), h('strong', prev.title))),
-        others.length ? h('div.lab-related', h('span.small.muted', 'Related'), others.map(function (href) { var o = D.diagram(href.split('/').pop()); return o ? h('a.chip', { href: href }, o.title) : null; })) : h('span'),
-        h('a.lab-page.next', { href: '#/diagram/' + next.id }, h('span', h('span.small', 'Next'), h('strong', next.title)), u.svg('right'))));
+      if (others.length) extra.push(h('div.lab-related', h('span.small.muted', 'Related structures'), others.map(function (href) { var o = D.diagram(href.split('/').pop()); return o ? h('a.chip', { href: href }, IFL.refs.badge('diagram', o.id), o.title) : null; })));
       u.append(node, extra);
-      return node;
+      return IFL.refs.decorate(node, 'diagram', d.id);
     });
   };
 
@@ -198,7 +197,7 @@
     var node = h('div', C.pageHead({ eyebrow: 'Games', title: 'Learning games', desc: 'Three short games built from the course’s own diagrams, glossary and financing-mode profiles. They train what exams ask for: the order of a transaction, the exact meaning of a term and how each instrument earns its return.' }));
     bannerStats(node, [[solved + '/' + D.diagrams.length, 'deals rebuilt'], [matchN, 'term rounds'], [sortBest != null ? sortBest + '%' : '—', 'best sort']]);
     function card(route, kind, cls, title, text, stat, pct) {
-      return h('a.card.card-link.lab-game.' + cls, { href: '#' + route }, h('div.lab-game-top', gameArt(kind)),
+      return h('a.card.card-link.lab-game.' + cls, { href: '#' + route }, h('div.lab-game-top', gameArt(kind), IFL.refs.badge('game', kind, { lg: true })),
         h('div.lab-game-body', h('h2', title), h('p.text-2', text), pct != null ? C.bar(pct, 'thin') : null, h('div.row', h('span.badge.accent', stat), h('span.spacer'), h('span.lab-play-cta', 'Play', u.svg('right')))));
     }
     u.append(node, [h('div.lab-grid.lab-games',
@@ -214,26 +213,44 @@
   };
 
   /* ---------- Build the deal: picker (the game itself is the shared page) ---------- */
+  /* the three games are G01–G03; a deal in Build the deal keeps its diagram number (D07 is the same deal everywhere) */
+  function gamePage(id) { return function (ctx, base) { return Promise.resolve(base(ctx)).then(function (node) { return IFL.refs.decorate(node, 'game', id, { pager: false }); }); }; }
+  R['/play/match'] = gamePage('match'); R['/play/sort'] = gamePage('sort');
   R['/play/build'] = function (ctx, base) {
-    if (ctx.query.id) return base(ctx);
-    var D = IFL.data, solved = solvedCount(), fam = 'all', counts = {}, cards = [];
+    if (ctx.query.id) {
+      return Promise.resolve(base(ctx)).then(function (node) {
+        if (!node || !IFL.refs.of('diagram', ctx.query.id)) return node;
+        IFL.refs.markSeen('game', 'build');
+        var to = function (x) { return '/play/build?id=' + x.id; };
+        return IFL.refs.decorate(node, 'diagram', ctx.query.id, { seen: false, routeFor: to, indexHref: '/play/build', noun: 'Deal' });
+      });
+    }
+    var D = IFL.data, solved = solvedCount(), fam = 'all', counts = {}, cards = [], q = '';
     var node = h('div', C.pageHead({ crumbs: [{ label: 'Learning games', route: '/play' }, { label: 'Build the deal' }], eyebrow: 'Game', title: 'Build the deal', desc: 'Choose a transaction. Its steps are shuffled; rebuild the sequence from the first step to the last, then watch it run.' }));
     var grid = h('div.lab-grid.lab-bgrid');
     order().forEach(function (id) {
       var d = D.diagram(id), f = A.family(id), best = buildBest(id);
       counts[f.id] = (counts[f.id] || 0) + 1;
-      var c = h('a.card.card-link.lab-bcard.fam-' + f.id, { href: '#/play/build?id=' + d.id, 'data-fam': f.id },
-        h('div.lab-dcard-thumb', A.thumb(d)), famTag(f), h('strong.lab-bcard-t', d.title),
+      var ref = IFL.refs.of('diagram', id);
+      var c = h('a.card.card-link.lab-bcard.fam-' + f.id, { href: '#/play/build?id=' + d.id, 'data-fam': f.id, 'data-text': ((ref ? ref.code + ' ' : '') + d.title).toLowerCase() },
+        h('div.lab-dcard-thumb', A.thumb(d)), h('div.lab-dcard-tags', IFL.refs.badge('diagram', id), famTag(f)), h('strong.lab-bcard-t', d.title),
         h('div.row', best === 100 ? h('span.badge.ok', u.svg('check'), 'Solved') : best != null ? h('span.badge.gold', 'Best ' + best + '%') : h('span.badge', d.steps.length + ' steps'), h('span.spacer'), h('span.lab-play-cta', 'Play', u.svg('right'))));
       cards.push(c); grid.appendChild(c);
     });
     var pct = Math.round(100 * solved / D.diagrams.length);
+    var empty = h('p.lab-empty', { hidden: true }, 'No deal matches your search.');
+    var search = h('input.input.lab-search', { type: 'search', placeholder: 'Find a deal by title or number (e.g. D07)…', 'aria-label': 'Find a deal by title or reference number', oninput: function () { q = search.value.trim().toLowerCase(); filter(); } });
     u.append(node, [
       h('section.card.lab-progress-card', A.ring(solved, D.diagrams.length, 'Deals rebuilt', { text: solved + '/' + D.diagrams.length }),
         h('div', h('h2.lab-h2', solved ? solved + ' of ' + D.diagrams.length + ' deals rebuilt' : 'Start with any deal'), h('p.small.text-2', solved === D.diagrams.length ? 'Every structure rebuilt — replay any of them to keep the sequences fresh.' : 'Tip: start with Murabaha, Salam and Ijarah — the other structures combine their steps.'), C.bar(pct))),
-      familyFilter(counts, function (id) { fam = id; cards.forEach(function (c) { c.hidden = !(fam === 'all' || c.getAttribute('data-fam') === fam); }); }),
-      grid]);
+      h('div.lab-toolbar', familyFilter(counts, function (id) { fam = id; filter(); }), h('label.lab-search-wrap', u.svg('search'), search)),
+      grid, empty]);
     return node;
+    function filter() {
+      var num = /^(?:d|deal|diagram)?\s*0*(\d{1,2})$/.exec(q), code = num ? 'd' + (num[1].length < 2 ? '0' : '') + num[1] + ' ' : null, vis = 0;
+      cards.forEach(function (c) { var t = c.getAttribute('data-text'), ok = (fam === 'all' || c.getAttribute('data-fam') === fam) && (!q || (code ? t.indexOf(code) === 0 : t.indexOf(q) > -1)); c.hidden = !ok; if (ok) vis++; });
+      empty.hidden = vis > 0;
+    }
   };
 
   /* ---------- Numericals: the shared trainer panel with a categorised, colour-coded problem list ---------- */
@@ -255,7 +272,12 @@
           var ds = IFL.data.diagrams.filter(function (d) { return (NUMS_FOR[d.id] || []).indexOf(gdef.id) > -1; }).slice(0, 2);
           if (ds.length) panel.appendChild(h('div.lab-num-links', h('span.small.muted', 'See the structure behind it:'), ds.map(function (d) { return h('a.chip', { href: '#/diagram/' + d.id }, u.svg('flow'), d.title); })));
         }
-        out.appendChild(panel);
+        if (IFL.refs.of('numerical', cur)) {
+          IFL.refs.markSeen('numerical', cur);
+          out.appendChild(IFL.refs.bar('numerical', cur));
+          out.appendChild(panel);
+          out.appendChild(IFL.refs.pager('numerical', cur));
+        } else out.appendChild(panel);
       } else {
         out.appendChild(h('section.card.lab-howto', h('h2.lab-h2', 'How the trainer works'),
           h('ol.lab-steps-row', [['doc', 'Read the given figures', 'Textbook figures or fresh practice figures.'], ['hash', 'Enter your answers', 'Commas are fine; money to the nearest unit.'], ['check', 'Check and see the working', 'Every step of the calculation is shown.'], ['refresh', 'New practice problem', 'Same rules, new numbers — as often as you like.']].map(function (s, i) {
@@ -278,11 +300,11 @@
           h('div.lab-grid.lab-ngrid', list.map(function (g) {
             var a = ans['num-' + g.id];
             return h('a.card.card-link.lab-ncard' + (cur === g.id ? '.sel' : ''), { href: '#/numericals?p=' + g.id + (g.book ? '&s=book' : ''), 'aria-current': cur === g.id ? 'true' : null },
-              h('div.row', g.book ? h('span.badge.accent', 'Book figures + practice') : h('span.badge.gold', 'Practice'), a ? h('span.badge.' + (a.lastCorrect ? 'ok' : 'warn'), a.correct + '/' + a.n + ' solved') : null),
+              h('div.row', IFL.refs.badge('numerical', g.id), g.book ? h('span.badge.accent', 'Book figures + practice') : h('span.badge.gold', 'Practice'), a ? h('span.badge.' + (a.lastCorrect ? 'ok' : 'warn'), a.correct + '/' + a.n + ' solved') : null),
               h('h3', g.title), h('p.small.text-2', g.source));
           }))));
       });
-      u.append(out, [h('h2.lab-section-title', panel ? 'All problem types' : 'Choose a problem'), chips, sections]);
+      u.append(out, [IFL.refs.listIndex('numerical', ctx, { note: 'numbered by category' }), h('h2.lab-section-title', panel ? 'All problem types' : 'Choose a problem'), chips, sections]);
       return out;
     });
   };

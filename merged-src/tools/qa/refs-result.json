@@ -1,0 +1,170 @@
+{
+ "passed": 41,
+ "failed": 0,
+ "results": [
+  {
+   "name": "every resource kind is numbered completely (chapter 18, diagram 34, game 3, numerical 33, tool 25, case 61, mode 19, product 58, comparison 29, concept 85, exam 136, question 1338, flashcard 1053)",
+   "ok": true
+  },
+  {
+   "name": "reference codes and ids are unique within each kind",
+   "ok": true
+  },
+  {
+   "name": "numbers run 1, 2, 3 … without gaps; questions, flashcards and exam questions restart in each chapter (Q9.1 …)",
+   "ok": true
+  },
+  {
+   "name": "two-digit codes in the agreed forms (D01, G01, N01, T01, CS01, M01, P01, CP01, CN01, Ch 1)",
+   "ok": true
+  },
+  {
+   "name": "typed references resolve (D07, d7, “diagram 7”, Q9.12, “case 12”, Ch 9 …) and unknown ones do not",
+   "ok": true
+  },
+  {
+   "name": "every numbered item page shows its code, “x of N”, a jump list and the right previous / next (diagram, numerical, tool, case, mode, product, comparison, concept, exam, chapter)",
+   "ok": true
+  },
+  {
+   "name": "first item: no previous, “Diagram 01 of 34”, Back to index goes to the section index",
+   "ok": true
+  },
+  {
+   "name": "Next moves to D02",
+   "ok": true
+  },
+  {
+   "name": "the jump list opens any item directly (D21)",
+   "ok": true
+  },
+  {
+   "name": "Index in the bar opens the section with its numbered index expanded",
+   "ok": true
+  },
+  {
+   "name": "index search finds by number (7 → D07), by code and by title; family filter and Done filter work",
+   "ok": true
+  },
+  {
+   "name": "watching a diagram to the last step marks it done; opening one marks it started",
+   "ok": true
+  },
+  {
+   "name": "the section index header shows done and remaining (1 watched, 33 to go)",
+   "ok": true
+  },
+  {
+   "name": "progress survives a reload and an export/import merge (state.seen)",
+   "ok": true
+  },
+  {
+   "name": "cards show their code and lists run in number order (cases, products, numericals, tools, deals, exam questions)",
+   "ok": true
+  },
+  {
+   "name": "the case search box accepts a number (CS12 → one case)",
+   "ok": true
+  },
+  {
+   "name": "financing modes table shows M01–M19",
+   "ok": true
+  },
+  {
+   "name": "quiz questions carry their reference (Q9.x) in the question header",
+   "ok": true
+  },
+  {
+   "name": "flashcards carry their reference (F9.x) on both faces",
+   "ok": true
+  },
+  {
+   "name": "quiz hub lists each chapter’s question range (Q9.1–Q9.n)",
+   "ok": true
+  },
+  {
+   "name": "chapter pages page between chapters and list their numbered questions, flashcards, exam questions and cases",
+   "ok": true
+  },
+  {
+   "name": "revision cards show their concept number (CN…)",
+   "ok": true
+  },
+  {
+   "name": "search: a typed reference opens a direct match (Q9.12)",
+   "ok": true
+  },
+  {
+   "name": "search results carry reference codes",
+   "ok": true
+  },
+  {
+   "name": "command palette: typing a code (n12) offers that item first",
+   "ok": true
+  },
+  {
+   "name": "Contents and index: 13 kind tiles, 18 chapters with ranges, 10 section indexes, a legend, and its own nav entry",
+   "ok": true
+  },
+  {
+   "name": "the index find box goes straight to a code and finds titles across kinds",
+   "ok": true
+  },
+  {
+   "name": "a kind tile opens that index on the page",
+   "ok": true
+  },
+  {
+   "name": "dashboard links to the Contents and index",
+   "ok": true
+  },
+  {
+   "name": "the Lab numbers its diagrams, games, numericals and tools only",
+   "ok": true
+  },
+  {
+   "name": "every D, G, N and T number is identical in the Lab and in the full learning system",
+   "ok": true
+  },
+  {
+   "name": "every Lab item page shows the same code in its reference bar",
+   "ok": true
+  },
+  {
+   "name": "Lab Contents and index: 4 tiles, 4 section indexes, the nav entry is current",
+   "ok": true
+  },
+  {
+   "name": "Build the deal keeps the deal’s diagram number and pages between deals",
+   "ok": true
+  },
+  {
+   "name": "full system: a new visitor gets the light theme, even on a dark-mode device",
+   "ok": true
+  },
+  {
+   "name": "Lab: a new visitor gets the light theme, even on a dark-mode device",
+   "ok": true
+  },
+  {
+   "name": "records saved under the old “system” default move to Light once; Dark, and System chosen from now on, are kept",
+   "ok": true
+  },
+  {
+   "name": "…including before first paint (no dark flash for such a record on a dark-mode device)",
+   "ok": true
+  },
+  {
+   "name": "no horizontal overflow on index and item pages at 320–1280 px, light and dark (both builds)",
+   "ok": true
+  },
+  {
+   "name": "reference badges, indexes, bars and pagers keep text contrast ≥ 4.5:1 in light and dark (both builds)",
+   "ok": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true
+  }
+ ]
+}

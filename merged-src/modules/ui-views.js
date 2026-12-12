@@ -36,6 +36,9 @@
       /* the eight areas of the course, each in its section colour, with live counts */
       var launch = h('section.ui-launch', { 'aria-labelledby': 'launch-title' },
         h('div.ui-section-head', h('h2#launch-title', 'Explore the course'), h('p.small.text-2', 'Every part of the platform, colour-coded the same way as the sidebar.')),
+        h('a.ref-cta', { href: '#/index' }, h('span.ref-cta-ico', u.svg('grid')),
+          h('span.ref-cta-t', h('strong', 'Contents and index'), h('span.small', 'Every chapter, diagram, numerical, case, product and exam question by number — ' + ['diagram', 'numerical', 'case', 'product'].map(function (k) { return IFL.refs.range(k); }).join(' · ') + ' · Q9.4 …')),
+          u.svg('right')),
         h('div.grid.ui-launch-grid', LAUNCH.map(function (L) {
           var pct = L.pct ? L.pct(o) : null;
           return h('a.ui-launch-tile.sec-' + L.sec, { href: '#' + L.route },
@@ -79,7 +82,17 @@
   }
   R['/learn'] = learn; R['/learn/:part'] = learn;
   R['/chapter/:n'] = function (ctx, base) {
-    return Promise.resolve(base(ctx)).then(function (node) { if (node) { var hc = node.querySelector('header.card'); if (hc) hc.classList.add('part-' + partOfChapter(ctx.params.n)); } return node; });
+    return Promise.resolve(base(ctx)).then(function (node) {
+      if (!node) return node;
+      var hc = node.querySelector('header.card'); if (hc) hc.classList.add('part-' + partOfChapter(ctx.params.n));
+      /* chapters: previous / next chapter and the contents; the chapter's own numbered resources */
+      var n = String(Number(ctx.params.n));
+      IFL.refs.decorate(node, 'chapter', n, { seen: false, after: 'header.card', indexHref: '/index' });
+      var tab = ctx.query.tab || 'overview';
+      var res = tab === 'overview' || tab === 'practice' ? IFL.refs.chapterResources(Number(n)) : null;
+      var pg = node.querySelector('.ref-pager'); if (res && pg) node.insertBefore(res, pg);
+      return node;
+    });
   };
 
   /* ---------- products: colour by category ---------- */
@@ -106,9 +119,9 @@
   };
   R['/mode/:id'] = function (ctx, base) {
     return Promise.resolve(base(ctx)).then(function (node) {
-      var m = IFL.data.mode(ctx.params.id), head = node && node.querySelector('.page-head');
+      var m = IFL.data.mode(ctx.params.id) || IFL.data.mode(((IFL.data.aliases || {}).modes || {})[ctx.params.id]), head = node && node.querySelector('.page-head');
       if (m && head) head.classList.add('ui-cat', 'cat-' + (Math.max(0, MCATS.indexOf(m.category)) % 9));
-      return node;
+      return m ? IFL.refs.decorate(node, 'mode', m.id) : node;
     });
   };
 })();

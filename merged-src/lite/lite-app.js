@@ -10,7 +10,7 @@
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
   var THEME_ICON = { light: 'sun', dark: 'moon', system: 'monitor' };
   IFL.applyTheme = function () {
-    var s = IFL.store.state.settings, pick = s.theme || 'system', t = pick;
+    var s = IFL.store.state.settings, pick = s.theme || 'light', t = pick;
     if (t === 'system') t = mq && mq.matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.classList.toggle('reduce-motion', !!s.reduceMotion);
@@ -21,14 +21,14 @@
   };
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (IFL.store.state.settings.theme === 'system') IFL.applyTheme(); });
   document.getElementById('theme-btn').addEventListener('click', function () {
-    var order = ['light', 'dark', 'system'], next = order[(order.indexOf(IFL.store.state.settings.theme || 'system') + 1) % 3];
+    var order = ['light', 'dark', 'system'], next = order[(order.indexOf(IFL.store.state.settings.theme || 'light') + 1) % 3];
     IFL.store.update(function (s) { s.settings.theme = next; }); IFL.applyTheme(); u.toast('Theme: ' + next.charAt(0).toUpperCase() + next.slice(1));
   });
 
   /* ---------- sections ---------- */
-  var NAV = [{ r: '/', t: 'Home', i: 'home', s: 'home' }, { r: '/diagrams', t: 'Diagrams', i: 'eye', s: 'diagrams' }, { r: '/play', t: 'Games', i: 'puzzle', s: 'games' }, { r: '/numericals', t: 'Numericals', i: 'hash', s: 'numericals' }, { r: '/tools', t: 'Calculators', i: 'sliders', s: 'calculators' }];
+  var NAV = [{ r: '/', t: 'Home', i: 'home', s: 'home' }, { r: '/diagrams', t: 'Diagrams', i: 'eye', s: 'diagrams' }, { r: '/play', t: 'Games', i: 'puzzle', s: 'games' }, { r: '/numericals', t: 'Numericals', m: 'Numbers', i: 'hash', s: 'numericals' }, { r: '/tools', t: 'Calculators', m: 'Tools', i: 'sliders', s: 'calculators' }, { r: '/index', t: 'Index', i: 'grid', s: 'index' }];
   var nav = document.getElementById('nav');
-  NAV.forEach(function (it) { nav.appendChild(h('a.nav-' + it.s, { href: '#' + it.r, 'data-route': it.r, 'aria-label': it.t, title: it.t }, h('span.nav-ico', u.svg(it.i)), h('span.nav-t', it.t))); });
+  NAV.forEach(function (it) { nav.appendChild(h('a.nav-' + it.s, { href: '#' + it.r, 'data-route': it.r, 'aria-label': it.t, title: it.t }, h('span.nav-ico', u.svg(it.i)), h('span.nav-t' + (it.m ? '.has-m' : ''), it.t), it.m ? h('span.nav-tm', { 'aria-hidden': 'true' }, it.m) : null)); });
   var ALSO = { '/diagrams': /^\/diagram\//, '/play': /^\/play\// };
   function highlight(path) {
     document.documentElement.setAttribute('data-section', IFL.labSection(path));
@@ -40,7 +40,7 @@
   IFL.nav = { highlight: highlight, rebuild: function () {} };
 
   /* ---------- links to pages that exist only in the full system become plain text ---------- */
-  var LOCAL = /^#\/($|\?|diagrams|diagram\/|play|numericals|tools)/;
+  var LOCAL = /^#\/($|\?|diagrams|diagram\/|play|numericals|tools|index)/;
   function unlink(root) {
     Array.prototype.forEach.call(root.querySelectorAll('a[href^="#/"]'), function (a) {
       if (LOCAL.test(a.getAttribute('href'))) return;
@@ -99,7 +99,10 @@
           tile('/diagrams', 'eye', 't-diag', '1', 'Watch the diagrams', 'Press Play and watch money, goods, ownership and risk move between the parties, step by step.', D.diagrams.length + ' structures'),
           tile('/play', 'puzzle', 't-games', '2', 'Build the deal', 'Rebuild shuffled transactions, match terms to definitions and sort instruments by how they earn.', solved + ' of ' + D.diagrams.length + ' deals rebuilt'),
           tile('/numericals', 'hash', 't-num', '3', 'Work the numbers', 'Worked problems with the book’s figures, plus fresh practice figures every time.', numDone + ' of ' + G.length + ' solved'),
-          tile('/tools', 'sliders', 't-calc', '4', 'Experiment', 'Drag sliders and watch charts: pricing, profit sharing, rent schedules, Sukuk and more.', calcUsed + ' of ' + calcN + ' tried'))),
+          tile('/tools', 'sliders', 't-calc', '4', 'Experiment', 'Drag sliders and watch charts: pricing, profit sharing, rent schedules, Sukuk and more.', calcUsed + ' of ' + calcN + ' tried')),
+        h('a.ref-cta', { href: '#/index' }, h('span.ref-cta-ico', u.svg('grid')),
+          h('span.ref-cta-t', h('strong', 'Contents and index'), h('span.small', 'Every item has a number for class and study groups: ' + ['diagram', 'game', 'numerical', 'tool'].map(function (k) { return IFL.refs.range(k); }).join(' · '))),
+          u.svg('right'))),
       h('section.card.lab-upnext', h('div.lab-card-head', h('span.lab-card-ico', u.svg('target')), h('div', h('h2.lab-h2', 'Up next for you'), h('p.small.text-2', 'Picked from what you have not finished yet.'))),
         h('div.lab-grid.lab-nexts',
           nextDeal ? nextCard('n-games', '#/play/build?id=' + nextDeal.id, 'puzzle', 'Build the deal', nextDeal.title, h('span.lab-next-thumb', A.thumb(nextDeal))) : nextCard('n-games', '#/play/match', 'puzzle', 'All deals rebuilt — try', 'Term match'),
@@ -130,11 +133,14 @@
     if (T[open]) {
       var grp = groups.filter(function (g) { return g.k.indexOf(open) > -1; })[0] || groups[0];
       var diag = T[open].modeId ? IFL.data.diagrams.filter(function (d) { return d.modeId === T[open].modeId; })[0] : null;
+      IFL.refs.markSeen('tool', open);
+      node.appendChild(IFL.refs.bar('tool', open));
       node.appendChild(h('section.card.lab-tool-panel', { id: 'tool-panel' },
         h('div.lab-tool-bar', h('span.lab-fam-ico', u.svg(grp.i)), h('div.eyebrow', grp.t), h('span.spacer'),
           diag ? h('a.btn.sm', { href: '#/diagram/' + diag.id }, u.svg('eye'), 'See the structure') : null,
           h('a.btn.sm.ghost', { href: '#/tools' }, u.svg('x'), 'Close')),
         IFL.calc(open)));
+      node.appendChild(IFL.refs.pager('tool', open));
       setTimeout(function () { fillAll(document.getElementById('tool-panel')); }, 0);
     } else {
       node.appendChild(h('section.card.lab-howto', h('h2.lab-h2', 'Three kinds of tool'),
@@ -142,13 +148,14 @@
           return h('li.tone-' + i, h('span.lab-step-ico', u.svg(s[0])), h('strong', s[1]), h('span.small.text-2', s[2]));
         }))));
     }
+    node.appendChild(IFL.refs.listIndex('tool', ctx, { note: 'numbered by group' }));
     groups.forEach(function (g, gi) {
       node.appendChild(h('section.lab-group.grp-' + gi, { 'aria-labelledby': 'grp-h-' + gi },
         h('div.lab-group-head', h('span.lab-fam-ico', u.svg(g.i)), h('div', h('h2.lab-h2', { id: 'grp-h-' + gi }, g.t, h('span.lab-count', String(g.k.filter(function (k) { return T[k]; }).length))))),
         h('div.lab-grid.lab-tgrid', g.k.filter(function (k) { return T[k]; }).map(function (k) {
           var c = T[k], kind = c.kind === 'checker' ? 'Rule checker' : c.textbook ? 'Textbook figures' : 'Practice calculator';
           return h('a.card.card-link.tool-card.lab-tcard' + (k === open ? '.sel' : ''), { href: '#/tools?tool=' + k, 'aria-current': k === open ? 'true' : null },
-            h('div.row', h('span.badge.' + (c.kind === 'checker' ? 'info' : c.textbook ? 'accent' : 'gold'), kind), IFL.calcHasChart(k) ? h('span.badge', u.svg('chart'), 'Chart') : null, calcs[k] ? h('span.badge.ok', u.svg('check'), 'Tried') : null),
+            h('div.row', IFL.refs.badge('tool', k), h('span.badge.' + (c.kind === 'checker' ? 'info' : c.textbook ? 'accent' : 'gold'), kind), IFL.calcHasChart(k) ? h('span.badge', u.svg('chart'), 'Chart') : null, calcs[k] ? h('span.badge.ok', u.svg('check'), 'Tried') : null),
             h('h3', c.title), h('p.small.text-2', c.source));
         }))));
     });

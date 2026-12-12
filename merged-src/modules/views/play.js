@@ -21,7 +21,7 @@
   IFL.route('/play', function () {
     var D = IFL.data, solved = Object.keys(games().build || {}).filter(function (k) { return games().build[k].best === 100; }).length;
     function card(route, icon, title, text, stat) {
-      return h('a.card.card-link.play-card', { href: '#' + route }, h('span.play-ico', u.svg(icon)), h('h2', title), h('p.text-2', text), h('span.badge.accent', stat));
+      return h('a.card.card-link.play-card', { href: '#' + route }, h('div.row', h('span.play-ico', u.svg(icon)), IFL.refs ? IFL.refs.badge('game', route.split('/').pop()) : null), h('h2', title), h('p.text-2', text), h('span.badge.accent', stat));
     }
     return h('div', C.pageHead({ eyebrow: 'Practise', title: 'Learn by doing', desc: 'Three short games built from the course’s own diagrams, glossary and financing-mode profiles. They train the things exams ask for: the order of a transaction, the exact meaning of a term, and how each instrument earns its return.' }),
       h('div.grid.grid-3',

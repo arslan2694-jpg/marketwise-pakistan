@@ -13,6 +13,7 @@
     if (/^\/play/.test(path)) return 'games';
     if (/^\/numericals/.test(path)) return 'numericals';
     if (/^\/tools/.test(path)) return 'calculators';
+    if (/^\/index/.test(path)) return 'index';
     return 'home';
   };
 

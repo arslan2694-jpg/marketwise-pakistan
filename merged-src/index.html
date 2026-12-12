@@ -17,7 +17,8 @@
       try {
         var raw = localStorage.getItem('ifl.v3') || localStorage.getItem('ifl.v1'), s = raw ? (JSON.parse(raw).settings || {}) : null;
         if (!s) { var b = localStorage.getItem('ifl_v1'); s = b ? (JSON.parse(b).settings || {}) : {}; }
-        var t = s.theme || 'system';
+        var t = s.theme || 'light';
+        if (t === 'system' && !s.themeSet) t = 'light';   /* "system" saved before light became the default */
         if (t === 'system') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', t);
         if (s.fontScale) document.documentElement.style.setProperty('--font-scale', s.fontScale);
@@ -158,6 +159,7 @@
 <script src="modules/viz.js"></script>
 <script src="lite/lab-art.js"></script>
 <script src="modules/ui-art.js"></script>
+<script src="modules/refs.js"></script>
 <script src="modules/views/dashboard.js"></script>
 <script src="modules/views/today.js"></script>
 <script src="modules/views/play.js"></script>
@@ -189,6 +191,7 @@
 <script src="modules/legacy-routes.js"></script>
 <script src="lite/lab-views.js"></script>
 <script src="modules/ui-views.js"></script>
+<script src="modules/refs-views.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

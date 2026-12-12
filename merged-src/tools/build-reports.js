@@ -9,7 +9,7 @@ const OUT = path.join(ROOT, '..');
 const audit = require('../data/_audit.json');
 const integ = require('../data/_integrity.json');
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'qa', f), 'utf8')); } catch (e) { return null; } };
-const Q = { flows: rd('flows-result.json'), flows2: rd('flows2-result.json'), flows3: rd('flows3-result.json'), flows4: rd('flows4-result.json'), lab: rd('lab-result.json'), footer: rd('footer-result.json'), design: rd('design-result.json'), lint: rd('lint-result.json'), crawl: rd('crawl-result.json'), resp: rd('responsive-result.json'), calc: rd('calc-result.json'), stat: rd('static-result.json'), zl: rd('zero-loss-result.json'), counts: rd('counts-result.json'), perf: rd('perf-result.json'), migrate: rd('migrate-result.json'), lint: rd('lint-result.json') };
+const Q = { flows: rd('flows-result.json'), flows2: rd('flows2-result.json'), flows3: rd('flows3-result.json'), flows4: rd('flows4-result.json'), lab: rd('lab-result.json'), footer: rd('footer-result.json'), design: rd('design-result.json'), refs: rd('refs-result.json'), lint: rd('lint-result.json'), crawl: rd('crawl-result.json'), resp: rd('responsive-result.json'), calc: rd('calc-result.json'), stat: rd('static-result.json'), zl: rd('zero-loss-result.json'), counts: rd('counts-result.json'), perf: rd('perf-result.json'), migrate: rd('migrate-result.json'), lint: rd('lint-result.json') };
 const { loadF1, loadF2 } = require('./lib/load-sources');
 const D1 = loadF1(), D2 = loadF2();
 
@@ -31,7 +31,7 @@ const los = { f1: 0, f2: 0, merged: 0 }; Object.keys(audit.merged).filter(k => /
 const glossExt = S.glossary.filter(g => g.extendedDefinition).length, glossMatched = S.glossary.filter(g => g.origin.indexOf('f2') > -1).length;
 const cmpMerged = S.comparisons.pairs.filter(p => p.origin.length > 1).length;
 const eff = (q) => q ? (q.checks ? q.checks.filter(c => c.ok).length : q.filter ? q.filter(c => c.ok).length : 0) : 0;
-const flowsN = Q.flows ? Q.flows.length : 0, flowsOk = eff(Q.flows), flows2N = Q.flows2 ? Q.flows2.length : 0, flows2Ok = eff(Q.flows2), flows3N = Q.flows3 ? Q.flows3.length : 0, flows3Ok = eff(Q.flows3), flows4N = Q.flows4 ? Q.flows4.length : 0, flows4Ok = eff(Q.flows4), labN = Q.lab ? Q.lab.length : 0, labOk = eff(Q.lab), footN = Q.footer ? Q.footer.length : 0, footOk = eff(Q.footer), designN = Q.design ? Q.design.total : 0, designOk = Q.design ? Q.design.passed : 0;
+const flowsN = Q.flows ? Q.flows.length : 0, flowsOk = eff(Q.flows), flows2N = Q.flows2 ? Q.flows2.length : 0, flows2Ok = eff(Q.flows2), flows3N = Q.flows3 ? Q.flows3.length : 0, flows3Ok = eff(Q.flows3), flows4N = Q.flows4 ? Q.flows4.length : 0, flows4Ok = eff(Q.flows4), labN = Q.lab ? Q.lab.length : 0, labOk = eff(Q.lab), footN = Q.footer ? Q.footer.length : 0, footOk = eff(Q.footer), designN = Q.design ? Q.design.total : 0, designOk = Q.design ? Q.design.passed : 0, refsN = Q.refs ? Q.refs.passed + Q.refs.failed : 0, refsOk = Q.refs ? Q.refs.passed : 0;
 
 /* ================= CONTENT-RECONCILIATION.md ================= */
 const rec = [
@@ -242,6 +242,39 @@ The full system loads the Lab's design layer and adds \`ui.css\`, \`modules/ui-p
 | Motion | Gentle page, card and tile entrances and floating illustrations; all of it stops under the system “reduce motion” setting or the app’s own Motion: Reduced setting. |
 | Print | Banners and launchers lose their art and colour fills; the footer notice is kept. |
 
+### Reference numbers, indexes and navigation
+
+Every learning resource has one reference number, assigned by \`modules/refs.js\` from the fixed order of the course data (grouped the way each section lists it). Numbers never change with filters, progress or device, and the Practice Lab uses exactly the same D, G, N and T numbers, so teachers and study groups can say “open D07” or “answer Q9.12” in either file.
+
+| Resource | Code | Count | Numbered by | Index lives on |
+|---|---|---|---|---|
+| Chapters | Ch 1–Ch 18 | ${chapters.length} | book order | Contents and index; Learn |
+| Transaction diagrams | D01–D${S.diagrams.length} | ${S.diagrams.length} | contract family (Sales, Forward sales, Leasing, Partnerships, Capital markets, Services) | /diagrams (both files) |
+| Learning games | G01–G03 | 3 | Build the deal, Term match, Sort the instruments | /play (both files) |
+| Numericals | N01–N33 | 33 | category | /numericals (both files) |
+| Calculators and checkers | T01–T25 | 25 | tool group | /tools (both files) |
+| Case studies | CS01–CS${S.cases.length} | ${S.cases.length} | chapter, then textbook → practice → scenario | /cases |
+| Financing modes | M01–M${S.modes.length} | ${S.modes.length} | data order | /modes |
+| Products | P01–P${S.products.length} | ${S.products.length} | catalogue category (Box 8.2 order) | /products |
+| Comparisons | CP01–CP${S.comparisons.pairs.length} | ${S.comparisons.pairs.length} | data order | /compare |
+| Concepts | CN01–CN${S.concepts.length} | ${S.concepts.length} | concept list order | /concepts |
+| Exam questions | E1.1 … | ${chapters.reduce((a, c) => a + (c.exam || []).length, 0)} | within each chapter | /exam/trainer |
+| Questions | Q1.1 … | ${chapters.reduce((a, c) => a + (c.questions || []).length, 0)} | within each chapter | quiz hub ranges, chapter pages |
+| Flashcards | F1.1 … | ${chapters.reduce((a, c) => a + (c.flashcards || []).length, 0)} | within each chapter | flashcard hub ranges, chapter pages |
+
+| Feature | What the student sees |
+|---|---|
+| Codes everywhere | A coloured code badge (one colour per kind) on every card, list row, table row, comparison, revision card, quiz question header, flashcard face and search result. |
+| Section index | On each section page a collapsible “Index of …” panel: progress ring, done / to go counts, search by number or title (a bare number such as 7 opens item 7), group chips, All / To do / Done filter, every entry a link with its status mark. It opens from \`?view=index\` and remembers whether it was open. |
+| Item pages | A reference bar under the heading (code, “Diagram 07 of 34”, previous / next, Index, and a jump list of every item), and at the end Previous / Back to index / Next cards with titles. Chapters page Ch 1 → Ch 18 the same way and list their own Q, F, E and CS ranges with progress. |
+| Contents and index | A new page (sidebar → Reference, the Lab’s nav, the dashboard and Lab home, the command palette): a find box that understands codes (D07, d7, “diagram 7”, CS12, Q9.12, E9.3), one tile per kind with its range and progress, the textbook contents with each chapter’s ranges, every section index, and a legend of the codes. |
+| Search | Typing a code in search or in the command palette opens that item directly; content results carry their codes; list search boxes (cases, modes, products, diagrams, deals) accept codes. |
+| Progress | Done means: diagram watched to its last step (or deal rebuilt), game played, numerical solved, tool tried, case worked through, exam question attempted, question answered correctly, flashcard reviewed; modes, products, comparisons and concepts count once opened. |
+
+The default theme is now **Light** for new visitors: dark text on a soft off-white (#f4f6fb) reads best for long textbook passages, projects well in classrooms and prints cleanly. Dark and System remain one click away (theme button or Settings). Records saved before this change held “System” only because it was the old default, so they move to Light once; a theme chosen from now on, including System, is kept (\`settings.themeSet\`).
+
+The numbering adds one optional state field, \`seen\` (kind → id → {t, done}): when a numbered item was first opened and, for diagrams, watched to the end. It defaults to an empty object and is merged on import, so older records and exports load unchanged and APP_STATE_VERSION stays 3.
+
 The games add one optional field to the state record, \`games\` (game → key → {best, n, ts}). It defaults to an empty object, so older saved records and exports load unchanged and APP_STATE_VERSION stays 3. No course content was added or altered: every game is generated from existing diagram, glossary and mode records.
 `;
 fs.writeFileSync(path.join(OUT, 'FEATURE-INVENTORY.md'), featMd + improveMd);
@@ -323,7 +356,7 @@ Edges implied by record fields and therefore not stored: question/flashcard/exam
 
 ## Application state (APP_STATE_VERSION 3)
 
-Stored under \`localStorage["ifl.v3"]\`. Fields: \`version, created, settings{theme, level, fontScale, reduceMotion, dailyGoal, name, examDate}, topics{id → visited, completed, time, views}, chapters, answers{questionId → n, correct, last, lastCorrect, topic}, attempts[], cards{flashcardId → reps, ease, interval, due, lapses, last, grade}, reviews[], notes[], bookmarks[], activity[], days{}, timerSessions[], guided{}, exam{}, cases{}, calcs{}, numericals{}, achievements{}, legacy{reviewsBefore, imported}, last{}\`.
+Stored under \`localStorage["ifl.v3"]\`. Fields: \`version, created, settings{theme, level, fontScale, reduceMotion, dailyGoal, name, examDate}, topics{id → visited, completed, time, views}, chapters, answers{questionId → n, correct, last, lastCorrect, topic}, attempts[], cards{flashcardId → reps, ease, interval, due, lapses, last, grade}, reviews[], notes[], bookmarks[], activity[], days{}, timerSessions[], guided{}, exam{}, cases{}, calcs{}, numericals{}, achievements{}, games{}, seen{kind → id → t, done}, legacy{reviewsBefore, imported}, last{}\`; \`settings\` also holds \`themeSet\` (1 once a record follows the light default, so an explicit System choice is kept).
 
 ### Migrations (\`modules/migrate.js\`)
 | Function | From | To | Notes |
@@ -446,6 +479,7 @@ Generated ${date}. All suites live in \`merged-src/tools/qa/\` and run against t
 | Practice Lab (\`lab.js\`) | the companion file \`Islamic-Finance-Practice-Lab.html\`: all 168 pages render, no link leaves the lab, diagrams play, the three games, numericals and calculators work, own storage key, reload persistence, no overflow at 390 / 768 px, bottom tab bar on phones, header without the author’s name, section banners and accents, diagram role icons and paging, gallery / picker / numerical filters, slider fill, text contrast ≥ 4.5:1 on every Lab page in light and dark, reduced motion, no network requests | **${labOk}/${labN} pass** |
 | Author credit and terms (\`footer.js\`) | both files: the designer credit, academic affiliation, copyright line and freeware terms are under every page (40 routes of the full system, 101 of the Lab), complete, in order and visible; inside the screen and readable at 320 / 390 / 768 / 1024 / 1440 px in light and dark; kept in print; also written in each file’s source (top comment, author and copyright meta tags) | **${footOk}/${footN} pass** |
 | Full-system design (\`design.js\`) | header without the author’s name, brand and logo; nine section colours (35 routes) and distinct accents; every page opens with a banner or header card; illustrations hidden from assistive technology; current sidebar link in view; eight dashboard launchers with live counts and working targets; part colours; theme-button icons; WCAG AA text contrast measured on rendered pages (light and dark, desktop and phone, including text on gradients, every mode-category colour and filter state); reduced motion (system and app setting); phone tab bar targets; footer clear of the tab bar; no overflow at 320–1440 px | **${designOk}/${designN} pass** |
+| Reference numbers and indexes (\`refs.js\`) | both files: every kind numbered completely, uniquely and in sequence (13 kinds, per-chapter Q/F/E); D, G, N and T codes identical in the two files; every item page (all diagrams, numericals, tools, cases, modes, products, comparisons, concepts, chapters, a sample of exam questions, every Lab item) shows its code with the right previous / next; jump list, Index link and Back to index; index search by number and title, group and Done filters; progress (watched to the end, started) and its merge on import; lists in number order; codes on questions, flashcards, revision cards, quiz hub ranges and chapter pages; search, palette and the Contents and index page resolve typed codes; light default (and the one-time move from the old “system” default, before first paint); no overflow at 320–1280 px and text contrast ≥ 4.5:1 in light and dark | **${refsOk}/${refsN} pass** |
 | Migration (\`migrate.js\`) | File 2 state, File 1 state, both, imports of raw/own exports, unknown-file rejection, corrupt record, blocked storage | **32/32 pass** |
 | Calculations (\`calc.js\`) | ${Q.calc ? Q.calc.checks : 27} independently computed expected values (formulas re-derived in the test, not read from the app) + edge inputs (0, −1, 1e12, 0.005; non-numeric input is coerced to 0 by the input handler) on every calculator | **${Q.calc ? Q.calc.checks - Q.calc.failed : 27}/${Q.calc ? Q.calc.checks : 27} values correct; edge inputs: 0 problems** |
 | Responsive / accessibility (\`responsive.js\`) | horizontal overflow at 375 / 768 / 1280 px (light + dark) on 39 routes, unlabeled controls, tap targets, drawer, contrast of 13 token pairs in both themes | **overflow 0 · unlabeled 0 · small targets 0 · contrast all ≥ 4.5:1** |

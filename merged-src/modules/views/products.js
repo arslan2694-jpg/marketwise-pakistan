@@ -8,6 +8,7 @@
   var H2 = { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' };
   var NS = 'http://www.w3.org/2000/svg';
   var CATS = ['Deposits', 'Consumer finance', 'Agriculture', 'Trade & working capital', 'Corporate & project', 'Treasury & capital markets', 'Sukuk', 'Funds & investment banking', 'Services & Takaful'];
+  IFL.productCategories = CATS;
   var WHO = [['ind', 'Individual or household'], ['farm', 'Farmer or fisherman'], ['biz', 'Trader, manufacturer, exporter or importer'], ['corp', 'Large corporate, project or government'], ['bank', 'Bank treasury'], ['inv', 'Saver or investor']];
   var USE = [['save', 'Save or invest'], ['asset', 'Buy or use an asset'], ['home', 'A home'], ['cash', 'Cash or liquidity'], ['wc', 'Working capital or inventory'], ['trade', 'Import or export'], ['project', 'Build a project or plant'], ['raise', 'Raise funds from investors'], ['service', 'A banking service'], ['protect', 'Protection or cover']];
   /* Families follow the group of each product's core (first) contract in the concept map. */
@@ -68,22 +69,24 @@
     return load().then(function (R) {
       var cm = cmap(R), q = ctx.query, cat = q.cat || '', term = '';
       var grid = h('div.grid.grid-3'), countEl = h('span.small.muted');
-      var search = h('input.input', { type: 'search', placeholder: 'Search products, contracts or needs…', 'aria-label': 'Search products', style: { maxWidth: '360px' } });
+      var search = h('input.input', { type: 'search', placeholder: 'Search products, needs or P12…', 'aria-label': 'Search products by name, contract, need or reference number', style: { maxWidth: '360px' } });
       var chips = [''].concat(CATS).map(function (c) {
         var b = h('button.chip', { type: 'button', 'aria-pressed': String(c === cat), onclick: function () { cat = c; chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x._c === cat)); }); draw(); } }, c || 'All');
         b._c = c; return b;
       });
       function card(p) {
         return h('a.card.card-link.product-card', { href: '#/product/' + p.id },
-          h('div.row', h('span.badge', p.category), p.numerical.kind === 'textbook' ? h('span.badge.accent', 'Textbook numerical') : null),
+          h('div.row', IFL.refs.badge('product', p.id), h('span.badge', p.category), p.numerical.kind === 'textbook' ? h('span.badge.accent', 'Textbook numerical') : null),
           h('h3', { style: { fontSize: 'var(--fs-md)', margin: '8px 0 4px' } }, p.name),
           h('p.small.text-2', { style: { margin: '0 0 8px' } }, p.need),
           h('div.row', { style: { gap: '4px' } }, p.contracts.map(function (c) { return h('span.chip.static', cm[c] ? cm[c].name : c); })));
       }
       function draw() {
         var n = u.norm(term);
-        var list = R.products.filter(function (p) {
+        var num = /^(?:p|product)?\s*0*(\d{1,2})$/i.exec(term.trim());
+        var list = IFL.refs.list('product').map(function (r) { return IFL.data.products.filter(function (p) { return p.id === r.id; })[0]; }).filter(function (p) {
           if (cat && p.category !== cat) return false;
+          if (num) return IFL.refs.of('product', p.id).n === Number(num[1]);
           if (!n) return true;
           var hay = u.norm([p.name, p.need, p.category, p.conventional.name].concat(p.contracts.map(function (c) { return cm[c] ? cm[c].name : c; })).join(' '));
           return hay.indexOf(n) > -1;
@@ -98,6 +101,7 @@
       return h('div',
         C.pageHead({ eyebrow: 'Islamic banking products', title: 'Product catalogue', desc: R.products.length + ' products as the book describes them, from deposits to Sukuk and Takaful. Each page shows the underlying contracts, the steps, a transaction diagram, a worked numerical (' + tb + ' use the book’s own figures), Shari’ah controls, risks and mitigants, and how the product differs from its conventional counterpart.',
           actions: [h('a.btn', { href: '#/modes' }, u.svg('bank'), 'Financing modes'), h('a.btn', { href: '#/products/finder' }, u.svg('compass'), 'Product finder'), h('a.btn', { href: '#/products/map' }, u.svg('map'), 'Product maps'), h('a.btn', { href: '#/products/compare' }, u.svg('compare'), 'Compare products'), h('a.btn.primary', { href: '#/products/quiz' }, u.svg('quiz'), 'Product quiz')] }),
+        IFL.refs.listIndex('product', ctx, { note: 'numbered by category' }),
         h('section.card', h('div.row', search, h('span.spacer'), countEl), h('div.row', { style: { marginTop: '10px' } }, chips)),
         grid,
         h('p.small.muted', { style: { marginTop: '16px' } }, 'Box 8.2 of the book maps each banking product to its modes; this catalogue expands that table. Descriptions apply the book’s rules and are not a Fatwa; banks’ actual terms vary and are approved by their own Shari’ah boards.'));
@@ -152,7 +156,7 @@
             h('p.small', { style: { marginTop: '10px' } }, h('a', { href: '#/products/compare?a=' + p.id + '&b=' + same[0].id }, 'Compare ' + p.name + ' with ' + same[0].name))) : null,
           C.relatedPanel('product', p.id, { skip: ['topic', 'product', 'concept', 'mode', 'diagram', 'calculator'], limit: 6 }),
           h('div.row', h('a.btn.primary', { href: '#/products/quiz?id=' + p.id }, u.svg('quiz'), 'Test yourself on this product'), h('a.btn', { href: '#/products' }, 'All products'))));
-      return node;
+      return IFL.refs.decorate(node, 'product', p.id);
     });
   });
 

@@ -83,7 +83,7 @@
    "ok": true
   },
   {
-   "name": "no horizontal overflow at 320, 390, 768, 1024 and 1440px (20 routes)",
+   "name": "no horizontal overflow at 320, 390, 768, 1024 and 1440px (24 routes)",
    "ok": true
   },
   {

@@ -20,13 +20,15 @@
   IFL.route('/compare', function (ctx) {
     var pairs = IFL.data.comparisons, aspectsAll = IFL.data.compareAspects, modes = IFL.data.modes;
     var sel = ctx.query.id && (IFL.data.get('comparison', ctx.query.id) || IFL.data.get('comparison', IFL.data.canonicalComparison(ctx.query.id))) || pairs[0];
-    var tableBox = h('div');
+    var tableBox = h('div'), picked0 = false;
     var listEl = h('div.stack', { role: 'list' });
     function showPair(p) {
       sel = p;
       Array.prototype.forEach.call(listEl.children, function (b) { b.classList.toggle('on', b.dataset.id === p.id); b.setAttribute('aria-pressed', String(b.dataset.id === p.id)); });
       tableBox.innerHTML = '';
-      u.append(tableBox, [h('div.row.between', h('h2', { style: { margin: 0, fontSize: 'var(--fs-xl)' } }, p.title), h('div.row', C.bookmarkBtn({ type: 'comparison', id: p.id, label: p.title, route: '/compare?id=' + p.id }, true), C.noteBtn({ type: 'comparison', id: p.id, label: p.title, route: '/compare?id=' + p.id }, true))),
+      if (picked0 || ctx.query.id) IFL.refs.markSeen('comparison', p.id);
+      picked0 = true;
+      u.append(tableBox, [IFL.refs.bar('comparison', p.id, { indexHref: '/compare?view=index' }), h('div.row.between', h('h2', { style: { margin: 0, fontSize: 'var(--fs-xl)' } }, p.title), h('div.row', C.bookmarkBtn({ type: 'comparison', id: p.id, label: p.title, route: '/compare?id=' + p.id }, true), C.noteBtn({ type: 'comparison', id: p.id, label: p.title, route: '/compare?id=' + p.id }, true))),
         p.summary ? h('p.text-2', p.summary) : null, C.compareTable(p),
         p.origin.length > 1 ? h('p.small.muted', 'Rows marked “(extended)” come from the second study source and add detail to the same dimension.') : null,
         p.topicId ? C.sourceFoot(p.topicId) : (p.source && p.source.chapters ? h('div.source-foot', u.svg('source'), h('strong', 'Source:'), 'Chapters ' + p.source.chapters.join(', ') + ' · sections ' + (p.source.sections || []).join(', ')) : null),
@@ -34,7 +36,7 @@
       IFL.progress.log('compare', 'Compared: ' + p.title, '/compare?id=' + p.id);
     }
     pairs.forEach(function (p) {
-      listEl.appendChild(h('button.btn', { type: 'button', role: 'listitem', 'data-id': p.id, 'aria-pressed': 'false', style: { justifyContent: 'flex-start', whiteSpace: 'normal', height: 'auto', padding: '8px 12px', textAlign: 'left' }, onclick: function () { showPair(p); } }, p.title));
+      listEl.appendChild(h('button.btn', { type: 'button', role: 'listitem', 'data-id': p.id, 'aria-pressed': 'false', style: { justifyContent: 'flex-start', whiteSpace: 'normal', height: 'auto', padding: '8px 12px', textAlign: 'left' }, onclick: function () { showPair(p); } }, h('span.ref-cell', IFL.refs.badge('comparison', p.id), h('span', p.title))));
     });
     showPair(sel);
 
@@ -67,6 +69,7 @@
     drawCustom();
     return h('div',
       C.pageHead({ eyebrow: 'Reference', title: 'Comparison Lab', desc: 'Textbook-supported comparisons — contract against contract, Islamic against conventional — plus a matrix to compare any financing modes side by side on ownership, return, payment, risk and Shari’ah basis.', actions: [h('a.btn', { href: '#/quiz/run?types=comparison,match&n=10&mode=compare' }, u.svg('quiz'), 'Comparison quiz'), h('a.btn', { href: '#/products/compare' }, u.svg('bank'), 'Compare products')] }),
+      IFL.refs.listIndex('comparison', ctx),
       h('div.grid', { style: { gridTemplateColumns: 'minmax(220px, 300px) 1fr' }, class: 'cmp-grid' }, h('div.card', { style: { padding: '12px', alignSelf: 'start' } }, h('div.small.muted', { style: { marginBottom: '6px' } }, pairs.length + ' textbook comparisons'), listEl), h('div.card', tableBox)),
       h('section.card', { style: { marginTop: '20px' } }, h('h2', { style: { fontSize: 'var(--fs-lg)', fontFamily: 'var(--font-sans)' } }, 'Compare any financing modes'),
         h('div.small.muted', 'Modes (up to four)'), modeChips, h('div.small.muted', { style: { marginTop: '10px' } }, 'Focus'), presetRow, h('div.small.muted', { style: { marginTop: '10px' } }, 'Aspects'), h('div.row', aspectChips), h('div', { style: { marginTop: '14px' } }, custom)));
