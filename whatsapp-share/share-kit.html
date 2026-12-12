@@ -1,5 +1,5 @@
 <title>Practice Lab share kit</title>
-<meta name="claude:search" content="A sharing kit for posting a study app in a class group chat: three ready-to-copy messages, a cover image and four feature images, in the order to post them. Each message has a copy button, and a chat-style preview shows how the posts will look in the group. Similar to a social media post planner or announcement template.">
+<meta name="claude:search" content="A sharing kit for posting a study app in a class group chat: two ready-to-copy captions, a cover image and four feature images, in the order to post them. Each message has a copy button, and a chat-style preview shows how the posts will look in the group. Similar to a social media post planner or announcement template.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 
 <main class="band"><div class="wrap">
   <h1>Sharing the Practice Lab in the class group</h1>
-  <p class="lede">Three messages and five images, in the order to post them. Tap Copy, paste into WhatsApp, and attach the image or file named in each step.</p>
+  <p class="lede">Two short messages and five images, in the order to post them. Tap Copy and paste each message as the caption of the image or file named in its step.</p>
   <div class="addr" role="group" aria-labelledby="addr-l">
     <span id="addr-l">Address your teacher as</span>
     <div class="seg"><button type="button" id="t-sir" data-t="Sir" aria-pressed="false">Sir</button><button type="button" id="t-maam" data-t="Ma’am" aria-pressed="false">Ma’am</button></div>
@@ -89,7 +89,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
         <div class="top"><span class="av">IF</span><span><b>Islamic Finance · MBA</b><small>Students and teacher</small></span></div>
         <div class="chat" id="chat"></div>
       </div>
-      <p class="cap">Preview of the four posts in order. Long messages fold behind “Read more”.</p>
+      <p class="cap">Preview of the three posts in order. Long captions fold behind “Read more”.</p>
     </aside>
   </div>
 </div></main>
@@ -100,35 +100,24 @@ const T0 = '[Sir/Ma’am]';
 const M = [
 `Assalam-o-Alaikum Respected {T} and dear classmates,
 
-While studying for our Islamic Finance course, I put together a small practice app to help me understand the financing structures better. I thought it might be useful for all of us, so I am sharing it here.
+I've put together a small practice app for our Islamic Finance course, based on our textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the content covered in class. Sharing it in case it helps us all.
 
-It is called the *Islamic Finance Practice Lab*. It is based on our prescribed textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the course content we have covered.
+📚 *Islamic Finance Practice Lab*
+• 34 animated transaction diagrams
+• 3 learning games
+• 33 worked numericals
+• 25 calculators and rule checkers
+• A numbered index for quick reference
 
-It is only meant as a supplementary resource for practice and revision, not a replacement for our lectures, class discussions or the textbook.
+Useful for concept building, self-study, revision and exam preparation. It is only a supplement, not a replacement for our lectures or the textbook.
 
-{T}, thank you for your guidance throughout this course. Whenever you have a moment, I would be truly grateful for your feedback, suggestions and corrections. 🙏`,
-`📚 *What's inside*
+{T}, thank you for your guidance throughout the course. I'd be grateful for any feedback or corrections whenever you have a moment. 🙏`,
+`📎 *How to open*
+💻 Laptop/PC: download and double-click; it opens in your browser.
+📱 Android: tap the file and open it with Chrome.
+📱 iPhone: the built-in preview may not work, so a laptop or Android phone is best.
 
-• *34 animated diagrams*: see how Murabaha, Salam, Ijarah, Musharakah, Sukuk, Takaful and other structures work, step by step
-• *3 learning games*: rebuild a deal in the right order, match terms with their meanings and sort instruments by how they earn
-• *33 worked numericals*: the book's own figures plus fresh practice figures, checked instantly
-• *25 calculators and rule checkers*: change a figure and watch the result update
-• *Numbered index* (D01, G01, N01, T01…) so we can find or refer to any item quickly
-• Progress tracking on your own device
-
-Helpful for building concepts, self-study, practice, quick revision and exam preparation.`,
-`📎 *Islamic Finance Practice Lab* (one HTML file, 0.8 MB)
-
-*How to open*
-💻 *Laptop / PC:* download the file and double-click it. It opens in your browser (Chrome, Edge, Firefox or Safari).
-📱 *Android:* tap the file and open it with *Chrome*.
-📱 *iPhone:* the built-in preview may not respond to taps, so a laptop or an Android phone works best.
-
-No installation, sign-up or internet needed.
-
-Please feel free to use it and share it with anyone who may benefit, as long as the file stays unchanged with its original credits and copyright notice (the full terms are at the bottom of the app).
-
-If you spot a mistake or have an idea to improve it, please let me know here or in a private message. All feedback is welcome. 😊`];
+No installation or internet needed. Feel free to share it, keeping the file unchanged with its credits. Suggestions and corrections are very welcome. 😊`];
 const IMG = ['01-cover.jpg', '02-diagrams.jpg', '03-games.jpg', '04-numericals.jpg', '05-calculators.jpg'];
 const ALT = ['Cover: Islamic Finance Practice Lab on a laptop and a phone', 'Diagrams card', 'Games card', 'Numericals card', 'Calculators card'];
 let who = '';
@@ -144,17 +133,15 @@ const img = (f, a, cls) => '<a href="img/' + f + '" target="_blank" rel="noopene
 const copyBar = (i, hint) => '<div class="bar"><span>' + hint + '</span><button type="button" class="copy" id="copy-' + i + '" data-i="' + i + '">Copy message ' + (i + 1) + '</button></div>';
 function render() {
   document.getElementById('steps').innerHTML = [
-    '<li class="step"><span class="num">1</span><div><h2>Message 1: the introduction</h2><p class="what">Send as a plain text message, first.</p><div class="card"><div class="msg">' + fmt(raw(0), true) + '</div>' + copyBar(0, 'Text only, no attachment.') + '</div></div></li>',
-    '<li class="step"><span class="num">2</span><div><h2>Cover image, with Message 2 as its caption</h2><p class="what">Attach 01-cover.jpg and paste Message 2 into the caption box.</p><div class="card"><div class="imgs one">' + img(IMG[0], ALT[0]) + '</div><div class="msg" style="border-top:1px solid var(--line)">' + fmt(raw(1)) + '</div>' + copyBar(1, 'Caption for 01-cover.jpg.') + '</div></div></li>',
-    '<li class="step"><span class="num">3</span><div><h2>Four feature images, as one album</h2><p class="what">Optional. Select 02 to 05 together and send without a caption; each card is numbered 1/4 to 4/4.</p><div class="card"><div class="imgs">' + IMG.slice(1).map((f, k) => img(f, ALT[k + 1])).join('') + '</div></div><p class="note">Tap an image to open it full size. The same images are attached in the chat and saved in the whatsapp-share folder.</p></div></li>',
-    '<li class="step"><span class="num">4</span><div><h2>The app file, with Message 3 as its caption</h2><p class="what">Send last, so the file sits at the bottom of the chat where it is easiest to tap.</p><div class="card"><div class="file"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · attach it as a Document</small></span></div><div class="msg">' + fmt(raw(2)) + '</div>' + copyBar(2, 'Caption for the HTML file.') + '</div></div></li>'
+    '<li class="step"><span class="num">1</span><div><h2>Cover image, with Message 1 as its caption</h2><p class="what">Attach 01-cover.jpg and paste Message 1 into the caption box.</p><div class="card"><div class="imgs one">' + img(IMG[0], ALT[0]) + '</div><div class="msg" style="border-top:1px solid var(--line)">' + fmt(raw(0), true) + '</div>' + copyBar(0, 'Caption for 01-cover.jpg.') + '</div></div></li>',
+    '<li class="step"><span class="num">2</span><div><h2>Four feature images, as one album</h2><p class="what">Optional. Select 02 to 05 together and send without a caption; each card is numbered 1/4 to 4/4.</p><div class="card"><div class="imgs">' + IMG.slice(1).map((f, k) => img(f, ALT[k + 1])).join('') + '</div></div><p class="note">Tap an image to open it full size. The same images are attached in the chat and saved in the whatsapp-share folder.</p></div></li>',
+    '<li class="step"><span class="num">3</span><div><h2>The app file, with Message 2 as its caption</h2><p class="what">Send last, so the file sits at the bottom of the chat where it is easiest to tap.</p><div class="card"><div class="file"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · attach it as a Document</small></span></div><div class="msg">' + fmt(raw(1)) + '</div>' + copyBar(1, 'Caption for the HTML file.') + '</div></div></li>'
   ].join('');
   const cut = (s, n) => { const t = fmt(s.slice(0, n).replace(/\s+\S*$/, '')); return t + '… <span class="more">Read more</span>'; };
   document.getElementById('chat').innerHTML = '<span class="day">Today</span>' +
-    '<div class="b"><p>' + cut(raw(0), 230) + '</p><time>9:41</time></div>' +
-    '<div class="b"><img src="img/' + IMG[0] + '" alt=""><p>' + cut(raw(1), 150) + '</p><time>9:41</time></div>' +
-    '<div class="b"><div class="alb">' + IMG.slice(1).map(f => '<img src="img/' + f + '" alt="">').join('') + '</div><time>9:42</time></div>' +
-    '<div class="b"><div class="fileb"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · HTML</small></span></div><p>' + cut(raw(2), 170) + '</p><time>9:42</time></div>';
+    '<div class="b"><img src="img/' + IMG[0] + '" alt=""><p>' + cut(raw(0), 260) + '</p><time>9:41</time></div>' +
+    '<div class="b"><div class="alb">' + IMG.slice(1).map(f => '<img src="img/' + f + '" alt="">').join('') + '</div><time>9:41</time></div>' +
+    '<div class="b"><div class="fileb"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · HTML</small></span></div><p>' + fmt(raw(1)) + '</p><time>9:42</time></div>';
   for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.dataset.t === who));
 }
 function setWho(v) { who = v.trim(); try { localStorage.setItem('kit.teacher', who); } catch (e) {} render(); }

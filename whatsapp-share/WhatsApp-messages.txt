@@ -1,54 +1,38 @@
 ISLAMIC FINANCE PRACTICE LAB: WHATSAPP SHARING KIT
 ==================================================
 
-Recommended order in the group
-1. Message 1 (text only)
-2. 01-cover.jpg with Message 2 as its caption
-3. 02-diagrams.jpg to 05-calculators.jpg together as one album, no caption needed (optional)
-4. Islamic-Finance-Practice-Lab.html with Message 3 as its caption, sent last so the file sits at the bottom of the chat, where it is easiest to tap
+Posting order
+1. 01-cover.jpg with Message 1 as its caption
+2. 02-diagrams.jpg to 05-calculators.jpg together as one album, no caption (optional)
+3. Islamic-Finance-Practice-Lab.html as a Document, with Message 2 as its caption, sent last
 
 Before sending, replace [Sir/Ma'am] with the way you address your teacher.
 WhatsApp turns *text* into bold and _text_ into italics.
 
 
----------- MESSAGE 1 · text, send first ----------
+---------- MESSAGE 1 · caption on 01-cover.jpg ----------
 
 Assalam-o-Alaikum Respected [Sir/Ma'am] and dear classmates,
 
-While studying for our Islamic Finance course, I put together a small practice app to help me understand the financing structures better. I thought it might be useful for all of us, so I am sharing it here.
+I've put together a small practice app for our Islamic Finance course, based on our textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the content covered in class. Sharing it in case it helps us all.
 
-It is called the *Islamic Finance Practice Lab*. It is based on our prescribed textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the course content we have covered.
+📚 *Islamic Finance Practice Lab*
+• 34 animated transaction diagrams
+• 3 learning games
+• 33 worked numericals
+• 25 calculators and rule checkers
+• A numbered index for quick reference
 
-It is only meant as a supplementary resource for practice and revision, not a replacement for our lectures, class discussions or the textbook.
+Useful for concept building, self-study, revision and exam preparation. It is only a supplement, not a replacement for our lectures or the textbook.
 
-[Sir/Ma'am], thank you for your guidance throughout this course. Whenever you have a moment, I would be truly grateful for your feedback, suggestions and corrections. 🙏
-
-
----------- MESSAGE 2 · caption on 01-cover.jpg ----------
-
-📚 *What's inside*
-
-• *34 animated diagrams*: see how Murabaha, Salam, Ijarah, Musharakah, Sukuk, Takaful and other structures work, step by step
-• *3 learning games*: rebuild a deal in the right order, match terms with their meanings and sort instruments by how they earn
-• *33 worked numericals*: the book's own figures plus fresh practice figures, checked instantly
-• *25 calculators and rule checkers*: change a figure and watch the result update
-• *Numbered index* (D01, G01, N01, T01…) so we can find or refer to any item quickly
-• Progress tracking on your own device
-
-Helpful for building concepts, self-study, practice, quick revision and exam preparation.
+[Sir/Ma'am], thank you for your guidance throughout the course. I'd be grateful for any feedback or corrections whenever you have a moment. 🙏
 
 
----------- MESSAGE 3 · caption on the HTML file, send last ----------
+---------- MESSAGE 2 · caption on the HTML file, send last ----------
 
-📎 *Islamic Finance Practice Lab* (one HTML file, 0.8 MB)
+📎 *How to open*
+💻 Laptop/PC: download and double-click; it opens in your browser.
+📱 Android: tap the file and open it with Chrome.
+📱 iPhone: the built-in preview may not work, so a laptop or Android phone is best.
 
-*How to open*
-💻 *Laptop / PC:* download the file and double-click it. It opens in your browser (Chrome, Edge, Firefox or Safari).
-📱 *Android:* tap the file and open it with *Chrome*.
-📱 *iPhone:* the built-in preview may not respond to taps, so a laptop or an Android phone works best.
-
-No installation, sign-up or internet needed.
-
-Please feel free to use it and share it with anyone who may benefit, as long as the file stays unchanged with its original credits and copyright notice (the full terms are at the bottom of the app).
-
-If you spot a mistake or have an idea to improve it, please let me know here or in a private message. All feedback is welcome. 😊
+No installation or internet needed. Feel free to share it, keeping the file unchanged with its credits. Suggestions and corrections are very welcome. 😊
