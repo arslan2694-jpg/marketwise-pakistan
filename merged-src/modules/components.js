@@ -353,15 +353,29 @@
   /* ---------- Interactive transaction diagram ---------- */
   C.diagram = function (d, opts) {
     opts = opts || {};
-    var W = 760, H = 380, cur = 0;
-    var pos = {}; d.parties.forEach(function (p) { pos[p.id] = { x: p.x / 100 * W, y: 40 + p.y / 60 * (H - 90) }; });
+    /* Phones get a portrait canvas: the parties' layout is turned on its side (rows become a column),
+       so the whole diagram fits the screen width with readable text instead of shrinking or scrolling. */
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;
+    var portrait = opts.portrait != null ? !!opts.portrait : !!(mq && mq.matches);
+    var W = 760, H = 380, cur = 0, BW = 150, BH = 44;
+    var pos = {};
+    if (portrait) {
+      var ys = d.parties.map(function (p) { return p.y; }), xs = d.parties.map(function (p) { return p.x; });
+      var y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
+      var M = 14, TOP = 70, SPAN = Math.max(220, (x1 - x0) * 5.4);
+      W = 360; H = TOP * 2 + SPAN;
+      d.parties.forEach(function (p) {
+        pos[p.id] = { x: y1 > y0 ? M + BW / 2 + (p.y - y0) / (y1 - y0) * (W - BW - 2 * M) : W / 2, y: TOP + (x1 > x0 ? (p.x - x0) / (x1 - x0) : 0.5) * SPAN };
+      });
+    } else {
+      d.parties.forEach(function (p) { pos[p.id] = { x: p.x / 100 * W, y: 40 + p.y / 60 * (H - 90) }; });
+    }
     var NS = 'http://www.w3.org/2000/svg';
     function el(tag, attrs, text) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (text != null) e.textContent = text; return e; }
-    var svgEl = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram-svg', role: 'img', 'aria-label': d.title + ' — transaction diagram' });
+    var svgEl = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'diagram-svg' + (portrait ? ' portrait' : ''), role: 'img', 'aria-label': d.title + ' — transaction diagram' });
     var defs = el('defs'); var mk = el('marker', { id: 'arr-' + d.id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }); mk.appendChild(el('path', { d: 'M0,0 L10,5 L0,10 z', fill: 'currentColor' })); defs.appendChild(mk); svgEl.appendChild(defs);
     var edgesG = el('g'), partiesG = el('g'), labelsG = el('g', { class: 'labels', 'aria-hidden': 'true' }); svgEl.appendChild(edgesG); svgEl.appendChild(partiesG); svgEl.appendChild(labelsG);
     var labelEls = [];
-    var BW = 150, BH = 44;
     // Edge geometry: parallel edges between the same pair are offset.
     var pairCount = {};
     var edges = d.steps.map(function (s, i) {
@@ -372,7 +386,12 @@
     var edgeEls = edges.map(function (e) {
       var a = pos[e.s.from], b = pos[e.s.to], g = el('g', { class: 'edge kind-' + e.s.kind, tabindex: 0, role: 'button', 'aria-label': 'Step ' + (e.i + 1) + ': ' + e.s.label });
       var pathD, lx, ly;
-      if (e.s.from === e.s.to) {
+      if (e.s.from === e.s.to && portrait) {
+        /* In a column the space above a party carries the arrows, so the loop goes out to the roomier side. */
+        var side = a.x <= W / 2 ? 1 : -1, px = a.x + side * BW / 2;
+        pathD = 'M' + px + ',' + (a.y - 12) + ' C' + (px + side * 64) + ',' + (a.y - 50) + ' ' + (px + side * 64) + ',' + (a.y + 50) + ' ' + px + ',' + (a.y + 12);
+        lx = px + side * 48; ly = a.y + 2;
+      } else if (e.s.from === e.s.to) {
         var x = a.x, y = a.y - BH / 2; pathD = 'M' + (x - 20) + ',' + y + ' C' + (x - 50) + ',' + (y - 60) + ' ' + (x + 50) + ',' + (y - 60) + ' ' + (x + 20) + ',' + y;
         lx = x; ly = y - 58;
       } else {
@@ -389,8 +408,9 @@
       g.appendChild(el('circle', { cx: lx - 0, cy: ly - 12, r: 9, class: 'num' }));
       g.appendChild(el('text', { x: lx, y: ly - 8.5, 'text-anchor': 'middle', class: 'numt' }, String(e.i + 1)));
       var label = e.s.label.length > 34 ? e.s.label.slice(0, 32) + '…' : e.s.label;
-      /* Labels sit on a top layer (with a halo) so party boxes never hide them. */
-      var lt = el('text', { x: lx, y: ly + 10, 'text-anchor': 'middle', class: 'dlbl' }, label); labelsG.appendChild(lt); labelEls.push(lt);
+      /* Labels sit on a top layer (with a halo) so party boxes never hide them; they are kept inside the canvas. */
+      var half = label.length * (portrait ? 3.5 : 3.3) + 6, tx = Math.max(half, Math.min(W - half, lx));
+      var lt = el('text', { x: tx, y: ly + 10, 'text-anchor': 'middle', class: 'dlbl' }, label); labelsG.appendChild(lt); labelEls.push(lt);
       g.addEventListener('mouseenter', function () { lt.classList.add('hover'); }); g.addEventListener('mouseleave', function () { lt.classList.remove('hover'); });
       g.addEventListener('focus', function () { lt.classList.add('hover'); }); g.addEventListener('blur', function () { lt.classList.remove('hover'); });
       g.appendChild(el('title', {}, (e.i + 1) + '. ' + e.s.label));
@@ -499,7 +519,19 @@
         svgEl.setAttribute('viewBox', '0 ' + Math.round(top) + ' ' + W + ' ' + Math.round(bottom - top));
       } catch (e) { /* keep the default canvas */ }
     }
-    setTimeout(function () { setStep(0); fit(); });
+    setTimeout(function () { setStep(opts.startAt || 0); fit(); });
+    /* Rotating a phone (or resizing a window) across the breakpoint redraws the diagram in the other
+       orientation, keeping the current step. */
+    if (mq && opts.portrait == null) {
+      var onFlip = function () {
+        if (mq.removeEventListener) mq.removeEventListener('change', onFlip); else if (mq.removeListener) mq.removeListener(onFlip);
+        if (!root.isConnected || !root.parentNode) return;
+        stopPlay();
+        var o2 = {}; Object.keys(opts).forEach(function (k) { o2[k] = opts[k]; }); o2.startAt = cur;
+        root.parentNode.replaceChild(C.diagram(d, o2), root);
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onFlip); else if (mq.addListener) mq.addListener(onFlip);
+    }
     return root;
   };
 })();

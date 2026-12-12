@@ -55,9 +55,22 @@
   "ok": true
  },
  {
+  "name": "desktop: diagrams keep the wide landscape layout",
+  "ok": true
+ },
+ {
   "name": "no horizontal overflow at 390px",
   "ok": true,
   "extra": []
+ },
+ {
+  "name": "phone: all 34 diagrams draw in portrait and fit the screen with no sideways scroll or overlapping parties",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "rotating to a wide screen redraws the diagram in landscape, on the same step",
+  "ok": true
  },
  {
   "name": "phone: sections form a bottom tab bar with large tap targets",

@@ -49,9 +49,28 @@ const results = []; const ok = (n, c, x) => { results.push({ name: n, ok: !!c, e
   ok('scores persist after reload', await page.evaluate(() => IFL.store.state.games.build.murabaha.best === 100));
   await page.click('#theme-btn'); await page.click('#theme-btn');
   ok('theme switch works', await page.evaluate(() => ['light', 'dark'].includes(document.documentElement.getAttribute('data-theme'))));
+  await go('/diagram/murabaha', 200);
+  ok('desktop: diagrams keep the wide landscape layout', await page.evaluate(() => { const s = document.querySelector('.diagram-svg'); return !!s && !s.classList.contains('portrait'); }));
   await page.setViewportSize({ width: 390, height: 800 }); const over = [];
   for (const r of ['/', '/diagrams', '/diagram/murabaha', '/play', '/play/build?id=salam', '/play/match', '/play/sort', '/numericals', '/numericals?p=' + np, '/tools', '/tools?tool=dm-schedule']) { await go(r, 200); if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) over.push(r); }
   ok('no horizontal overflow at 390px', over.length === 0, over);
+  /* phones draw every diagram in portrait, whole and readable, with no sideways scrolling inside the frame */
+  const dids = await page.evaluate(() => IFL.data.diagrams.map(d => d.id)); const misfit = [];
+  for (const id of dids) {
+    await go('/diagram/' + id, 150);
+    const r = await page.evaluate(() => {
+      const w = document.querySelector('.diagram-wrap'), s = w && w.querySelector('svg.diagram-svg'); if (!s) return 'missing';
+      const W = s.viewBox.baseVal.width, out = [...s.querySelectorAll('.dlbl')].some(t => { const x = +t.getAttribute('x'); return x < 0 || x > W; });
+      const boxes = [...s.querySelectorAll('.party > rect')].map(r => r.getBBox()), clash = boxes.some((a, i) => boxes.some((c, j) => j > i && a.x < c.x + c.width && a.x + a.width > c.x && a.y < c.y + c.height && a.y + a.height > c.y));
+      return !s.classList.contains('portrait') ? 'landscape' : w.scrollWidth > w.clientWidth + 1 ? 'scrolls sideways' : out ? 'label outside the frame' : clash ? 'party boxes overlap' : s.getBoundingClientRect().width < 300 ? 'too small' : '';
+    });
+    if (r) misfit.push(id + ': ' + r);
+  }
+  ok('phone: all ' + dids.length + ' diagrams draw in portrait and fit the screen with no sideways scroll or overlapping parties', misfit.length === 0, misfit.slice(0, 6));
+  await go('/diagram/murabaha', 250); await page.click('button:has-text("Next step")'); await page.click('button:has-text("Next step")');
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(300);
+  ok('rotating to a wide screen redraws the diagram in landscape, on the same step', await page.evaluate(() => { const s = document.querySelectorAll('.diagram-svg'); return s.length === 1 && !s[0].classList.contains('portrait') && /Step 3 of/.test(document.querySelector('#view').textContent); }));
+  await page.setViewportSize({ width: 390, height: 800 });
   /* ---------- redesign: shell, sections, filters, motion-free use, contrast ---------- */
   await go('/', 250);
   ok('phone: sections form a bottom tab bar with large tap targets', await page.evaluate(() => { const n = document.getElementById('nav'), r = n.getBoundingClientRect(); return getComputedStyle(n).position === 'fixed' && r.bottom > innerHeight - 30 && r.top > innerHeight - 110 && [...n.querySelectorAll('a')].every(a => a.getBoundingClientRect().height >= 44 && a.getBoundingClientRect().width >= 44); }));

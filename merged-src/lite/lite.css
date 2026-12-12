@@ -251,9 +251,10 @@ svg.lab-token { flex: none; stroke: none; }
 .app.lab .diagram-wrap { border-radius: var(--radius-lg); border-color: var(--border); background: radial-gradient(circle, var(--dots) 1.1px, transparent 1.6px) 0 0 / 18px 18px, var(--bg-sunk); }
 .app.lab .diagram-svg { color: var(--text-3); }
 @media (max-width: 640px) {
-  /* keep the labels readable on phones: the diagram scrolls sideways inside its frame */
+  /* phones draw the diagram in portrait (see C.diagram); a landscape canvas left over from a wider
+     window keeps its labels readable by scrolling sideways inside its frame */
   .app.lab .diagram-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-  .app.lab .diagram-wrap .diagram-svg { min-width: 600px; }
+  .app.lab .diagram-wrap .diagram-svg:not(.portrait) { min-width: 600px; }
 }
 .app.lab .diagram-svg .party rect { fill: var(--bg-elev); stroke: var(--border-strong); stroke-width: 1.4; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, .08)); transition: fill 220ms, stroke 220ms; }
 .app.lab .diagram-svg .party.active rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }

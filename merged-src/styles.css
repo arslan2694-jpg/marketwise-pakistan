@@ -417,6 +417,8 @@ html.reduce-motion .flash.flipped .front, html.reduce-motion .flash:not(.flipped
 .diagram-svg .edge text { fill: var(--text-3); font-size: 11px; font-family: var(--font-sans); }
 .diagram-svg .dlbl { display: none; paint-order: stroke; stroke: var(--bg-sunk); stroke-width: 6px; stroke-linejoin: round; font-size: 12.5px; font-family: var(--font-sans); fill: var(--text-2); pointer-events: none; }
 .diagram-svg .dlbl.active { display: inline; fill: var(--accent); font-weight: 700; }
+.diagram-svg.portrait .dlbl { font-size: 13.5px; }
+.diagram-svg.portrait .party text { font-size: 12.5px; }
 .diagram-svg .dlbl.hover { display: inline; }
 .diagram-svg .edge .num { fill: var(--bg-elev); stroke: var(--border-strong); }
 .diagram-svg .edge .numt { fill: var(--text-2); font-size: 10px; font-weight: 700; }
