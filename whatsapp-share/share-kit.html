@@ -1,0 +1,179 @@
+<title>Practice Lab share kit</title>
+<meta name="claude:search" content="A sharing kit for posting a study app in a class group chat: three ready-to-copy messages, a cover image and four feature images, in the order to post them. Each message has a copy button, and a chat-style preview shows how the posts will look in the group. Similar to a social media post planner or announcement template.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a student's tidy posting checklist
+   IDEA the group chat itself: the kit is laid out as the posts will land, in order
+   PICTURE a chat preview of the four posts (text, cover with caption, album, file)
+   COLOUR white ground, deep teal leads, warm orange marks the step numbers, chat beige for the preview
+   TYPE Inter throughout, heavy for titles
+   LAYOUT laptop: steps left, sticky chat preview right; phone: title, preview, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#10201d,#e6efec);--ink2:light-dark(#4a5d59,#a9bcb7);--line:light-dark(#dfe7e4,#22302c);--panel:light-dark(#f4f8f7,#141e1b);--teal:light-dark(#0f766e,#2dd4bf);--teal-ink:light-dark(#ffffff,#04201c);--orange:light-dark(#c2410c,#fb923c);--chat:light-dark(#efe7dc,#0b1411);--out:light-dark(#d9fdd3,#144d37);--out-ink:light-dark(#10201d,#e6efec);--mark:light-dark(#fff1c2,#5a4500)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.lede{margin:12px 0 0;max-width:62ch;color:var(--ink2);font-size:17px}
+.addr{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.addr>span{font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{font:600 15px Inter,sans-serif;color:var(--ink);background:none;border:0;padding:10px 16px;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--teal-ink)}
+.addr input{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:15em}
+.addr small{color:var(--ink2);flex-basis:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(24px,4vw,48px);align-items:start;margin-top:28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.step h2{margin:6px 0 2px;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.what{margin:0;color:var(--ink2);font-size:15px}
+.card{margin-top:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.msg{padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.6}
+.ph{background:var(--mark);border-radius:4px;padding:0 3px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-top:1px solid var(--line);background:var(--panel)}
+.bar span{color:var(--ink2);font-size:13.5px;flex:1 1 14em}
+.copy{font:700 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--teal);color:var(--teal-ink);cursor:pointer}
+.copy:focus-visible,.seg button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.copy.done{background:var(--orange);color:#fff}
+.imgs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px}
+.imgs.one{grid-template-columns:minmax(0,220px)}
+.imgs a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.imgs img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.note{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.file{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.file b{display:block;overflow-wrap:anywhere}
+.file small{color:var(--ink2)}
+.doc{flex:none;width:42px;height:50px;border-radius:6px;background:var(--orange);color:#fff;display:grid;place-items:end center;padding-bottom:6px;font:800 10px Inter,sans-serif}
+/* chat preview */
+.phone{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);border-radius:34px;padding:10px;background:#0b1513;box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
+.top{display:flex;align-items:center;gap:10px;padding:10px 14px 12px;color:#e6efec}
+.av{width:34px;height:34px;border-radius:50%;background:#2dd4bf;color:#04201c;display:grid;place-items:center;font-weight:800;font-size:14px}
+.top b{display:block;font-size:15px}.top small{font-size:12px;color:#9fb5ae}
+.chat{background:var(--chat);border-radius:24px;padding:14px 10px;height:min(760px,calc(100svh - 120px));overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;font-size:12px;background:light-dark(#fff,#1d2a26);color:var(--ink2);padding:3px 10px;border-radius:8px}
+.b{align-self:flex-end;max-width:88%;background:var(--out);color:var(--out-ink);border-radius:12px 4px 12px 12px;padding:6px 8px 4px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.b p{margin:2px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.b .more{color:light-dark(#027eb5,#53bdeb);font-weight:600}
+.b time{display:block;text-align:right;font-size:11px;color:var(--ink2);margin:2px 4px 0}
+.b img{display:block;width:100%;border-radius:8px}
+.alb{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:230px}
+.alb img{aspect-ratio:1;object-fit:cover;object-position:top;border-radius:6px}
+.fileb{display:flex;align-items:center;gap:10px;background:light-dark(#c6efc0,#0f3d2c);border-radius:8px;padding:10px;width:250px}
+.fileb .doc{width:30px;height:36px;font-size:8px;padding-bottom:4px}
+.fileb b{display:block;font-size:12.5px;overflow-wrap:anywhere}.fileb small{font-size:11px;color:var(--ink2)}
+.cap{font-size:13px;color:var(--ink2);text-align:center;margin:10px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.prev{order:-1}.phone{position:relative;top:0;max-width:400px;margin:0 auto}.chat{height:460px}}
+@media(max-width:600px){.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:36px minmax(0,1fr);gap:12px}.num{width:36px;height:36px;font-size:16px}.addr input{width:100%}}
+</style>
+
+<main class="band"><div class="wrap">
+  <h1>Sharing the Practice Lab in the class group</h1>
+  <p class="lede">Three messages and five images, in the order to post them. Tap Copy, paste into WhatsApp, and attach the image or file named in each step.</p>
+  <div class="addr" role="group" aria-labelledby="addr-l">
+    <span id="addr-l">Address your teacher as</span>
+    <div class="seg"><button type="button" id="t-sir" data-t="Sir" aria-pressed="false">Sir</button><button type="button" id="t-maam" data-t="Ma’am" aria-pressed="false">Ma’am</button></div>
+    <label class="sr" for="t-name" style="position:absolute;left:-9999px">Or type a name</label>
+    <input id="t-name" type="text" placeholder="or a name, e.g. Dr. Ahmed" autocomplete="off">
+    <small>The highlighted words in Message 1 change to match. Until you choose, they read [Sir/Ma’am].</small>
+  </div>
+
+  <div class="grid">
+    <ol class="steps" id="steps"></ol>
+    <aside class="prev" aria-label="How the posts will look in the group">
+      <div class="phone">
+        <div class="top"><span class="av">IF</span><span><b>Islamic Finance · MBA</b><small>Students and teacher</small></span></div>
+        <div class="chat" id="chat"></div>
+      </div>
+      <p class="cap">Preview of the four posts in order. Long messages fold behind “Read more”.</p>
+    </aside>
+  </div>
+</div></main>
+
+<script>
+{
+const T0 = '[Sir/Ma’am]';
+const M = [
+`Assalam-o-Alaikum Respected {T} and dear classmates,
+
+While studying for our Islamic Finance course, I put together a small practice app to help me understand the financing structures better. I thought it might be useful for all of us, so I am sharing it here.
+
+It is called the *Islamic Finance Practice Lab*. It is based on our prescribed textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the course content we have covered.
+
+It is only meant as a supplementary resource for practice and revision, not a replacement for our lectures, class discussions or the textbook.
+
+{T}, thank you for your guidance throughout this course. Whenever you have a moment, I would be truly grateful for your feedback, suggestions and corrections. 🙏`,
+`📚 *What's inside*
+
+• *34 animated diagrams*: see how Murabaha, Salam, Ijarah, Musharakah, Sukuk, Takaful and other structures work, step by step
+• *3 learning games*: rebuild a deal in the right order, match terms with their meanings and sort instruments by how they earn
+• *33 worked numericals*: the book's own figures plus fresh practice figures, checked instantly
+• *25 calculators and rule checkers*: change a figure and watch the result update
+• *Numbered index* (D01, G01, N01, T01…) so we can find or refer to any item quickly
+• Progress tracking on your own device
+
+Helpful for building concepts, self-study, practice, quick revision and exam preparation.`,
+`📎 *Islamic Finance Practice Lab* (one HTML file, 0.8 MB)
+
+*How to open*
+💻 *Laptop / PC:* download the file and double-click it. It opens in your browser (Chrome, Edge, Firefox or Safari).
+📱 *Android:* tap the file and open it with *Chrome*.
+📱 *iPhone:* the built-in preview may not respond to taps, so a laptop or an Android phone works best.
+
+No installation, sign-up or internet needed.
+
+Please feel free to use it and share it with anyone who may benefit, as long as the file stays unchanged with its original credits and copyright notice (the full terms are at the bottom of the app).
+
+If you spot a mistake or have an idea to improve it, please let me know here or in a private message. All feedback is welcome. 😊`];
+const IMG = ['01-cover.jpg', '02-diagrams.jpg', '03-games.jpg', '04-numericals.jpg', '05-calculators.jpg'];
+const ALT = ['Cover: Islamic Finance Practice Lab on a laptop and a phone', 'Diagrams card', 'Games card', 'Numericals card', 'Calculators card'];
+let who = '';
+try { who = localStorage.getItem('kit.teacher') || ''; } catch (e) {}
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const raw = i => M[i].split('{T}').join(who || T0);
+const fmt = (s, mark) => {
+  let h = esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/(^|[\s(])_([^_\n]+)_/g, '$1<i>$2</i>');
+  if (mark) { const w = esc(who || T0); h = h.split(w).join('<span class="ph">' + w + '</span>'); }
+  return h;
+};
+const img = (f, a, cls) => '<a href="img/' + f + '" target="_blank" rel="noopener"' + (cls ? ' class="' + cls + '"' : '') + '><img src="img/' + f + '" alt="' + a + '" loading="lazy"></a>';
+const copyBar = (i, hint) => '<div class="bar"><span>' + hint + '</span><button type="button" class="copy" id="copy-' + i + '" data-i="' + i + '">Copy message ' + (i + 1) + '</button></div>';
+function render() {
+  document.getElementById('steps').innerHTML = [
+    '<li class="step"><span class="num">1</span><div><h2>Message 1: the introduction</h2><p class="what">Send as a plain text message, first.</p><div class="card"><div class="msg">' + fmt(raw(0), true) + '</div>' + copyBar(0, 'Text only, no attachment.') + '</div></div></li>',
+    '<li class="step"><span class="num">2</span><div><h2>Cover image, with Message 2 as its caption</h2><p class="what">Attach 01-cover.jpg and paste Message 2 into the caption box.</p><div class="card"><div class="imgs one">' + img(IMG[0], ALT[0]) + '</div><div class="msg" style="border-top:1px solid var(--line)">' + fmt(raw(1)) + '</div>' + copyBar(1, 'Caption for 01-cover.jpg.') + '</div></div></li>',
+    '<li class="step"><span class="num">3</span><div><h2>Four feature images, as one album</h2><p class="what">Optional. Select 02 to 05 together and send without a caption; each card is numbered 1/4 to 4/4.</p><div class="card"><div class="imgs">' + IMG.slice(1).map((f, k) => img(f, ALT[k + 1])).join('') + '</div></div><p class="note">Tap an image to open it full size. The same images are attached in the chat and saved in the whatsapp-share folder.</p></div></li>',
+    '<li class="step"><span class="num">4</span><div><h2>The app file, with Message 3 as its caption</h2><p class="what">Send last, so the file sits at the bottom of the chat where it is easiest to tap.</p><div class="card"><div class="file"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · attach it as a Document</small></span></div><div class="msg">' + fmt(raw(2)) + '</div>' + copyBar(2, 'Caption for the HTML file.') + '</div></div></li>'
+  ].join('');
+  const cut = (s, n) => { const t = fmt(s.slice(0, n).replace(/\s+\S*$/, '')); return t + '… <span class="more">Read more</span>'; };
+  document.getElementById('chat').innerHTML = '<span class="day">Today</span>' +
+    '<div class="b"><p>' + cut(raw(0), 230) + '</p><time>9:41</time></div>' +
+    '<div class="b"><img src="img/' + IMG[0] + '" alt=""><p>' + cut(raw(1), 150) + '</p><time>9:41</time></div>' +
+    '<div class="b"><div class="alb">' + IMG.slice(1).map(f => '<img src="img/' + f + '" alt="">').join('') + '</div><time>9:42</time></div>' +
+    '<div class="b"><div class="fileb"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · HTML</small></span></div><p>' + cut(raw(2), 170) + '</p><time>9:42</time></div>';
+  for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.dataset.t === who));
+}
+function setWho(v) { who = v.trim(); try { localStorage.setItem('kit.teacher', who); } catch (e) {} render(); }
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; document.getElementById('t-name').value = ''; setWho(b.dataset.t); });
+const nameIn = document.getElementById('t-name');
+if (who && who !== 'Sir' && who !== 'Ma’am') nameIn.value = who;
+nameIn.addEventListener('input', () => setWho(nameIn.value));
+document.getElementById('steps').addEventListener('click', async e => {
+  const b = e.target.closest('.copy'); if (!b) return;
+  const i = +b.dataset.i, text = raw(i);
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (err2) {} ta.remove();
+  }
+  b.textContent = ok ? 'Copied ✓' : 'Select the text and copy';
+  b.classList.toggle('done', ok);
+  setTimeout(() => { b.textContent = 'Copy message ' + (i + 1); b.classList.remove('done'); }, 2200);
+});
+render();
+}
+</script>
