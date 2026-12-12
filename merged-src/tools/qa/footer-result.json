@@ -1,0 +1,64 @@
+[
+ {
+  "name": "main: source carries the author, affiliation, copyright and terms (top comment and meta tags)",
+  "ok": true
+ },
+ {
+  "name": "main: full notice under all 40 pages, in order, visible, below the page content",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "main: readable and inside the screen at 320 / 390 / 768 / 1024 / 1440 px, light and dark (terms at least 12.5px, smaller than the name)",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "main: notice is kept when the page is printed",
+  "ok": true,
+  "extra": {
+   "missing": [],
+   "hidden": [],
+   "shown": true,
+   "afterView": true,
+   "over": 0,
+   "wide": []
+  }
+ },
+ {
+  "name": "main: no JS errors",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "lab: source carries the author, affiliation, copyright and terms (top comment and meta tags)",
+  "ok": true
+ },
+ {
+  "name": "lab: full notice under all 101 pages, in order, visible, below the page content",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "lab: readable and inside the screen at 320 / 390 / 768 / 1024 / 1440 px, light and dark (terms at least 12.5px, smaller than the name)",
+  "ok": true,
+  "extra": []
+ },
+ {
+  "name": "lab: notice is kept when the page is printed",
+  "ok": true,
+  "extra": {
+   "missing": [],
+   "hidden": [],
+   "shown": true,
+   "afterView": true,
+   "over": 0,
+   "wide": []
+  }
+ },
+ {
+  "name": "lab: no JS errors",
+  "ok": true,
+  "extra": []
+ }
+]

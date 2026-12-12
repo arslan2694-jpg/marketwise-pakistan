@@ -68,7 +68,7 @@ Structure classes not counted above: SHARED_DEPENDENCY = the 18 chapters / 3 par
 - File 2 exam prompts carry no “kind” (long/short…); they are labelled “Answer plan” rather than guessing.
 - Static page-number links to a local textbook PDF (File 1) were removed: the PDF is not shipped, so the link could only break. Page and PDF-page numbers are shown instead.
 - Verified in headless Chromium only (no Firefox / Safari / manual screen-reader pass).
-- First render 258 ms; the file is 5.8 MB because all content is embedded.
+- First render 213 ms; the file is 5.8 MB because all content is embedded.
 
 ## 6. Final zero-loss / duplication questions
 

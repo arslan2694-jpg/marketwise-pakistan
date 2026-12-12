@@ -392,13 +392,13 @@
   "extra": {
    "bad": 0,
    "sample": {
-    "reps": 1,
+    "reps": 0,
     "ease": 1.3,
-    "interval": 1,
+    "interval": 0,
     "lapses": 1000,
-    "due": 1869162287098,
-    "last": 1869075887098,
-    "grade": 1
+    "due": 1869077562977,
+    "last": 1869076962977,
+    "grade": 0
    }
   }
  },

@@ -1,16 +1,16 @@
 {
- "firstRenderMs": 258,
- "bytes": 6067157,
- "dcl": 219,
- "load": 220,
- "transfer": 6067457,
+ "firstRenderMs": 213,
+ "bytes": 6073959,
+ "dcl": 176,
+ "load": 181,
+ "transfer": 6074259,
  "searchIndexBuildMs": 25,
  "searchQueryMs": 4,
- "topicPageMs": 27,
- "modesPageMs": 11,
- "glossaryMs": 138,
- "conceptMapMs": 8,
- "searchPageMs": 37,
+ "topicPageMs": 19,
+ "modesPageMs": 10,
+ "glossaryMs": 126,
+ "conceptMapMs": 7,
+ "searchPageMs": 26,
  "heapMB": 31.6,
- "domNodes": 1201
+ "domNodes": 1235
 }

@@ -7,8 +7,8 @@
   "name": "token travels along the arrow",
   "ok": true,
   "extra": {
-   "p0": "translate(183.5,207.4)",
-   "p1": "translate(284.9,209.7)"
+   "p0": "translate(185.6,209.1)",
+   "p1": "translate(286.9,208.0)"
   }
  },
  {
@@ -100,7 +100,7 @@
    "build": {
     "murabaha": {
      "n": 2,
-     "ts": 1797079515474,
+     "ts": 1797080591396,
      "best": 85
     }
    }

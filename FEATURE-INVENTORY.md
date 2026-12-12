@@ -96,6 +96,10 @@ These are additions on top of the merged feature set. They read and write the sa
 | Term match | `#/play/match` | Six glossary terms against their definitions, by category; fewest wrong guesses wins. |
 | Sort the instruments | `#/play/sort` | Classify financing modes by how the financier earns or by contract family; feedback is the mode’s own profile text. |
 
+## Author credit, copyright and terms of use
+
+Every page of both files ends with the same footer: the designer credit (Arslan Ahmad, with email), the academic affiliation (MBA (Finance) Student | Bahria University, Islamabad), the copyright line (© 2026 Arslan Ahmad. All rights reserved.) and the freeware terms (free to use, share and redistribute unmodified with all credits and notices kept; modification, rebranding, removal of credits or commercial resale need the author’s prior written permission). The footer sits outside the page view, so no route can drop it; it is kept in print. The same notice is written at the top of each built file’s source, with `author` and `copyright` meta tags.
+
 ## Companion build: Practice Lab
 
 `Islamic-Finance-Practice-Lab.html` (about 0.7 MB) is a second single-file app containing only the transaction diagrams, the three games, the numericals trainer and the calculators. It is built from the same modules (`node tools/build-standalone.js --lab`, shell in `merged-src/lite/`), so both files stay in step. It ships only the diagram, glossary, mode, concept and course-index data; links to lessons and other pages of the full system are shown as plain text. It stores its scores under its own key (`ifl.lab.v3`) and never reads, converts or writes the full system’s record.

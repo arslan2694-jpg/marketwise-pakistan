@@ -301,7 +301,9 @@ textarea.input { min-height: 110px; resize: vertical; line-height: 1.5; }
 @media (max-width: 960px) { .toast-root { bottom: 84px; } }
 
 /* ---------- Dashboard ---------- */
-.hero { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-5); align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; }
+/* a long "Continue: §…" title wraps instead of pushing the page sideways */
+.hero .btn { max-width: 100%; white-space: normal; text-align: left; height: auto; min-height: 46px; padding-block: 8px; }
 .hero h1 { margin-bottom: 4px; }
 .next-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: linear-gradient(0deg, var(--bg-elev), var(--bg-elev)) padding-box; }
 .next-card .why { font-size: var(--fs-sm); color: var(--text-2); }
@@ -786,16 +788,28 @@ svg.token-key { width: 22px; height: 22px; flex: none; }
 .build-grid > .card { margin: 0; }
 svg.token-key { stroke: none; }
 
-/* ---------- Designer credit (shown under every page) ---------- */
-.credit { display: flex; align-items: center; gap: 14px; max-width: 1180px; margin: var(--sp-5) auto var(--sp-5); padding: 14px 18px; border-radius: var(--radius-lg); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), var(--bg-elev) 55%, color-mix(in srgb, var(--series-1) 10%, var(--bg-elev))); box-shadow: var(--shadow); width: calc(100% - 2 * var(--sp-5)); }
+/* ---------- Designer credit, affiliation, copyright and terms (shown under every page) ---------- */
+.credit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; row-gap: 12px; max-width: 1180px; margin: var(--sp-5) auto var(--sp-5); padding: 16px 20px; border-radius: var(--radius-lg); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), var(--bg-elev) 55%, color-mix(in srgb, var(--series-1) 10%, var(--bg-elev))); box-shadow: var(--shadow); width: calc(100% - 2 * var(--sp-5)); }
 .credit-logo { flex: none; filter: drop-shadow(0 3px 6px rgba(20, 30, 60, .25)); stroke: none; }
 .credit-text { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-md, 1rem); line-height: 1.4; }
 .credit-label { color: var(--text-2); font-weight: 600; }
 .credit-name strong { font-size: 1.15em; font-weight: 800; color: var(--accent); letter-spacing: .01em; }
 .credit-mail a { font-weight: 700; color: var(--info); overflow-wrap: anywhere; }
 [data-theme="dark"] .credit-mail a { color: #8fb8ee; }
+.credit-affil { display: flex; align-items: flex-start; gap: 7px; margin-top: 3px; color: var(--text-2); font-size: .94em; font-weight: 600; }
+.credit-ico { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.credit-sep { margin: 0 .15em; color: var(--text-3); font-weight: 400; }
+.credit-role, .credit-uni { white-space: nowrap; }
+/* the legal block lines up with the text column, under a hairline */
+.credit-legal { grid-column: 2; display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); }
+.credit-legal p { margin: 0; }
+.credit-copy { color: var(--text); font-size: .875rem; font-weight: 700; letter-spacing: .01em; }
+.credit-terms { max-width: 96ch; color: var(--text-2); font-size: .8125rem; line-height: 1.6; text-wrap: balance; }
 svg.credit-logo { width: 52px; height: 52px; }
 @media (max-width: 960px) { .credit { width: calc(100% - 2 * var(--sp-4)); } .main::after { content: ""; display: block; height: 84px; } .app.lab .main::after { display: none; } }
-@media (max-width: 420px) { .credit { gap: 10px; padding: 12px; } svg.credit-logo { width: 44px; height: 44px; } }
-@media print { .credit { box-shadow: none; background: none; break-inside: avoid; } }
+@media (max-width: 640px) { .credit-sep { display: none; } .credit-role, .credit-uni { display: block; white-space: normal; } }
+@media (max-width: 560px) { .credit-legal { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .credit { column-gap: 12px; padding: 14px; } svg.credit-logo { width: 44px; height: 44px; } }
+@media (max-width: 360px) { .credit { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } svg.credit-logo { width: 40px; height: 40px; } .topbar { gap: 8px; padding: 0 12px; } }
+@media print { .credit { box-shadow: none; background: none; break-inside: avoid; } .credit-terms { max-width: none; } }
 .view { padding-bottom: var(--sp-5); }

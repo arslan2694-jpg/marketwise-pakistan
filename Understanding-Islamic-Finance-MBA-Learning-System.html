@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  Understanding Islamic Finance: MBA Learning System
+  Designed by: Arslan Ahmad (arslan2694@gmail.com)
+  MBA (Finance) Student | Bahria University, Islamabad
+  © 2026 Arslan Ahmad. All rights reserved.
+  This application is provided as freeware for educational and learning purposes. It may be used, shared and redistributed freely,
+  provided that it remains unmodified and all original author credits, copyright notices and acknowledgements are preserved.
+  Modification, rebranding, removal of author credits or commercial resale without the original author’s prior written
+  permission is prohibited.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,6 +18,8 @@
   <meta name="theme-color" content="#1f5f5b">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Arslan Ahmad">
+  <meta name="copyright" content="&copy; 2026 Arslan Ahmad. All rights reserved. Freeware for educational use; redistribute only unmodified, with all author credits and notices kept.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJc2xhbWljIEZpbmFuY2UgTGVhcm5pbmciPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMWY1ZjViIi8+CiAgPHBhdGggZD0iTTMyIDEybDE3IDh2NUgxNXYtNXoiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSIxOCIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjI5LjUiIHk9IjI3IiB3aWR0aD0iNSIgaGVpZ2h0PSIxNyIgcng9IjEiIGZpbGw9IiNmM2UzYmYiLz4KICA8cmVjdCB4PSI0MSIgeT0iMjciIHdpZHRoPSI1IiBoZWlnaHQ9IjE3IiByeD0iMSIgZmlsbD0iI2YzZTNiZiIvPgogIDxyZWN0IHg9IjE0IiB5PSI0NiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjUiIHJ4PSIxLjUiIGZpbGw9IiNmM2UzYmYiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjE5LjUiIHI9IjIuMyIgZmlsbD0iIzFmNWY1YiIvPgo8L3N2Zz4K" type="image/svg+xml">
   <script>
     /* Apply the saved theme before first paint (reads the unified record, or an earlier application's record). */
@@ -327,7 +339,9 @@ textarea.input { min-height: 110px; resize: vertical; line-height: 1.5; }
 @media (max-width: 960px) { .toast-root { bottom: 84px; } }
 
 /* ---------- Dashboard ---------- */
-.hero { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-5); align-items: center; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-5); align-items: center; }
+/* a long "Continue: §…" title wraps instead of pushing the page sideways */
+.hero .btn { max-width: 100%; white-space: normal; text-align: left; height: auto; min-height: 46px; padding-block: 8px; }
 .hero h1 { margin-bottom: 4px; }
 .next-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); background: linear-gradient(0deg, var(--bg-elev), var(--bg-elev)) padding-box; }
 .next-card .why { font-size: var(--fs-sm); color: var(--text-2); }
@@ -812,18 +826,30 @@ svg.token-key { width: 22px; height: 22px; flex: none; }
 .build-grid > .card { margin: 0; }
 svg.token-key { stroke: none; }
 
-/* ---------- Designer credit (shown under every page) ---------- */
-.credit { display: flex; align-items: center; gap: 14px; max-width: 1180px; margin: var(--sp-5) auto var(--sp-5); padding: 14px 18px; border-radius: var(--radius-lg); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), var(--bg-elev) 55%, color-mix(in srgb, var(--series-1) 10%, var(--bg-elev))); box-shadow: var(--shadow); width: calc(100% - 2 * var(--sp-5)); }
+/* ---------- Designer credit, affiliation, copyright and terms (shown under every page) ---------- */
+.credit { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; row-gap: 12px; max-width: 1180px; margin: var(--sp-5) auto var(--sp-5); padding: 16px 20px; border-radius: var(--radius-lg); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elev)), var(--bg-elev) 55%, color-mix(in srgb, var(--series-1) 10%, var(--bg-elev))); box-shadow: var(--shadow); width: calc(100% - 2 * var(--sp-5)); }
 .credit-logo { flex: none; filter: drop-shadow(0 3px 6px rgba(20, 30, 60, .25)); stroke: none; }
 .credit-text { display: grid; gap: 2px; min-width: 0; font-size: var(--fs-md, 1rem); line-height: 1.4; }
 .credit-label { color: var(--text-2); font-weight: 600; }
 .credit-name strong { font-size: 1.15em; font-weight: 800; color: var(--accent); letter-spacing: .01em; }
 .credit-mail a { font-weight: 700; color: var(--info); overflow-wrap: anywhere; }
 [data-theme="dark"] .credit-mail a { color: #8fb8ee; }
+.credit-affil { display: flex; align-items: flex-start; gap: 7px; margin-top: 3px; color: var(--text-2); font-size: .94em; font-weight: 600; }
+.credit-ico { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.credit-sep { margin: 0 .15em; color: var(--text-3); font-weight: 400; }
+.credit-role, .credit-uni { white-space: nowrap; }
+/* the legal block lines up with the text column, under a hairline */
+.credit-legal { grid-column: 2; display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border)); }
+.credit-legal p { margin: 0; }
+.credit-copy { color: var(--text); font-size: .875rem; font-weight: 700; letter-spacing: .01em; }
+.credit-terms { max-width: 96ch; color: var(--text-2); font-size: .8125rem; line-height: 1.6; text-wrap: balance; }
 svg.credit-logo { width: 52px; height: 52px; }
 @media (max-width: 960px) { .credit { width: calc(100% - 2 * var(--sp-4)); } .main::after { content: ""; display: block; height: 84px; } .app.lab .main::after { display: none; } }
-@media (max-width: 420px) { .credit { gap: 10px; padding: 12px; } svg.credit-logo { width: 44px; height: 44px; } }
-@media print { .credit { box-shadow: none; background: none; break-inside: avoid; } }
+@media (max-width: 640px) { .credit-sep { display: none; } .credit-role, .credit-uni { display: block; white-space: normal; } }
+@media (max-width: 560px) { .credit-legal { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .credit { column-gap: 12px; padding: 14px; } svg.credit-logo { width: 44px; height: 44px; } }
+@media (max-width: 360px) { .credit { grid-template-columns: minmax(0, 1fr); row-gap: 10px; } svg.credit-logo { width: 40px; height: 40px; } .topbar { gap: 8px; padding: 0 12px; } }
+@media print { .credit { box-shadow: none; background: none; break-inside: avoid; } .credit-terms { max-width: none; } }
 .view { padding-bottom: var(--sp-5); }
 
 </style>
@@ -872,7 +898,7 @@ svg.credit-logo { width: 52px; height: 52px; }
       <div class="view" id="view" aria-live="polite">
         <div class="loading" role="status"><span class="spinner" aria-hidden="true"></span> Loading…</div>
       </div>
-      <footer class="credit" id="credit" aria-label="Designer credit">
+      <footer class="credit" id="credit" aria-label="Designer credit, copyright and terms of use">
         <svg class="credit-logo" viewBox="0 0 56 56" width="52" height="52" role="img" aria-label="Arslan Ahmad logo">
           <defs>
             <linearGradient id="credit-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16857c"/><stop offset=".55" stop-color="#2a78d6"/><stop offset="1" stop-color="#7b4fd6"/></linearGradient>
@@ -885,6 +911,11 @@ svg.credit-logo { width: 52px; height: 52px; }
         <div class="credit-text">
           <div class="credit-name"><span class="credit-label">Designed by:</span> <strong>Arslan Ahmad</strong></div>
           <div class="credit-mail"><span class="credit-label">Email:</span> <a href="mailto:arslan2694@gmail.com">arslan2694@gmail.com</a></div>
+          <div class="credit-affil"><svg class="credit-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.4"/><path d="M22 9.5V15"/></svg><span class="credit-affil-t"><span class="credit-role">MBA (Finance) Student</span> <span class="credit-sep">|</span> <span class="credit-uni">Bahria University, Islamabad</span></span></div>
+        </div>
+        <div class="credit-legal">
+          <p class="credit-copy">&copy; 2026 Arslan Ahmad. All rights reserved.</p>
+          <p class="credit-terms">This application is provided as freeware for educational and learning purposes. It may be used, shared and redistributed freely, provided that it remains unmodified and all original author credits, copyright notices and acknowledgements are preserved. Modification, rebranding, removal of author credits or commercial resale without the original author&rsquo;s prior written permission is prohibited.</p>
         </div>
       </footer>
       <noscript><div class="notice">This study platform needs JavaScript enabled.</div></noscript>
