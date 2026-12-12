@@ -43,8 +43,11 @@ const code = scripts.filter(s => !/data-src="data\//.test(s.attrs)).map(s => s.b
 const routes = {}; (code.match(/IFL\.route\('([^']+)'/g) || []).forEach(x => { const r = x.slice(11, -1); routes[r] = (routes[r] || 0) + 1; });
 chk('no route pattern is registered twice (' + Object.keys(routes).length + ' routes)', !Object.values(routes).some(n => n > 1), Object.keys(routes).filter(k => routes[k] > 1));
 const single = { 'IFL.route = ': 1, 'IFL.store = ': 1, 'IFL.srs = ': 1, 'IFL.progress = ': 1, 'IFL.data = ': 1, 'IFL.migrate = ': 1, 'IFL.calc = ': 1, 'IFL.quizRunner = ': 1, 'IFL.searchIndex = ': 1, 'IFL.flashSession = ': 1, 'IFL.startRouter = ': 1, 'IFL.diagram': 0 };
-const dups = Object.keys(single).filter(k => single[k] && (code.split(k).length - 1) !== 1).map(k => k + '(' + (code.split(k).length - 1) + ')');
-chk('exactly one router, store, SRS, progress model, data layer, migration, calculator framework, question runner, search index and flashcard engine', !dups.length, dups);
+/* the presentation layer (modules/ui-pre.js) wraps the router's registration function to add page colours and banners;
+   it keeps the original as `register` and passes every route through to it, so there is still one router and one route table */
+const routeWrappers = /var register = IFL\.route;/.test(code) ? (code.match(/IFL\.route = function \(pattern, handler, opts\) \{\s*register\(pattern,/g) || []).length : 0;
+const dups = Object.keys(single).filter(k => single[k] && (code.split(k).length - 1) !== 1 + (k === 'IFL.route = ' ? routeWrappers : 0)).map(k => k + '(' + (code.split(k).length - 1) + ')');
+chk('exactly one router (' + routeWrappers + ' delegating presentation wrapper), store, SRS, progress model, data layer, migration, calculator framework, question runner, search index and flashcard engine', !dups.length, dups);
 const fnDecl = {}; (code.match(/^\s*function ([A-Za-z0-9_$]+)\(/gm) || []).forEach(x => { const n = x.replace(/^\s*function |\(/g, ''); fnDecl[n] = (fnDecl[n] || 0); });
 chk('single application shell (one header, one nav, one main)', (html.match(/<header class="topbar"/g) || []).length === 1 && (html.match(/id="sidebar"/g) || []).length === 1 && (html.match(/<main /g) || []).length === 1);
 /* 8. data: all data sets present */

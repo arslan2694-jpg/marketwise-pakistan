@@ -23,7 +23,7 @@
    "extra": []
   },
   {
-   "name": "all 75 inline scripts parse without syntax errors",
+   "name": "all 80 inline scripts parse without syntax errors",
    "ok": true,
    "extra": []
   },
@@ -50,7 +50,7 @@
    "extra": []
   },
   {
-   "name": "exactly one router, store, SRS, progress model, data layer, migration, calculator framework, question runner, search index and flashcard engine",
+   "name": "exactly one router (1 delegating presentation wrapper), store, SRS, progress model, data layer, migration, calculator framework, question runner, search index and flashcard engine",
    "ok": true,
    "extra": []
   },
@@ -67,7 +67,7 @@
    "ok": true
   }
  ],
- "bytes": 6054344,
- "scripts": 75,
+ "bytes": 6225490,
+ "scripts": 80,
  "routes": 53
 }

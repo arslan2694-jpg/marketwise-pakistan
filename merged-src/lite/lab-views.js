@@ -148,7 +148,8 @@
       bannerStats(node, [[d.parties.length, 'parties'], [d.steps.length, 'steps'], [best === 100 ? 'Yes' : best != null ? best + '%' : '—', 'rebuilt']]);
       var dcard = node.querySelector('.diagram-wrap'); dcard = dcard && dcard.closest('.card');
       if (dcard) { dcard.classList.add('lab-diagram-card'); var sum = dcard.querySelector('.stack > p.text-2'); if (sum && sum.textContent === d.summary) sum.remove(); }
-      Array.prototype.forEach.call(node.querySelectorAll('section.card'), function (s) { var t = s.querySelector('h2'); if (t && /Where this structure is used/.test(t.textContent)) s.remove(); });
+      /* the Lab has no topic pages, so its copy drops the "where used" links; the full system keeps them */
+      if (IFL.labApp) Array.prototype.forEach.call(node.querySelectorAll('section.card'), function (s) { var t = s.querySelector('h2'); if (t && /Where this structure is used/.test(t.textContent)) s.remove(); });
       var rows = node.children; var tail = rows[rows.length - 1];
       var others = []; if (tail && tail.classList.contains('row')) { Array.prototype.forEach.call(tail.querySelectorAll('a[href^="#/diagram/"]'), function (a) { others.push(a.getAttribute('href')); }); tail.remove(); }
 

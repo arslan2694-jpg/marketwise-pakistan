@@ -2550,6 +2550,7 @@ IFL_DATA.register("modes", [{"id":"murabaha","name":"Murabaha","category":"Trade
   var IFL = window.IFL;
   var register = IFL.route;
   IFL.labRoutes = {};
+  IFL.labApp = true;   /* the full learning system shares lab-art.js and lab-views.js and sets this to false */
 
   IFL.labSection = function (path) {
     if (/^\/diagram/.test(path)) return 'diagrams';
@@ -3873,7 +3874,7 @@ IFL_DATA.register("modes", [{"id":"murabaha","name":"Murabaha","category":"Trade
   }
 
   IFL.labArt = { FAMILIES: FAMILIES, family: family, FLOW: FLOW, flowOf: function (k) { return flowOf[k] || FLOW[2]; }, role: role, iconG: iconG,
-    tokenSvg: tokenSvg, flowLegend: flowLegend, thumb: thumb, ring: ring, scene: scene };
+    tokenSvg: tokenSvg, flowLegend: flowLegend, thumb: thumb, ring: ring, scene: scene, scenes: SCENES, ico: ico };
 })();
 
 </script>
@@ -4651,7 +4652,8 @@ IFL_DATA.register("modes", [{"id":"murabaha","name":"Murabaha","category":"Trade
       bannerStats(node, [[d.parties.length, 'parties'], [d.steps.length, 'steps'], [best === 100 ? 'Yes' : best != null ? best + '%' : '—', 'rebuilt']]);
       var dcard = node.querySelector('.diagram-wrap'); dcard = dcard && dcard.closest('.card');
       if (dcard) { dcard.classList.add('lab-diagram-card'); var sum = dcard.querySelector('.stack > p.text-2'); if (sum && sum.textContent === d.summary) sum.remove(); }
-      Array.prototype.forEach.call(node.querySelectorAll('section.card'), function (s) { var t = s.querySelector('h2'); if (t && /Where this structure is used/.test(t.textContent)) s.remove(); });
+      /* the Lab has no topic pages, so its copy drops the "where used" links; the full system keeps them */
+      if (IFL.labApp) Array.prototype.forEach.call(node.querySelectorAll('section.card'), function (s) { var t = s.querySelector('h2'); if (t && /Where this structure is used/.test(t.textContent)) s.remove(); });
       var rows = node.children; var tail = rows[rows.length - 1];
       var others = []; if (tail && tail.classList.contains('row')) { Array.prototype.forEach.call(tail.querySelectorAll('a[href^="#/diagram/"]'), function (a) { others.push(a.getAttribute('href')); }); tail.remove(); }
 

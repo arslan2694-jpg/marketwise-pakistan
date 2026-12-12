@@ -1,0 +1,94 @@
+{
+ "passed": 22,
+ "total": 22,
+ "results": [
+  {
+   "name": "header shows the platform name without the author's name (no \"Ayub\" in the top bar, brand, dashboard eyebrow or tab title)",
+   "ok": true
+  },
+  {
+   "name": "brand reads \"Islamic Finance · MBA Learning System\" next to an inline logo",
+   "ok": true
+  },
+  {
+   "name": "sidebar: every group carries a section colour and every link an icon tile (9 groups)",
+   "ok": true
+  },
+  {
+   "name": "sidebar: the chapter sub-links carry part colour dots",
+   "ok": true
+  },
+  {
+   "name": "each page sets its section colour (35 routes in 9 sections)",
+   "ok": true
+  },
+  {
+   "name": "the nine sections use nine distinct accent colours",
+   "ok": true
+  },
+  {
+   "name": "every page opens with a banner or header card; illustrations are hidden from assistive technology; the current sidebar link is scrolled into view",
+   "ok": true
+  },
+  {
+   "name": "dashboard: eight colour-coded launchers with live counts",
+   "ok": true
+  },
+  {
+   "name": "dashboard: every launcher opens a working page",
+   "ok": true
+  },
+  {
+   "name": "dashboard: statistics have icons, mastery tiles take their part colour, hero has an illustration",
+   "ok": true
+  },
+  {
+   "name": "theme button shows a sun, moon or monitor for the current setting",
+   "ok": true
+  },
+  {
+   "name": "text contrast meets WCAG AA on rendered pages (light, 1280px), including text on gradients",
+   "ok": true
+  },
+  {
+   "name": "text contrast meets WCAG AA on rendered pages (dark, 1280px), including text on gradients",
+   "ok": true
+  },
+  {
+   "name": "text contrast meets WCAG AA on rendered pages (light, 390px), including text on gradients",
+   "ok": true
+  },
+  {
+   "name": "text contrast meets WCAG AA on rendered pages (dark, 390px), including text on gradients",
+   "ok": true
+  },
+  {
+   "name": "reduced motion (system setting): launchers, tiles and illustrations do not animate",
+   "ok": true
+  },
+  {
+   "name": "reduced motion (app setting): nothing animates",
+   "ok": true
+  },
+  {
+   "name": "phone tab bar: six labelled tabs with icons, at least 44px tall, current tab marked",
+   "ok": true
+  },
+  {
+   "name": "phone: the footer can be scrolled clear of the floating tab bar",
+   "ok": true
+  },
+  {
+   "name": "phone: the search box keeps a usable width (idle timer button folds away)",
+   "ok": true
+  },
+  {
+   "name": "no horizontal overflow at 320, 390, 768, 1024 and 1440px (20 routes)",
+   "ok": true
+  },
+  {
+   "name": "no script errors while checking the design",
+   "ok": true
+  }
+ ]
+}

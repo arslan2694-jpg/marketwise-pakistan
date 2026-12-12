@@ -14,7 +14,7 @@
     var plan = IFL.todayPlan();
     var hero = h('section.card.hero', { 'aria-labelledby': 'dash-title' },
       h('div',
-        h('div.eyebrow', 'Understanding Islamic Finance · Muhammad Ayub'),
+        h('div.eyebrow', 'Understanding Islamic Finance · MBA learning system'),
         h('h1#dash-title', started ? 'Welcome back' + name : 'Welcome' + name),
         h('p.text-2', started ? 'Pick up where you left off, or work through today’s session. Everything here reflects your own study activity.' : 'A structured study platform for all 18 chapters of the textbook — lessons at three levels, diagrams, flashcards, quizzes, case studies and exam preparation. Your progress is saved only on this device.'),
         h('div.row', { style: { marginTop: '12px' } },

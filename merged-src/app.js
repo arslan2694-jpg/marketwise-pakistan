@@ -10,8 +10,14 @@
     document.documentElement.setAttribute('data-theme', t);
     document.documentElement.style.setProperty('--font-scale', s.fontScale || 1);
     document.documentElement.classList.toggle('reduce-motion', !!s.reduceMotion);
-    var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#111416' : '#1f5f5b');
-    var tb = document.getElementById('theme-btn'); if (tb) tb.setAttribute('aria-label', 'Theme: ' + (s.theme || 'system') + ' (click to change)');
+    var mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.setAttribute('content', t === 'dark' ? '#0d1321' : '#f4f6fb');
+    var tb = document.getElementById('theme-btn');
+    if (tb) {
+      tb.setAttribute('aria-label', 'Theme: ' + (s.theme || 'system') + ' (click to change)');
+      /* the button shows the current choice: sun, moon or screen (system) */
+      var ic = { light: 'sun', dark: 'moon', system: 'monitor' }[s.theme || 'system'], old = tb.querySelector('svg');
+      if (ic && IFL.ICONS[ic] && old) tb.replaceChild(u.svg(ic), old);
+    }
   };
   if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (IFL.store.state.settings.theme === 'system') IFL.applyTheme(); });
   document.getElementById('theme-btn').addEventListener('click', function () {
@@ -23,15 +29,15 @@
 
   /* ---------- Navigation (Learn → Practise → Apply → Calculate → Exam → Study → Reference → Personal) ---------- */
   var NAV = [
-    { label: null, items: [{ r: '/', t: 'Dashboard', i: 'home' }, { r: '/today', t: 'Today’s session', i: 'calendar' }] },
-    { label: 'Learn', items: [{ r: '/learn', t: 'Chapters and topics', i: 'book', sub: 'learn' }, { r: '/concepts', t: 'Concepts and map', i: 'map' }, { r: '/glossary', t: 'Glossary and acronyms', i: 'glossary' }] },
-    { label: 'Practise', items: [{ r: '/quiz', t: 'Questions and quizzes', i: 'quiz' }, { r: '/practice', t: 'Adaptive practice and weak areas', i: 'target' }, { r: '/flashcards', t: 'Flashcards (spaced review)', i: 'cards' }, { r: '/mistakes', t: 'My mistakes', i: 'refresh' }, { r: '/play', t: 'Learn by doing (games)', i: 'play' }] },
-    { label: 'Apply', items: [{ r: '/modes', t: 'Financing modes', i: 'bank' }, { r: '/products', t: 'Products', i: 'layers' }, { r: '/diagrams', t: 'Transaction diagrams', i: 'flow' }, { r: '/cases', t: 'Case studies', i: 'case' }, { r: '/compare', t: 'Comparisons', i: 'compare' }, { r: '/finder', t: 'Which mode applies?', i: 'compass' }] },
-    { label: 'Calculate', items: [{ r: '/numericals', t: 'Numericals trainer', i: 'sum' }, { r: '/tools', t: 'Calculators and checkers', i: 'calc' }] },
-    { label: 'Exam', items: [{ r: '/exam', t: 'Exam preparation', i: 'exam' }, { r: '/exam/trainer', t: 'Answer trainer', i: 'edit' }, { r: '/revision-cards', t: 'Rapid revision cards', i: 'bolt' }, { r: '/mock', t: 'Timed mock exams', i: 'flame' }, { r: '/planner', t: 'Exam planner', i: 'calendar' }] },
-    { label: 'Study', items: [{ r: '/guided/crash45', t: '45-minute study', i: 'bolt' }, { r: '/guided/revision90', t: '90-minute revision', i: 'clock' }, { r: '/guided/deep180', t: '3-hour deep study', i: 'teach' }, { r: '/timer', t: 'Study timer', i: 'clock' }] },
-    { label: 'Reference', items: [{ r: '/search', t: 'Search everything', i: 'search' }, { r: '/sources', t: 'Sources and page map', i: 'source' }] },
-    { label: 'Personal', items: [{ r: '/progress', t: 'Progress and history', i: 'chart' }, { r: '/bookmarks', t: 'Bookmarks', i: 'bookmark' }, { r: '/notes', t: 'My notes', i: 'note' }, { r: '/settings', t: 'Settings', i: 'settings' }] }
+    { label: null, sec: 'home', items: [{ r: '/', t: 'Dashboard', i: 'home' }, { r: '/today', t: 'Today’s session', i: 'calendar' }] },
+    { label: 'Learn', sec: 'learn', items: [{ r: '/learn', t: 'Chapters and topics', i: 'book', sub: 'learn' }, { r: '/concepts', t: 'Concepts and map', i: 'map' }, { r: '/glossary', t: 'Glossary and acronyms', i: 'glossary' }] },
+    { label: 'Practise', sec: 'practise', items: [{ r: '/quiz', t: 'Questions and quizzes', i: 'quiz' }, { r: '/practice', t: 'Adaptive practice and weak areas', i: 'target' }, { r: '/flashcards', t: 'Flashcards (spaced review)', i: 'cards' }, { r: '/mistakes', t: 'My mistakes', i: 'refresh' }, { r: '/play', t: 'Learn by doing (games)', i: 'play' }] },
+    { label: 'Apply', sec: 'apply', items: [{ r: '/modes', t: 'Financing modes', i: 'bank' }, { r: '/products', t: 'Products', i: 'layers' }, { r: '/diagrams', t: 'Transaction diagrams', i: 'flow' }, { r: '/cases', t: 'Case studies', i: 'case' }, { r: '/compare', t: 'Comparisons', i: 'compare' }, { r: '/finder', t: 'Which mode applies?', i: 'compass' }] },
+    { label: 'Calculate', sec: 'calculate', items: [{ r: '/numericals', t: 'Numericals trainer', i: 'sum' }, { r: '/tools', t: 'Calculators and checkers', i: 'calc' }] },
+    { label: 'Exam', sec: 'exam', items: [{ r: '/exam', t: 'Exam preparation', i: 'exam' }, { r: '/exam/trainer', t: 'Answer trainer', i: 'edit' }, { r: '/revision-cards', t: 'Rapid revision cards', i: 'bolt' }, { r: '/mock', t: 'Timed mock exams', i: 'flame' }, { r: '/planner', t: 'Exam planner', i: 'calendar' }] },
+    { label: 'Study', sec: 'study', items: [{ r: '/guided/crash45', t: '45-minute study', i: 'bolt' }, { r: '/guided/revision90', t: '90-minute revision', i: 'clock' }, { r: '/guided/deep180', t: '3-hour deep study', i: 'teach' }, { r: '/timer', t: 'Study timer', i: 'clock' }] },
+    { label: 'Reference', sec: 'reference', items: [{ r: '/search', t: 'Search everything', i: 'search' }, { r: '/sources', t: 'Sources and page map', i: 'source' }] },
+    { label: 'Personal', sec: 'personal', items: [{ r: '/progress', t: 'Progress and history', i: 'chart' }, { r: '/bookmarks', t: 'Bookmarks', i: 'bookmark' }, { r: '/notes', t: 'My notes', i: 'note' }, { r: '/settings', t: 'Settings', i: 'settings' }] }
   ];
   IFL.navItems = []; NAV.forEach(function (g) { g.items.forEach(function (it) { IFL.navItems.push({ r: it.r, t: it.t, i: it.i, group: g.label || '' }); }); });
   var nav = document.getElementById('nav');
@@ -39,16 +45,18 @@
   function buildNav() {
     nav.innerHTML = '';
     NAV.forEach(function (g) {
-      var grp = h('div.nav-group', g.label ? h('div.nav-label', g.label) : null);
+      /* each group carries its section colour; icons sit in small tinted squares */
+      var grp = h('div.nav-group.sec-' + g.sec, g.label ? h('div.nav-label', h('span.nav-dot', { 'aria-hidden': 'true' }), g.label) : null);
+      function ico(name) { var s = h('span.nav-ico', { 'aria-hidden': 'true' }); s.appendChild(u.svg(name)); return s; }
       g.items.forEach(function (it) {
         if (it.sub === 'learn') {
-          var toggle = h('button.nav-toggle', { type: 'button', 'aria-expanded': String(learnOpen), 'aria-controls': 'nav-learn' }, u.svg('book'), 'Chapters and topics', h('span.chev', u.svg('chevron')));
+          var toggle = h('button.nav-toggle', { type: 'button', 'aria-expanded': String(learnOpen), 'aria-controls': 'nav-learn' }, ico('book'), 'Chapters and topics', h('span.chev', u.svg('chevron')));
           var sub = h('div.nav-sub#nav-learn', { hidden: !learnOpen },
-            h('a.nav-link', { href: '#/learn', 'data-route': '/learn' }, 'All chapters', h('span.nav-meter', IFL.progress.overall().pct + '%')),
-            IFL.course.parts.map(function (p) { var pp = IFL.progress.partProgress(p.id); return h('a.nav-link', { href: '#/learn/' + p.id, 'data-route': '/learn/' + p.id }, ({ 'part-i': 'Part I · Fundamentals', 'part-ii': 'Part II · Contracts', 'part-iii': 'Part III · Products' })[p.id] || p.title, h('span.nav-meter', pp.pct + '%')); }));
+            h('a.nav-link', { href: '#/learn', 'data-route': '/learn' }, h('span.nav-pdot.part-0', { 'aria-hidden': 'true' }), 'All chapters', h('span.nav-meter', IFL.progress.overall().pct + '%')),
+            IFL.course.parts.map(function (p, pi) { var pp = IFL.progress.partProgress(p.id); return h('a.nav-link', { href: '#/learn/' + p.id, 'data-route': '/learn/' + p.id }, h('span.nav-pdot.part-' + (pi + 1), { 'aria-hidden': 'true' }), ({ 'part-i': 'Part I · Fundamentals', 'part-ii': 'Part II · Contracts', 'part-iii': 'Part III · Products' })[p.id] || p.title, h('span.nav-meter', pp.pct + '%')); }));
           toggle.addEventListener('click', function () { learnOpen = !learnOpen; toggle.setAttribute('aria-expanded', String(learnOpen)); sub.hidden = !learnOpen; });
           grp.appendChild(toggle); grp.appendChild(sub);
-        } else grp.appendChild(h('a.nav-link', { href: '#' + it.r, 'data-route': it.r }, u.svg(it.i), it.t, it.r === '/flashcards' && IFL.srs.dueCount() ? h('span.nav-meter', IFL.srs.dueCount() + ' due') : it.r === '/today' ? (function () { var p = IFL.todayPlan(); return h('span.nav-meter', p.done + '/' + p.total); })() : null));
+        } else grp.appendChild(h('a.nav-link', { href: '#' + it.r, 'data-route': it.r }, ico(it.i), it.t, it.r === '/flashcards' && IFL.srs.dueCount() ? h('span.nav-meter', IFL.srs.dueCount() + ' due') : it.r === '/today' ? (function () { var p = IFL.todayPlan(); return h('span.nav-meter', p.done + '/' + p.total); })() : null));
       });
       nav.appendChild(grp);
     });

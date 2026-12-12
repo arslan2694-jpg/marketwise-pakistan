@@ -106,7 +106,7 @@ Every page of both files ends with the same footer: the designer credit (Arslan 
 
 ### Practice Lab design
 
-The Lab has its own visual layer (`lite/lite.css`, `lite/lab-pre.js`, `lite/lab-art.js`, `lite/lab-views.js`); the full system looks exactly as before.
+The Lab has its own visual layer (`lite/lite.css`, `lite/lab-pre.js`, `lite/lab-art.js`, `lite/lab-views.js`). The full learning system now uses the same layer plus its own additions (see “Full learning system design” below), so the two files look like one family.
 
 | Area | What the student sees |
 |---|---|
@@ -119,5 +119,24 @@ The Lab has its own visual layer (`lite/lite.css`, `lite/lab-pre.js`, `lite/lab-
 | Numericals | Given figures as tiles, answer rows, numbered working, category filter with per-category progress, and a link to the structure behind each problem. |
 | Calculators | Grouped and colour-coded tool cards (tried / chart badges), a highlighted result, numbered working, and sliders whose track fills as they move; “See the structure” links to the matching diagram. |
 | Motion | Gentle page and card entrances, flowing arrows in illustrations; everything is switched off by the system “reduce motion” setting. |
+
+### Full learning system design
+
+The full system loads the Lab's design layer and adds `ui.css`, `modules/ui-pre.js`, `modules/ui-art.js` and `modules/ui-views.js`. These only add presentation: each page is first built by its own view (same content, routes, data and logic), then decorated with colour, icons and illustrations.
+
+| Area | What the student sees |
+|---|---|
+| Header | “Islamic Finance · MBA Learning System” beside a new inline logo (open book, coin and gradient); the author’s name is no longer in the header or the dashboard eyebrow (the book is still cited in the sidebar foot, on the sources page and on every lesson). Rounded search pill with an icon, streak pill, and a theme button that shows a sun, moon or monitor for the current setting. On phones the idle timer button folds away so the search box keeps its width. |
+| Section colours | Nine sections, each with its own colour in light and dark themes: Home indigo, Learn teal, Practise violet, Apply orange, Calculate blue, Exam rose, Study amber, Reference slate, Personal fuchsia. The colour drives the page banner, buttons, focus rings, tabs, chips and progress bars, and always sits next to a label, icon or shape. |
+| Sidebar | Glass panel; each group has a coloured label dot, every link an icon in a tinted tile; the current page fills with its section colour and is scrolled into view; the three textbook parts carry their own colour dots. |
+| Phone and tablet tab bar | A floating bar (Home, Learn, Apply, Cards, Quiz, Exam) with icon tiles, 44 px+ targets and the current tab in its section colour; the footer scrolls clear of it. |
+| Banners | Every page opens with a banner: eyebrow, title, lede, actions and a small illustration chosen for the page (book, quiz card, flashcards, checklist, chart, network, letters, clock, or an icon composition for modes, products, cases, comparisons, finder, mock, planner, guided study, search, sources, settings and saved items). Chapter and Today pages use a coloured header card; topic pages a calm reading header without art. |
+| Dashboard | Gradient hero with an illustration and progress rings; “Explore the course” launchers for the eight areas with live counts; icon statistics; the mastery map coloured by textbook part (I teal, II blue, III violet); study tools as icon tiles. |
+| Learning | Part headers with numeral badges; chapter cards with a part-coloured number tile, bar and progress; lessons with a softer intuition panel, numbered steps, definition cards, colour-coded right/wrong panels and a frosted level switch. |
+| Practice | Question cards with a gradient top edge and lettered option keys that turn green or red; flashcards with a tinted, shadowed face and coloured Again / Hard / Good / Easy buttons; game cards with gradient icons. |
+| Apply and reference | Modes and products coloured by category (filter chips, badges and banners), striped tables with a tinted header, open accordions outlined in the section colour, glossary A–Z keys and hover rows. |
+| Exam and study | Frosted mock and guided-study bars, gradient countdown and timer digits, revision cards with a coloured top edge. |
+| Motion | Gentle page, card and tile entrances and floating illustrations; all of it stops under the system “reduce motion” setting or the app’s own Motion: Reduced setting. |
+| Print | Banners and launchers lose their art and colour fills; the footer notice is kept. |
 
 The games add one optional field to the state record, `games` (game → key → {best, n, ts}). It defaults to an empty object, so older saved records and exports load unchanged and APP_STATE_VERSION stays 3. No course content was added or altered: every game is generated from existing diagram, glossary and mode records.

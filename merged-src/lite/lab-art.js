@@ -210,5 +210,5 @@
   }
 
   IFL.labArt = { FAMILIES: FAMILIES, family: family, FLOW: FLOW, flowOf: function (k) { return flowOf[k] || FLOW[2]; }, role: role, iconG: iconG,
-    tokenSvg: tokenSvg, flowLegend: flowLegend, thumb: thumb, ring: ring, scene: scene };
+    tokenSvg: tokenSvg, flowLegend: flowLegend, thumb: thumb, ring: ring, scene: scene, scenes: SCENES, ico: ico };
 })();

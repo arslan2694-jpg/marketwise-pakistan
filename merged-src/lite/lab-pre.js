@@ -6,6 +6,7 @@
   var IFL = window.IFL;
   var register = IFL.route;
   IFL.labRoutes = {};
+  IFL.labApp = true;   /* the full learning system shares lab-art.js and lab-views.js and sets this to false */
 
   IFL.labSection = function (path) {
     if (/^\/diagram/.test(path)) return 'diagrams';

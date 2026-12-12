@@ -19,6 +19,7 @@ step "10b interactive flows 3";      $NODE tools/qa/flows3.js | tail -3
 step "10c interactive flows 4";      $NODE tools/qa/flows4.js | tail -3
 step "10d Practice Lab";             $NODE tools/qa/lab.js | tail -3
 step "10e author credit and terms";  $NODE tools/qa/footer.js | tail -3
+step "10f full-app visual design";   $NODE tools/qa/design.js | tail -3
 step "11 responsive + a11y";         $NODE tools/qa/responsive.js | tail -8
 step "12 counts + perf";             $NODE tools/qa/counts.js >/dev/null; $NODE tools/qa/perf.js | tail -12
 step "13 route crawler + broken links"; $NODE tools/qa/crawl.js | tail -6

@@ -9,7 +9,7 @@ const OUT = path.join(ROOT, '..');
 const audit = require('../data/_audit.json');
 const integ = require('../data/_integrity.json');
 const rd = f => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'qa', f), 'utf8')); } catch (e) { return null; } };
-const Q = { flows: rd('flows-result.json'), flows2: rd('flows2-result.json'), flows3: rd('flows3-result.json'), flows4: rd('flows4-result.json'), lab: rd('lab-result.json'), footer: rd('footer-result.json'), crawl: rd('crawl-result.json'), resp: rd('responsive-result.json'), calc: rd('calc-result.json'), stat: rd('static-result.json'), zl: rd('zero-loss-result.json'), counts: rd('counts-result.json'), perf: rd('perf-result.json'), migrate: rd('migrate-result.json'), lint: rd('lint-result.json') };
+const Q = { flows: rd('flows-result.json'), flows2: rd('flows2-result.json'), flows3: rd('flows3-result.json'), flows4: rd('flows4-result.json'), lab: rd('lab-result.json'), footer: rd('footer-result.json'), design: rd('design-result.json'), lint: rd('lint-result.json'), crawl: rd('crawl-result.json'), resp: rd('responsive-result.json'), calc: rd('calc-result.json'), stat: rd('static-result.json'), zl: rd('zero-loss-result.json'), counts: rd('counts-result.json'), perf: rd('perf-result.json'), migrate: rd('migrate-result.json'), lint: rd('lint-result.json') };
 const { loadF1, loadF2 } = require('./lib/load-sources');
 const D1 = loadF1(), D2 = loadF2();
 
@@ -31,7 +31,7 @@ const los = { f1: 0, f2: 0, merged: 0 }; Object.keys(audit.merged).filter(k => /
 const glossExt = S.glossary.filter(g => g.extendedDefinition).length, glossMatched = S.glossary.filter(g => g.origin.indexOf('f2') > -1).length;
 const cmpMerged = S.comparisons.pairs.filter(p => p.origin.length > 1).length;
 const eff = (q) => q ? (q.checks ? q.checks.filter(c => c.ok).length : q.filter ? q.filter(c => c.ok).length : 0) : 0;
-const flowsN = Q.flows ? Q.flows.length : 0, flowsOk = eff(Q.flows), flows2N = Q.flows2 ? Q.flows2.length : 0, flows2Ok = eff(Q.flows2), flows3N = Q.flows3 ? Q.flows3.length : 0, flows3Ok = eff(Q.flows3), flows4N = Q.flows4 ? Q.flows4.length : 0, flows4Ok = eff(Q.flows4), labN = Q.lab ? Q.lab.length : 0, labOk = eff(Q.lab), footN = Q.footer ? Q.footer.length : 0, footOk = eff(Q.footer);
+const flowsN = Q.flows ? Q.flows.length : 0, flowsOk = eff(Q.flows), flows2N = Q.flows2 ? Q.flows2.length : 0, flows2Ok = eff(Q.flows2), flows3N = Q.flows3 ? Q.flows3.length : 0, flows3Ok = eff(Q.flows3), flows4N = Q.flows4 ? Q.flows4.length : 0, flows4Ok = eff(Q.flows4), labN = Q.lab ? Q.lab.length : 0, labOk = eff(Q.lab), footN = Q.footer ? Q.footer.length : 0, footOk = eff(Q.footer), designN = Q.design ? Q.design.total : 0, designOk = Q.design ? Q.design.passed : 0;
 
 /* ================= CONTENT-RECONCILIATION.md ================= */
 const rec = [
@@ -209,7 +209,7 @@ Every page of both files ends with the same footer: the designer credit (Arslan 
 
 ### Practice Lab design
 
-The Lab has its own visual layer (\`lite/lite.css\`, \`lite/lab-pre.js\`, \`lite/lab-art.js\`, \`lite/lab-views.js\`); the full system looks exactly as before.
+The Lab has its own visual layer (\`lite/lite.css\`, \`lite/lab-pre.js\`, \`lite/lab-art.js\`, \`lite/lab-views.js\`). The full learning system now uses the same layer plus its own additions (see “Full learning system design” below), so the two files look like one family.
 
 | Area | What the student sees |
 |---|---|
@@ -222,6 +222,25 @@ The Lab has its own visual layer (\`lite/lite.css\`, \`lite/lab-pre.js\`, \`lite
 | Numericals | Given figures as tiles, answer rows, numbered working, category filter with per-category progress, and a link to the structure behind each problem. |
 | Calculators | Grouped and colour-coded tool cards (tried / chart badges), a highlighted result, numbered working, and sliders whose track fills as they move; “See the structure” links to the matching diagram. |
 | Motion | Gentle page and card entrances, flowing arrows in illustrations; everything is switched off by the system “reduce motion” setting. |
+
+### Full learning system design
+
+The full system loads the Lab's design layer and adds \`ui.css\`, \`modules/ui-pre.js\`, \`modules/ui-art.js\` and \`modules/ui-views.js\`. These only add presentation: each page is first built by its own view (same content, routes, data and logic), then decorated with colour, icons and illustrations.
+
+| Area | What the student sees |
+|---|---|
+| Header | “Islamic Finance · MBA Learning System” beside a new inline logo (open book, coin and gradient); the author’s name is no longer in the header or the dashboard eyebrow (the book is still cited in the sidebar foot, on the sources page and on every lesson). Rounded search pill with an icon, streak pill, and a theme button that shows a sun, moon or monitor for the current setting. On phones the idle timer button folds away so the search box keeps its width. |
+| Section colours | Nine sections, each with its own colour in light and dark themes: Home indigo, Learn teal, Practise violet, Apply orange, Calculate blue, Exam rose, Study amber, Reference slate, Personal fuchsia. The colour drives the page banner, buttons, focus rings, tabs, chips and progress bars, and always sits next to a label, icon or shape. |
+| Sidebar | Glass panel; each group has a coloured label dot, every link an icon in a tinted tile; the current page fills with its section colour and is scrolled into view; the three textbook parts carry their own colour dots. |
+| Phone and tablet tab bar | A floating bar (Home, Learn, Apply, Cards, Quiz, Exam) with icon tiles, 44 px+ targets and the current tab in its section colour; the footer scrolls clear of it. |
+| Banners | Every page opens with a banner: eyebrow, title, lede, actions and a small illustration chosen for the page (book, quiz card, flashcards, checklist, chart, network, letters, clock, or an icon composition for modes, products, cases, comparisons, finder, mock, planner, guided study, search, sources, settings and saved items). Chapter and Today pages use a coloured header card; topic pages a calm reading header without art. |
+| Dashboard | Gradient hero with an illustration and progress rings; “Explore the course” launchers for the eight areas with live counts; icon statistics; the mastery map coloured by textbook part (I teal, II blue, III violet); study tools as icon tiles. |
+| Learning | Part headers with numeral badges; chapter cards with a part-coloured number tile, bar and progress; lessons with a softer intuition panel, numbered steps, definition cards, colour-coded right/wrong panels and a frosted level switch. |
+| Practice | Question cards with a gradient top edge and lettered option keys that turn green or red; flashcards with a tinted, shadowed face and coloured Again / Hard / Good / Easy buttons; game cards with gradient icons. |
+| Apply and reference | Modes and products coloured by category (filter chips, badges and banners), striped tables with a tinted header, open accordions outlined in the section colour, glossary A–Z keys and hover rows. |
+| Exam and study | Frosted mock and guided-study bars, gradient countdown and timer digits, revision cards with a coloured top edge. |
+| Motion | Gentle page, card and tile entrances and floating illustrations; all of it stops under the system “reduce motion” setting or the app’s own Motion: Reduced setting. |
+| Print | Banners and launchers lose their art and colour fills; the footer notice is kept. |
 
 The games add one optional field to the state record, \`games\` (game → key → {best, n, ts}). It defaults to an empty object, so older saved records and exports load unchanged and APP_STATE_VERSION stays 3. No course content was added or altered: every game is generated from existing diagram, glossary and mode records.
 `;
@@ -418,7 +437,7 @@ Generated ${date}. All suites live in \`merged-src/tools/qa/\` and run against t
 | --- | --- | --- |
 | Reference integrity (\`tools/check-integrity.js\`) | ids, dangling references, question / flashcard / case / diagram / comparison / finder / study-plan structure, alias targets, graph endpoints | **${integ.problems.length} problems** |
 | Static QA (\`static.js\`) | markup balance, duplicate ids, aria targets, script syntax, external dependencies, duplicate routes, single engines | **${st.filter(c => c.ok).length}/${st.length} pass** |
-| Lint (ESLint, \`no-undef\` etc.) | undefined variables, redeclarations, dead code, duplicate keys/cases over 37 source files | **0 errors** |
+| Lint (ESLint, \`no-undef\` etc.) | undefined variables, redeclarations, dead code, duplicate keys/cases over ${Q.lint ? Q.lint.files : 43} source files | **${Q.lint ? Q.lint.errors : 0} errors** |
 | Route crawler (\`crawl.js\`) | every route and every record page (${Q.crawl ? Q.crawl.routes : 1151} visited: all topics, chapters × tabs, cases, modes, products, diagrams, concepts, comparisons, exam prompts, numericals, calculators, plans), plus every internal link found on them | **${Q.crawl ? Q.crawl.problems : 0} problem pages; ${Q.crawl ? Q.crawl.uniqueLinks : 3099} unique internal links found, ${Q.crawl ? Q.crawl.extraLinksVisited : 2048} extra visited, ${Q.crawl ? Q.crawl.brokenLinks : 0} broken; ${Q.crawl ? Q.crawl.errors : 0} JS/console errors** |
 | Interactive flows 1 (\`flows.js\`) | search (21 terms incl. all required), all 11 question types answered correctly through the UI, flashcards, SRS fuzz (20,000 grades), mock exam, both case formats, both finder pathways, all 3 guided plans, all ${Q.counts ? Q.counts.calculators : 25} calculators (default/zero/negative), all ${Q.counts ? Q.counts.numericals : 33} numerical generators (textbook + 40 seeds), bookmarks/notes/theme, persistence, **no network requests** | **${flowsOk}/${flowsN} pass** |
 | Interactive flows 2 (\`flows2.js\`) | learning journey, extended notes and level switch, Teach me, diagram stepping, modes catalogue/compare, both concept-map views, glossary/acronyms, settings, export/import UI, skip link, modal focus trap, Escape/focus return, single flashcard flip | **${flows2Ok}/${flows2N} pass** |
@@ -426,6 +445,7 @@ Generated ${date}. All suites live in \`merged-src/tools/qa/\` and run against t
 | Interactive flows 4 (\`flows4.js\`) | animated diagrams (token motion, Play/Pause, reduced motion, all 34 render), calculator sliders and charts (two-way sync, textbook figures intact, no NaN on edge inputs), the three games (wrong and right paths, scoring, storage, export/import), 390 px overflow in dark theme | **${flows4Ok}/${flows4N} pass** |
 | Practice Lab (\`lab.js\`) | the companion file \`Islamic-Finance-Practice-Lab.html\`: all 168 pages render, no link leaves the lab, diagrams play, the three games, numericals and calculators work, own storage key, reload persistence, no overflow at 390 / 768 px, bottom tab bar on phones, header without the author’s name, section banners and accents, diagram role icons and paging, gallery / picker / numerical filters, slider fill, text contrast ≥ 4.5:1 on every Lab page in light and dark, reduced motion, no network requests | **${labOk}/${labN} pass** |
 | Author credit and terms (\`footer.js\`) | both files: the designer credit, academic affiliation, copyright line and freeware terms are under every page (40 routes of the full system, 101 of the Lab), complete, in order and visible; inside the screen and readable at 320 / 390 / 768 / 1024 / 1440 px in light and dark; kept in print; also written in each file’s source (top comment, author and copyright meta tags) | **${footOk}/${footN} pass** |
+| Full-system design (\`design.js\`) | header without the author’s name, brand and logo; nine section colours (35 routes) and distinct accents; every page opens with a banner or header card; illustrations hidden from assistive technology; current sidebar link in view; eight dashboard launchers with live counts and working targets; part colours; theme-button icons; WCAG AA text contrast measured on rendered pages (light and dark, desktop and phone, including text on gradients, every mode-category colour and filter state); reduced motion (system and app setting); phone tab bar targets; footer clear of the tab bar; no overflow at 320–1440 px | **${designOk}/${designN} pass** |
 | Migration (\`migrate.js\`) | File 2 state, File 1 state, both, imports of raw/own exports, unknown-file rejection, corrupt record, blocked storage | **32/32 pass** |
 | Calculations (\`calc.js\`) | ${Q.calc ? Q.calc.checks : 27} independently computed expected values (formulas re-derived in the test, not read from the app) + edge inputs (0, −1, 1e12, 0.005; non-numeric input is coerced to 0 by the input handler) on every calculator | **${Q.calc ? Q.calc.checks - Q.calc.failed : 27}/${Q.calc ? Q.calc.checks : 27} values correct; edge inputs: 0 problems** |
 | Responsive / accessibility (\`responsive.js\`) | horizontal overflow at 375 / 768 / 1280 px (light + dark) on 39 routes, unlabeled controls, tap targets, drawer, contrast of 13 token pairs in both themes | **overflow 0 · unlabeled 0 · small targets 0 · contrast all ≥ 4.5:1** |
