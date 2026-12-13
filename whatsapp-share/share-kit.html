@@ -1,5 +1,5 @@
 <title>Practice Lab share kit</title>
-<meta name="claude:search" content="A sharing kit for posting a study app in a class group chat: two ready-to-copy captions, a short promo video, a cover image and four feature images, in the order to post them. Each message has a copy button, and a chat-style preview shows how the posts will look in the group. Similar to a social media post planner or announcement template.">
+<meta name="claude:search" content="A sharing kit for posting a study app in a class group chat: two ready-to-copy captions, a one-minute narrated promo video, a cover image and four feature images, in the order to post them. Each message has a copy button, and a chat-style preview shows how the posts will look in the group. Similar to a social media post planner or announcement template.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -83,7 +83,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 
 <main class="band"><div class="wrap">
   <h1>Sharing the Practice Lab in the class group</h1>
-  <p class="lede">Two short messages, a 38-second video and feature images, in the order to post them. Tap Copy and paste each message as the caption of the video or file named in its step.</p>
+  <p class="lede">Two short messages, a one-minute narrated video and feature images, in the order to post them. Tap Copy and paste each message as the caption of the video or file named in its step.</p>
   <div class="addr" role="group" aria-labelledby="addr-l">
     <span id="addr-l">Address your teacher as</span>
     <div class="seg"><button type="button" id="t-sir" data-t="Sir" aria-pressed="false">Sir</button><button type="button" id="t-maam" data-t="Ma’am" aria-pressed="false">Ma’am</button></div>
@@ -143,13 +143,13 @@ const img = (f, a, cls) => '<a href="img/' + f + '" target="_blank" rel="noopene
 const copyBar = (i, hint) => '<div class="bar"><span>' + hint + '</span><button type="button" class="copy" id="copy-' + i + '" data-i="' + i + '">Copy message ' + (i + 1) + '</button></div>';
 function render() {
   document.getElementById('steps').innerHTML = [
-    '<li class="step"><span class="num">1</span><div><h2>Short video, with Message 1 as its caption</h2><p class="what">Attach Practice-Lab-video.mp4 (38 seconds, 4.3 MB) and paste Message 1 into the caption box.</p><div class="card"><div class="vid"><video controls playsinline preload="none" poster="img/video-poster.jpg" src="img/Practice-Lab-video.mp4" aria-label="Practice Lab promo video, 38 seconds"></video><div class="alt">Prefer a still image? Send 01-cover.jpg with the same caption instead.' + img(IMG[0], ALT[0]) + '</div></div><div class="msg" style="border-top:1px solid var(--line)">' + fmt(raw(0), true) + '</div>' + copyBar(0, 'Caption for the video.') + '</div></div></li>',
+    '<li class="step"><span class="num">1</span><div><h2>Short video, with Message 1 as its caption</h2><p class="what">Attach Practice-Lab-video.mp4 (59 seconds, 6.7 MB, with voice-over and subtitles) and paste Message 1 into the caption box.</p><div class="card"><div class="vid"><video controls playsinline preload="none" poster="img/video-poster.jpg" src="img/Practice-Lab-video.mp4" aria-label="Practice Lab promo video with voice-over, 59 seconds"></video><div class="alt">Prefer a still image? Send 01-cover.jpg with the same caption instead.' + img(IMG[0], ALT[0]) + '</div></div><div class="msg" style="border-top:1px solid var(--line)">' + fmt(raw(0), true) + '</div>' + copyBar(0, 'Caption for the video.') + '</div></div></li>',
     '<li class="step"><span class="num">2</span><div><h2>Four feature images, as one album</h2><p class="what">Optional. Select 02 to 05 together and send without a caption; each card is numbered 1/4 to 4/4.</p><div class="card"><div class="imgs">' + IMG.slice(1).map((f, k) => img(f, ALT[k + 1])).join('') + '</div></div><p class="note">Tap an image to open it full size. The same images are attached in the chat and saved in the whatsapp-share folder.</p></div></li>',
     '<li class="step"><span class="num">3</span><div><h2>The app file, with Message 2 as its caption</h2><p class="what">Send last, so the file sits at the bottom of the chat where it is easiest to tap.</p><div class="card"><div class="file"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · attach it as a Document</small></span></div><div class="msg">' + fmt(raw(1)) + '</div>' + copyBar(1, 'Caption for the HTML file.') + '</div></div></li>'
   ].join('');
   const cut = (s, n) => { const t = fmt(s.slice(0, n).replace(/\s+\S*$/, '')); return t + '… <span class="more">Read more</span>'; };
   document.getElementById('chat').innerHTML = '<span class="day">Today</span>' +
-    '<div class="b"><div class="vb"><img src="img/video-poster.jpg" alt=""><span class="play"></span><span class="dur">0:38</span></div><p>' + cut(raw(0), 260) + '</p><time>9:41</time></div>' +
+    '<div class="b"><div class="vb"><img src="img/video-poster.jpg" alt=""><span class="play"></span><span class="dur">0:59</span></div><p>' + cut(raw(0), 260) + '</p><time>9:41</time></div>' +
     '<div class="b"><div class="alb">' + IMG.slice(1).map(f => '<img src="img/' + f + '" alt="">').join('') + '</div><time>9:41</time></div>' +
     '<div class="b"><div class="fileb"><span class="doc">HTML</span><span><b>Islamic-Finance-Practice-Lab.html</b><small>807 KB · HTML</small></span></div><p>' + fmt(raw(1)) + '</p><time>9:42</time></div>';
   for (const b of document.querySelectorAll('.seg button')) b.setAttribute('aria-pressed', String(b.dataset.t === who));
