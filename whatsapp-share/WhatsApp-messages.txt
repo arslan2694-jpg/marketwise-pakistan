@@ -14,7 +14,7 @@ WhatsApp turns *text* into bold and _text_ into italics.
 
 Assalam-o-Alaikum Respected [Sir/Ma'am] and dear classmates,
 
-I've put together a small practice app for our Islamic Finance course, based on our textbook, _Understanding Islamic Finance_ by Muhammad Ayub, and the content covered in class. Sharing it in case it helps us all.
+I've put together a small practice app for our Islamic Finance course, based on our prescribed textbook, _Understanding Islamic Finance_, and the content covered in class. Sharing it in case it helps us all.
 
 📚 *Islamic Finance Practice Lab*
 • 34 animated transaction diagrams
